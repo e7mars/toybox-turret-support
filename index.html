@@ -16,9 +16,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://e7mars.github.io/toybox-turret-support/">
   <link rel="icon" href="media/mochi.webp" type="image/webp">
-  <link rel="stylesheet" href="landing.css?v=slides1">
+  <link rel="stylesheet" href="landing.css?v=carousel1">
   <script defer src="opening.js?v=slides1"></script>
-  <script defer src="showcase.js?v=slides1"></script>
+  <script defer src="showcase.js?v=carousel1"></script>
   <script defer src="landing.js?v=20261206"></script>
   <script defer src="slides.js?v=slides1"></script>
   <title>Toybox Survival</title>
@@ -53,13 +53,13 @@
       <p id="opening-description" class="visually-hidden">A witch’s shadow falls over a child’s playroom. The toys turn into monsters and vanish into a portal inside the toybox. The child jumps in after them and emerges in the desert as Mochi.</p>
     </section>
 
-    <section id="rescue" class="chapter chapter-combat" aria-labelledby="rescue-title">
-      <div class="chapter-inner wrap">
+    <section id="rescue" class="chapter gameplay-carousel" data-scene="combat" aria-label="Gameplay previews">
+      <article id="preview-combat" class="chapter-inner wrap" data-preview="combat" aria-labelledby="rescue-title">
         <div class="chapter-copy">
           <h2 id="rescue-title">Bring the toys home.</h2>
           <p>Fight monsters and bosses to break the curse.</p>
         </div>
-        <figure class="chapter-media" data-chapter-media>
+        <figure class="chapter-media">
           <div class="chapter-frame">
             <video width="450" height="800" poster="media/gameplay-reel-poster.webp" preload="none"
               muted playsinline aria-label="Mochi fights a swarm and dodges a boss attack.">
@@ -69,16 +69,13 @@
             </video>
           </div>
         </figure>
-      </div>
-    </section>
-
-    <section id="progress" class="chapter chapter-progress" aria-labelledby="progress-title">
-      <div class="chapter-inner wrap">
+      </article>
+      <article id="preview-progress" class="chapter-inner wrap" data-preview="progress" aria-labelledby="progress-title" hidden>
         <div class="chapter-copy">
           <h2 id="progress-title">Level up.</h2>
           <p>Pick upgrades and climb the weekly rankings.</p>
         </div>
-        <figure class="chapter-media" data-chapter-media>
+        <figure class="chapter-media">
           <div class="chapter-frame">
             <video width="450" height="800" poster="media/rescue-progress-poster.webp" preload="none"
               muted playsinline aria-label="An in-game level-up choice followed by the run results.">
@@ -88,16 +85,13 @@
             </video>
           </div>
         </figure>
-      </div>
-    </section>
-
-    <section id="gear" class="chapter chapter-gear" aria-labelledby="gear-title">
-      <div class="chapter-inner wrap">
+      </article>
+      <article id="preview-gear" class="chapter-inner wrap" data-preview="gear" aria-labelledby="gear-title" hidden>
         <div class="chapter-copy">
           <h2 id="gear-title">Gear up.</h2>
           <p>Earn equipment and build your loadout.</p>
         </div>
-        <figure class="chapter-media" data-chapter-media>
+        <figure class="chapter-media">
           <div class="chapter-frame">
             <video width="450" height="800" poster="media/rescue-gear-poster.webp" preload="none"
               muted playsinline aria-label="A gear reward reveal and Mochi’s equipped loadout.">
@@ -107,7 +101,12 @@
             </video>
           </div>
         </figure>
-      </div>
+      </article>
+      <nav class="preview-dots" aria-label="Choose a gameplay preview" hidden>
+        <button type="button" aria-label="Combat" aria-controls="preview-combat" aria-current="true"></button>
+        <button type="button" aria-label="Progress" aria-controls="preview-progress"></button>
+        <button type="button" aria-label="Gear" aria-controls="preview-gear"></button>
+      </nav>
     </section>
   </main>
 
