@@ -16,32 +16,153 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://e7mars.github.io/toybox-turret-support/">
   <link rel="icon" href="media/mochi.webp" type="image/webp">
-  <link rel="stylesheet" href="landing.css?v=rescue1">
-  <script defer src="opening.js?v=rescue1"></script>
+  <link rel="stylesheet" href="landing.css?v=scroll1">
+  <script defer src="opening.js?v=scroll1"></script>
+  <script defer src="showcase.js?v=scroll1"></script>
+  <script defer src="landing.js?v=20261206"></script>
   <title>Toybox Survival</title>
 </head>
-<body class="intro-page">
-  <main class="intro" aria-labelledby="intro-title">
-    <h1 id="intro-title" class="visually-hidden">Toybox Survival</h1>
-    <div class="intro-screen">
-      <video id="opening-film" width="540" height="960" poster="media/opening-poster.webp" preload="auto"
-        muted playsinline controls aria-label="The Toybox Survival opening film" aria-describedby="opening-description">
-        <source src="media/rescue-opening.webm" type="video/webm">
-        <source src="media/rescue-opening.mp4" type="video/mp4">
-        <a href="media/rescue-opening.mp4">Download the opening film</a>
-      </video>
-      <button class="intro-listen" data-intro-listen type="button" aria-controls="opening-film" hidden>
-        <span>Watch from the start with sound</span>
-      </button>
-    </div>
-    <div class="intro-bar">
-      <a class="intro-skip" href="gameplay.html">Skip intro <span aria-hidden="true">→</span></a>
-      <button class="film-button" type="button" data-intro-play aria-controls="opening-film" aria-label="Play opening" title="Play opening" hidden>
-        <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></svg>
-        <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 5v14m6-14v14"/></svg>
-      </button>
-    </div>
-    <p id="opening-description" class="visually-hidden">A witch’s shadow falls over a child’s playroom. The toys turn into monsters and vanish into a portal inside the toybox. The child jumps in after them and emerges in the desert as Mochi.</p>
+<body>
+  <a class="skip-link" href="#rescue">Skip the opening</a>
+  <main id="main">
+    <section class="intro chapter" aria-labelledby="intro-title">
+      <h1 id="intro-title" class="visually-hidden">Toybox Survival</h1>
+      <div class="intro-screen">
+        <video id="opening-film" width="540" height="960" poster="media/opening-poster.webp" preload="auto"
+          muted playsinline controls aria-label="The Toybox Survival opening film" aria-describedby="opening-description">
+          <source src="media/rescue-opening.webm" type="video/webm">
+          <source src="media/rescue-opening.mp4" type="video/mp4">
+          <a href="media/rescue-opening.mp4">Download the opening film</a>
+        </video>
+        <button class="intro-listen" data-intro-listen type="button" aria-controls="opening-film" hidden>
+          <span>Watch from the start with sound</span>
+        </button>
+      </div>
+      <header class="opening-brand" aria-hidden="true">
+        <img src="media/mochi.webp" width="34" height="34" alt="">
+        <span>Toybox Survival</span>
+      </header>
+      <div class="intro-bar">
+        <a class="intro-skip" href="#rescue">Scroll to gameplay <span aria-hidden="true">↓</span></a>
+        <button class="film-button" type="button" data-intro-play aria-controls="opening-film" aria-label="Play opening" title="Play opening" hidden>
+          <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></svg>
+          <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 5v14m6-14v14"/></svg>
+        </button>
+      </div>
+      <p id="opening-description" class="visually-hidden">A witch’s shadow falls over a child’s playroom. The toys turn into monsters and vanish into a portal inside the toybox. The child jumps in after them and emerges in the desert as Mochi.</p>
+    </section>
+
+    <section id="rescue" class="chapter chapter-combat" aria-labelledby="rescue-title">
+      <div class="chapter-inner wrap">
+        <div class="chapter-copy">
+          <h2 id="rescue-title">Bring the toys home.</h2>
+          <p>A witch turned your toys into monsters. Fight through four worlds, defeat the bosses, and break the curse.</p>
+        </div>
+        <figure class="chapter-media" data-chapter-media>
+          <div class="chapter-frame">
+            <video width="450" height="800" poster="media/gameplay-reel-poster.webp" preload="none"
+              muted playsinline loop controls aria-label="Mochi fights a swarm and dodges a boss attack.">
+              <source src="media/gameplay-reel.webm" type="video/webm">
+              <source src="media/gameplay-reel.mp4" type="video/mp4">
+              <a href="media/gameplay-reel.mp4">Download the preview</a>
+            </video>
+            <button class="film-button chapter-toggle" type="button" data-chapter-toggle aria-label="Play preview" title="Play preview" hidden>
+              <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></svg>
+              <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 5v14m6-14v14"/></svg>
+            </button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="progress" class="chapter chapter-progress" aria-labelledby="progress-title">
+      <div class="chapter-inner wrap">
+        <div class="chapter-copy">
+          <h2 id="progress-title">Make the next run count.</h2>
+          <p>Pick upgrades as you level up. Build a higher Combat score and see where you place in the weekly rankings.</p>
+        </div>
+        <figure class="chapter-media" data-chapter-media>
+          <div class="chapter-frame">
+            <video width="450" height="800" poster="media/rescue-progress-poster.webp" preload="none"
+              muted playsinline loop controls aria-label="An in-game level-up choice followed by the run results.">
+              <source src="media/rescue-progress.webm" type="video/webm">
+              <source src="media/rescue-progress.mp4" type="video/mp4">
+              <a href="media/rescue-progress.mp4">Download the preview</a>
+            </video>
+            <button class="film-button chapter-toggle" type="button" data-chapter-toggle aria-label="Play preview" title="Play preview" hidden>
+              <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></svg>
+              <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 5v14m6-14v14"/></svg>
+            </button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="gear" class="chapter chapter-gear" aria-labelledby="gear-title">
+      <div class="chapter-inner wrap">
+        <div class="chapter-copy">
+          <h2 id="gear-title">Gear for the next rescue.</h2>
+          <p>Earn equipment and build a loadout that suits how you play. Take it with you into the next fight.</p>
+        </div>
+        <figure class="chapter-media" data-chapter-media>
+          <div class="chapter-frame">
+            <video width="450" height="800" poster="media/rescue-gear-poster.webp" preload="none"
+              muted playsinline loop controls aria-label="A gear reward reveal and Mochi’s equipped loadout.">
+              <source src="media/rescue-gear.webm" type="video/webm">
+              <source src="media/rescue-gear.mp4" type="video/mp4">
+              <a href="media/rescue-gear.mp4">Download the preview</a>
+            </video>
+            <button class="film-button chapter-toggle" type="button" data-chapter-toggle aria-label="Play preview" title="Play preview" hidden>
+              <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></svg>
+              <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 5v14m6-14v14"/></svg>
+            </button>
+          </div>
+        </figure>
+      </div>
+    </section>
   </main>
+
+  <div id="download" class="closing chapter">
+    <section class="download wrap" aria-labelledby="download-title">
+      <div class="release-links">
+        <h2 id="download-title">Download Toybox Survival</h2>
+        <div class="stores" aria-label="Store availability">
+          <div class="store" data-store="ios">
+            <span data-store-status>App Store · Coming soon</span>
+            <a class="store-link" data-store-link="ios" hidden>Download on the App Store</a>
+          </div>
+          <div class="store" data-store="android">
+            <span data-store-status>Google Play · Planned</span>
+            <a class="store-link" data-store-link="android" hidden>Get it on Google Play</a>
+          </div>
+        </div>
+        <a class="installed" data-explicit-launch href="toybox-turret://">Open installed game <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="thanks">
+        <img src="media/mochi.webp" width="88" height="88" loading="lazy" alt="">
+        <h2>Thanks for sticking around.</h2>
+        <p>With so many apps and games arriving every day, many made with AI, we’re grateful you spent a little of your time with Toybox Survival.</p>
+      </div>
+    </section>
+  <footer class="site-footer wrap" id="support">
+    <section class="footer-social" id="socials" aria-label="Social profiles">
+      <p data-social-status>Socials coming soon</p>
+      <ul>
+        <li><span>Instagram</span><a data-social-link="instagram" hidden>Instagram</a></li>
+        <li><span>TikTok</span><a data-social-link="tiktok" hidden>TikTok</a></li>
+        <li><span>Facebook</span><a data-social-link="facebook" hidden>Facebook</a></li>
+        <li><span>X</span><a data-social-link="x" hidden>X</a></li>
+        <li><span>YouTube</span><a data-social-link="youtube" hidden>YouTube</a></li>
+      </ul>
+    </section>
+    <div class="footer-meta">
+      <p>© Oytun Yegin</p>
+      <nav aria-label="Support and privacy">
+        <a href="contact.html">Private support</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+  </div>
 </body>
 </html>
