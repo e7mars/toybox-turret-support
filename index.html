@@ -3,152 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F8EAD1">
-  <meta name="description" content="Toybox Survival is a single-player toybox survival game: move, dodge, build your weapons, and learn four worlds of bosses.">
-  <meta property="og:title" content="Toybox Survival — Tiny buddy. Big boss battles.">
-  <meta property="og:description" content="Move, dodge, build a toy turret, and take on readable bosses in four colorful worlds.">
+  <meta name="theme-color" content="#F1F0F8">
+  <meta name="description" content="A shadow crossed the playroom. The toybox opened. Then the toys were gone. Watch the opening of Toybox Survival.">
+  <meta property="og:title" content="Toybox Survival">
+  <meta property="og:description" content="A shadow crossed the playroom. The toybox opened. Then the toys were gone.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://e7mars.github.io/toybox-turret-support/">
+  <meta property="og:image" content="https://e7mars.github.io/toybox-turret-support/media/toybox-survival-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A child in a cardboard robot helmet looks toward a witch’s shadow in the playroom.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://e7mars.github.io/toybox-turret-support/">
-  <link rel="icon" href="robot-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="media/mochi.webp" type="image/webp">
   <link rel="stylesheet" href="landing.css">
   <script defer src="landing.js"></script>
-  <title>Toybox Survival — Tiny buddy. Big boss battles.</title>
+  <script defer src="opening.js"></script>
+  <title>Toybox Survival</title>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to the game</a>
-  <div class="site-shell">
-    <header class="site-header">
-      <a class="brand" href="./" aria-label="Toybox Survival home">
-        <img src="robot-icon.svg" width="44" height="44" alt="">
-        <span>Toybox<br><b>Survival</b></span>
-      </a>
-      <nav aria-label="Page navigation">
-        <a href="#play">Play</a>
-        <a href="#worlds">Worlds</a>
-        <a href="#support">Support</a>
-        <a href="privacy.html">Privacy</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./">
+      <img src="media/mochi.webp" width="42" height="42" alt="">
+      <span>Toybox Survival</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#story">Story</a>
+      <a href="#worlds">Worlds</a>
+      <a href="#support">Support</a>
+      <a href="#socials">Socials</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" id="story" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">The toys vanished.</h1>
+        <p>A shadow crossed the playroom. Light spilled from the toybox. Would you jump in after them?</p>
+        <div class="hero-actions">
+          <button class="button button-primary" type="button" data-story-toggle aria-controls="opening-film" hidden>Play the opening</button>
+          <a class="hero-link" href="#worlds">See what’s beyond <span aria-hidden="true">↓</span></a>
+        </div>
+
+      </div>
+
+      <figure class="opening">
+        <video id="opening-film" width="540" height="960" poster="media/opening-poster.webp" preload="metadata"
+          muted playsinline controls aria-label="The Toybox Survival opening teaser">
+          <source src="media/toybox-opening.webm" type="video/webm">
+          <source src="media/toybox-opening.mp4" type="video/mp4">
+          <a href="media/toybox-opening.mp4">Download the opening teaser</a>
+        </video>
+        <figcaption>
+          <details>
+            <summary>Read the scene</summary>
+            <p>A child in a cardboard robot helmet plays with a wind-up beetle and a little red car. A witch’s shadow falls across the room. The toys twist into monsters and vanish into a portal inside the toybox. The child jumps in after them.</p>
+          </details>
+        </figcaption>
+      </figure>
+      <ol class="story-chapters" data-story-chapters aria-label="Opening scenes" hidden>
+          <li><button type="button" data-story-scene="playtime" data-story-time="0" aria-current="step">
+            <img src="media/opening-playtime.webp" width="280" height="200" alt=""><span>Playtime</span>
+          </button></li>
+          <li><button type="button" data-story-scene="shadow" data-story-time="3.5">
+            <img src="media/opening-shadow.webp" width="280" height="200" alt=""><span>The shadow</span>
+          </button></li>
+          <li><button type="button" data-story-scene="curse" data-story-time="8">
+            <img src="media/opening-curse.webp" width="280" height="200" alt=""><span>The curse</span>
+          </button></li>
+          <li><button type="button" data-story-scene="leap" data-story-time="13.5">
+            <img src="media/opening-leap.webp" width="280" height="200" alt=""><span>The leap</span>
+          </button></li>
+      </ol>
+    </section>
+
+    <section id="worlds" class="worlds" aria-labelledby="worlds-title">
+      <div class="worlds-copy">
+        <h2 id="worlds-title">Then you wake up as Mochi.</h2>
+        <p>Your toys are out there. Follow them through four worlds and break the spell that turned them into monsters.</p>
+        <ul class="world-grid">
+          <li class="world dunes">Sunbeam Dunes</li>
+          <li class="world meadow">Breezy Meadow</li>
+          <li class="world frost">Frostfall Lake</li>
+          <li class="world fire">Ember Hollow</li>
+        </ul>
+        <a class="button button-primary" data-explicit-launch href="toybox-turret://">Open installed game <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <figure class="hero-gameplay">
+        <img id="gameplay-clip" src="media/toybox-gameplay-poster.webp" width="400" height="340"
+          data-gameplay-clip="media/toybox-gameplay.gif" loading="lazy"
+          alt="Mochi weaving through a crowd of cursed toys in Sunbeam Dunes.">
+        <figcaption>
+          <strong>Gameplay preview</strong>
+          <button type="button" data-gameplay-toggle aria-controls="gameplay-clip" hidden>Play preview</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="availability" aria-label="Store availability">
+      <div class="store" data-store="ios">
+        <strong>iPhone &amp; iPad</strong>
+        <span data-store-status>App Store release pending</span>
+        <a data-store-link="ios" hidden>Download on the App Store</a>
+      </div>
+      <div class="store" data-store="android">
+        <strong>Android</strong>
+        <span data-store-status>Google Play planned for later</span>
+        <a data-store-link="android" hidden>Get it on Google Play</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer wrap" id="support">
+    <section class="footer-social" id="socials" aria-labelledby="social-title">
+      <h2 id="social-title">Follow Toybox Survival</h2>
+      <p data-social-status>Social profiles coming soon.</p>
+      <ul>
+        <li><span>Instagram</span><a data-social-link="instagram" hidden>Instagram</a></li>
+        <li><span>TikTok</span><a data-social-link="tiktok" hidden>TikTok</a></li>
+        <li><span>Facebook</span><a data-social-link="facebook" hidden>Facebook</a></li>
+        <li><span>X</span><a data-social-link="x" hidden>X</a></li>
+        <li><span>YouTube</span><a data-social-link="youtube" hidden>YouTube</a></li>
+      </ul>
+    </section>
+    <div class="footer-meta">
+      <p>© Oytun Yegin</p>
+      <nav aria-label="Support and privacy">
+        <a href="contact.html">Private support</a>
+        <a href="privacy.html">Privacy policy</a>
       </nav>
-    </header>
-
-    <main id="main">
-      <section class="hero" id="play" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> A single-player toybox survival game</p>
-          <h1 id="hero-title">Tiny buddy.<br><em>Big</em> boss battles.</h1>
-          <p class="lede">Move, dodge pink warnings, and let Popper do the shooting. Each run is a chance to build a new little weapon combo and learn one more boss tell.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" id="open-game" data-explicit-launch href="toybox-turret://">
-              Open Toybox Survival <span aria-hidden="true">↗</span>
-            </a>
-            <a class="text-action" href="#how-it-works">See how it plays <span aria-hidden="true">↓</span></a>
-          </div>
-          <p class="tap-note">This opens the installed app only after you tap it. If nothing opens, the game is not installed on this device yet.</p>
-        </div>
-
-        <div class="toy-scene" role="img" aria-label="Toybox Survival's mint robot is ready to dodge a pink warning circle and a group of colorful toy enemies.">
-          <div class="scene-grid" aria-hidden="true"></div>
-          <span class="scene-spark spark-one" aria-hidden="true">✦</span>
-          <span class="scene-spark spark-two" aria-hidden="true">✦</span>
-          <span class="scene-spark spark-three" aria-hidden="true">✦</span>
-          <span class="toy toy-coral" aria-hidden="true"></span>
-          <span class="toy toy-lavender" aria-hidden="true"></span>
-          <span class="toy toy-yellow" aria-hidden="true"></span>
-          <span class="projectile" aria-hidden="true"></span>
-          <span class="warning-ring" aria-hidden="true"></span>
-          <img class="hero-robot" src="robot-icon.svg" width="240" height="240" alt="">
-          <p class="scene-label"><span aria-hidden="true">✦</span> Dodge. Build. Repeat.</p>
-        </div>
-      </section>
-
-      <section class="release-card" aria-label="Release availability">
-        <div>
-          <p class="eyebrow">Release status</p>
-          <p><strong>The iPhone and iPad release is being prepared.</strong> The App Store link will appear here when the game is public. Android is planned for later.</p>
-        </div>
-        <div class="store-row" aria-label="Store availability">
-          <a class="store-button is-disabled" data-store-link="ios" aria-disabled="true" tabindex="-1">
-            <span class="store-mark" aria-hidden="true">●</span><span>App Store<small>Release pending</small></span>
-          </a>
-          <a class="store-button is-disabled" data-store-link="android" aria-disabled="true" tabindex="-1">
-            <span class="store-mark store-mark-android" aria-hidden="true">◆</span><span>Google Play<small>Planned for later</small></span>
-          </a>
-        </div>
-      </section>
-
-      <section class="campaign-section" id="worlds" aria-labelledby="worlds-title">
-        <div class="campaign-copy">
-          <p class="eyebrow"><span></span> Four colorful worlds</p>
-          <h2 id="worlds-title">Four bosses each. Endless when you want more.</h2>
-          <p>Clear four bosses to unlock the next world. Each one brings a new toy crowd, terrain twist, and boss roster to learn before you take your build further.</p>
-          <p class="campaign-format">Finished run cards share a neutral game link. Older Daily links now open this page only—they do not choose a mode or start a run.</p>
-        </div>
-        <aside class="campaign-panel" aria-label="Choose a run in the installed game">
-          <p class="campaign-panel-kicker">Choose your next run</p>
-          <strong>Choose a world. Then keep going in Endless.</strong>
-          <p>Open the installed game, choose a world from the carousel, and survive its endless toybox run.</p>
-          <div class="campaign-actions">
-            <a class="button button-dark" data-explicit-launch href="toybox-turret://">Open Toybox Survival <span aria-hidden="true">↗</span></a>
-          </div>
-        </aside>
-      </section>
-
-      <section class="how-section" id="how-it-works" aria-labelledby="how-title">
-        <div class="section-heading">
-          <p class="eyebrow">Easy to start, deep enough to keep</p>
-          <h2 id="how-title">Your thumb moves. Your buddy fires.</h2>
-          <p>You can begin without a rulebook. The choices stack up as you learn the worlds.</p>
-        </div>
-        <ol class="steps">
-          <li>
-            <span class="step-icon step-move" aria-hidden="true">↗</span>
-            <div><h3>Move through the mess</h3><p>Drag, brake, and Dash out of the marked danger. Popper fires automatically.</p></div>
-          </li>
-          <li>
-            <span class="step-icon step-stars" aria-hidden="true">✦</span>
-            <div><h3>Pick a boost</h3><p>Collect stars and choose one clear upgrade whenever the action pauses.</p></div>
-          </li>
-          <li>
-            <span class="step-icon step-boss" aria-hidden="true">◎</span>
-            <div><h3>Clear a world</h3><p>Beat four bosses in one run to clear a world. Your first boss also opens daily gear pulls.</p></div>
-          </li>
-        </ol>
-      </section>
-
-      <section class="build-section" aria-labelledby="build-title">
-        <div class="build-art" aria-hidden="true">
-          <div class="build-orbit orbit-one"></div>
-          <div class="build-orbit orbit-two"></div>
-          <span class="build-dot dot-one"></span><span class="build-dot dot-two"></span><span class="build-dot dot-three"></span>
-          <img src="robot-icon.svg" width="154" height="154" alt="">
-        </div>
-        <div>
-          <p class="eyebrow">Make it yours</p>
-          <h2 id="build-title">Pick a launcher. Make it yours.</h2>
-          <p>Start with Popper. Knock out 20 toys in one Sunbeam Dunes run to earn Bubble Beam, or 60 to earn Spark Link. Open Loadout to wear your new launcher for the next run.</p>
-          <ul class="check-list">
-            <li>Boss moves tell you where danger will land.</li>
-            <li>Each world brings its own toys, terrain, and boss roster.</li>
-            <li>Boss wins raise your equipped launcher one rank for that run. At Rank V, the next boost adds 5% Launcher Power.</li>
-            <li>Wear gear to change your stats. Choose a look to give your buddy a new outfit.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="support-panel" id="support" aria-labelledby="support-title">
-        <div>
-          <p class="eyebrow">Need a hand?</p>
-          <h2 id="support-title">Support is one tap away.</h2>
-          <p>Send a private message and check replies here or in the updated game. No email address or game account needed. If you're under 13, ask a parent to help.</p>
-        </div>
-        <a class="button button-secondary" href="contact.html">Private support <span aria-hidden="true">↗</span></a>
-      </section>
-    </main>
-
-    <footer>
-      <p>© Oytun Yegin · <a href="privacy.html">Privacy policy</a> · <a href="#support">Support</a></p>
-    </footer>
-  </div>
-  <noscript><p class="noscript-note">The installed-app button still works without JavaScript.</p></noscript>
+    </div>
+  </footer>
 </body>
 </html>
