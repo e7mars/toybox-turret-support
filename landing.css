@@ -105,6 +105,146 @@ nav a {
 
 nav a:hover, nav a:focus-visible { text-decoration: underline; }
 
+.cinema-header {
+  color: var(--stage-ink);
+  background: #191428;
+  border-bottom: 1px solid #ffffff24;
+}
+
+.cinema {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--stage-ink);
+  background: #191428;
+}
+
+.cinema::before {
+  position: absolute;
+  z-index: -1;
+  inset: -3rem -3rem 0;
+  background:
+    linear-gradient(90deg, #191428 4%, #191428bb 49%, #19142824),
+    url("media/opening-poster.webp") center 47% / cover;
+  content: "";
+  filter: blur(32px);
+  opacity: .58;
+  pointer-events: none;
+}
+
+.cinema-inner {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(1.15rem, 4vw, 4rem);
+  padding-block: clamp(1rem, 3vw, 2rem) clamp(1.5rem, 4vw, 3rem);
+}
+
+.cinema-film { width: 100%; }
+
+.cinema-frame {
+  position: relative;
+  width: min(100%, clamp(16rem, 43vh, 29rem));
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: clamp(.8rem, 1.6vw, 1.4rem);
+  background: #211b36;
+  outline: 1px solid #ffffff42;
+  box-shadow: 0 1rem 3.5rem #0c091aa0;
+}
+
+.cinema-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+}
+
+.cinema-controls {
+  position: absolute;
+  right: .65rem;
+  bottom: .75rem;
+  display: flex;
+  gap: .4rem;
+}
+
+.cinema-controls button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #ffffff64;
+  border-radius: 50%;
+  color: #fff;
+  background: #191428dc;
+  cursor: pointer;
+}
+
+.cinema-controls button:hover { background: #3f3459; }
+.cinema :focus-visible, .cinema-header :focus-visible { outline-color: var(--action); }
+
+.cinema-controls svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cinema-progress {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 3px;
+  border: 0;
+  appearance: none;
+  color: var(--action);
+  background: #171225aa;
+}
+
+.cinema-progress::-webkit-progress-bar { background: #171225aa; }
+.cinema-progress::-webkit-progress-value { background: var(--action); }
+.cinema-progress::-moz-progress-bar { background: var(--action); }
+
+.cinema-copy { width: 100%; }
+
+.cinema h1 {
+  max-width: 11ch;
+  font: 600 clamp(2.65rem, 7vw, 6.25rem)/.95 var(--display);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.cinema-copy > p {
+  max-width: 33ch;
+  margin-top: .85rem;
+  color: var(--stage-soft);
+  font-size: clamp(1rem, 2vw, 1.275rem);
+}
+
+.cinema-next {
+  display: inline-flex;
+  gap: .55rem;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .65rem;
+  color: var(--action);
+  font-weight: 800;
+  text-underline-offset: .22em;
+}
+
+.cinema-description {
+  padding-block: .6rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.cinema-description summary { width: fit-content; min-height: 44px; padding-block: .55rem; cursor: pointer; }
+.cinema-description p { max-width: 66ch; padding-bottom: .6rem; }
+
 .hero {
   position: relative;
   isolation: isolate;
@@ -164,18 +304,6 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; }
 
 .button-primary:hover { background: #f0ffad; }
 .hero-link { text-underline-offset: .25em; }
-.hero-link.button-primary { color: var(--ink); }
-
-[data-story-toggle]:not(.button-primary) {
-  padding: .5rem .65rem .5rem 0;
-  border: 0;
-  color: inherit;
-  background: none;
-  font: inherit;
-  font-weight: 800;
-  cursor: pointer;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -186,9 +314,9 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; }
   white-space: nowrap;
 }
 
-.opening, .gameplay-reel { min-width: 0; }
+.gameplay-reel { min-width: 0; }
 
-.opening video, .gameplay-reel video {
+.gameplay-reel video {
   display: block;
   width: min(100%, 19rem);
   height: auto;
@@ -200,17 +328,13 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; }
   box-shadow: 0 1.4rem 3.5rem #0c091ab3;
 }
 
-.opening figcaption, .gameplay-reel figcaption {
+.gameplay-reel figcaption {
   width: min(100%, 19rem);
   margin: .65rem auto 0;
   color: var(--stage-soft);
   font-size: .875rem;
+  text-align: center;
 }
-
-.opening summary { padding-block: .6rem; cursor: pointer; }
-.opening details p { margin-top: .25rem; }
-
-.gameplay-reel figcaption { text-align: center; }
 
 .gameplay-guide {
   display: grid;
@@ -317,6 +441,9 @@ h2 {
 }
 
 @media (min-width: 48rem) {
+  .cinema-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cinema-film { grid-column: 2; grid-row: 1; }
+  .cinema-copy { grid-column: 1; grid-row: 1; }
   .hero { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
 
   .hero::before {
@@ -336,6 +463,7 @@ h2 {
 }
 
 @media (max-width: 47.99rem) {
-  .opening video, .opening figcaption,
+  .cinema-frame { width: min(100%, 25rem, 37svh); }
+  .cinema h1 { max-width: none; }
   .gameplay-reel video, .gameplay-reel figcaption { width: min(100%, 16rem); }
 }

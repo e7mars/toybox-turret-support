@@ -16,55 +16,67 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://e7mars.github.io/toybox-turret-support/">
   <link rel="icon" href="media/mochi.webp" type="image/webp">
-  <link rel="stylesheet" href="landing.css?v=20261206">
+  <link rel="stylesheet" href="landing.css?v=cinema2">
   <script defer src="landing.js?v=20261206"></script>
-  <script defer src="opening.js?v=20261206"></script>
+  <script defer src="opening.js?v=cinema2"></script>
   <title>Toybox Survival</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="brand" href="./">
-      <img src="media/mochi.webp" width="42" height="42" alt="">
-      <span>Toybox Survival</span>
-    </a>
-    <nav aria-label="Main navigation">
-      <a href="./" aria-current="page">Story</a>
-      <a href="gameplay.html">Gameplay</a>
-      <a href="#support">Support</a>
-      <a href="#socials">Socials</a>
-    </nav>
+  <header class="cinema-header">
+    <div class="site-header wrap">
+      <a class="brand" href="./">
+        <img src="media/mochi.webp" width="42" height="42" alt="">
+        <span>Toybox Survival</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="gameplay.html">Gameplay</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="main" class="wrap">
-    <section class="hero" id="story" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">The toys vanished.</h1>
-        <p>A shadow crossed the playroom. Light spilled from the toybox. Would you jump in after them?</p>
-        <div class="hero-actions">
-          <button class="button button-primary" type="button" data-story-toggle aria-controls="opening-film" hidden>Play opening with sound</button>
-          <a class="hero-link" href="gameplay.html" data-gameplay-next>See gameplay <span aria-hidden="true">→</span></a>
-        </div>
-        <p class="visually-hidden" role="status" data-story-status></p>
-      </div>
+  <main id="main">
+    <section id="story" class="cinema" aria-labelledby="hero-title">
+      <div class="cinema-inner wrap">
+        <figure class="cinema-film">
+          <div class="cinema-frame">
+            <video id="opening-film" width="540" height="960" poster="media/opening-poster.webp" preload="metadata"
+              muted playsinline controls aria-label="The Toybox Survival opening film">
+              <source src="media/rescue-opening.webm" type="video/webm">
+              <source src="media/rescue-opening.mp4" type="video/mp4">
+              <a href="media/rescue-opening.mp4">Download the opening film</a>
+            </video>
+            <div class="cinema-controls" data-film-controls hidden>
+              <button type="button" data-story-toggle aria-controls="opening-film" aria-label="Play opening" title="Play opening">
+                <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></svg>
+                <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 5v14m6-14v14"/></svg>
+                <svg data-icon="replay" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>
+              </button>
+              <button type="button" data-story-sound aria-controls="opening-film" aria-label="Turn sound on" title="Turn sound on">
+                <svg data-icon="muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h4l4-4v12l-4-4H4Zm12 0 5 5m0-5-5 5"/></svg>
+                <svg data-icon="sound" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 10h4l4-4v12l-4-4H4Zm12-1a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+              </button>
+            </div>
+            <progress class="cinema-progress" data-film-progress value="0" max="1" aria-label="Opening progress" hidden></progress>
+          </div>
+        </figure>
 
-      <figure class="opening">
-        <video id="opening-film" width="540" height="960" poster="media/opening-poster.webp" preload="metadata"
-          playsinline controls aria-label="The Toybox Survival opening film">
-          <source src="media/rescue-opening.webm" type="video/webm">
-          <source src="media/rescue-opening.mp4" type="video/mp4">
-          <a href="media/rescue-opening.mp4">Download the opening film</a>
-        </video>
-        <figcaption>
-          <details>
-            <summary>Read the opening</summary>
-            <p>A child in a cardboard robot helmet plays with a wind-up beetle and a little red car. A witch’s shadow falls across the room. The toys twist into monsters and vanish into a portal inside the toybox. The child jumps in after them and emerges as Mochi, a little mint-green robot in the desert.</p>
-          </details>
-        </figcaption>
-      </figure>
+        <div class="cinema-copy">
+          <h1 id="hero-title">The toys vanished.</h1>
+          <p>A shadow crossed the playroom. Light spilled from the toybox. Would you jump in after them?</p>
+          <a class="cinema-next" href="gameplay.html" data-gameplay-next>See gameplay <span aria-hidden="true">→</span></a>
+          <p class="visually-hidden" role="status" data-story-status></p>
+        </div>
+      </div>
     </section>
 
-    <section class="availability" aria-label="Store availability">
+    <details class="cinema-description wrap">
+      <summary>Read the opening</summary>
+      <p>A child in a cardboard robot helmet plays with a wind-up beetle and a little red car. A witch’s shadow falls across the room. The toys twist into monsters and vanish into a portal inside the toybox. The child jumps in after them and emerges as Mochi, a little mint-green robot in the desert.</p>
+    </details>
+
+    <section class="availability wrap" aria-label="Store availability">
       <div class="store" data-store="ios">
         <strong>iPhone &amp; iPad</strong>
         <span data-store-status>App Store release pending</span>
