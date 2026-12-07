@@ -40,25 +40,4 @@
   } else if (socialLinks.some(link => !link.hidden)) {
     socialStatus.textContent = "More social profiles coming soon.";
   }
-
-  const clip = document.querySelector("[data-gameplay-clip]");
-  const toggle = document.querySelector("[data-gameplay-toggle]");
-  const poster = clip.getAttribute("src");
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let playing = false;
-
-  function setPlaying(next) {
-    playing = next;
-    clip.src = playing ? clip.dataset.gameplayClip : poster;
-    toggle.textContent = playing ? "Pause preview" : "Play preview";
-  }
-
-  toggle.addEventListener("click", () => setPlaying(!playing));
-  clip.addEventListener("error", () => {
-    if (playing) setPlaying(false);
-  });
-  motion.addEventListener("change", event => {
-    if (event.matches) setPlaying(false);
-  });
-  toggle.hidden = false;
 })();

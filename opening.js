@@ -2,61 +2,51 @@
   "use strict";
 
   const video = document.querySelector("#opening-film");
-  const stage = document.querySelector("#story");
   const toggle = document.querySelector("[data-story-toggle]");
-  const chapters = document.querySelector("[data-story-chapters]");
-  const scenes = Array.from(chapters.querySelectorAll("[data-story-time]"), button => ({
-    button,
-    start: Number(button.dataset.storyTime),
-    name: button.dataset.storyScene,
-  }));
+  const next = document.querySelector("[data-gameplay-next]");
+  const status = document.querySelector("[data-story-status]");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let started = false;
 
-  function syncScene() {
-    const current = scenes.reduce((active, scene) => video.currentTime >= scene.start ? scene : active, scenes[0]);
-    if (stage.dataset.scene === current.name) return;
-    stage.dataset.scene = current.name;
-    for (const scene of scenes) {
-      if (scene === current) scene.button.setAttribute("aria-current", "step");
-      else scene.button.removeAttribute("aria-current");
-    }
-  }
-
-  function syncPlayback() {
-    toggle.textContent = video.ended ? "Replay the opening" : video.paused ? "Play the opening" : "Pause the opening";
-  }
-
-  function play() {
-    video.play().catch(syncPlayback);
-  }
-
-  toggle.addEventListener("click", () => {
-    if (video.paused) play();
-    else video.pause();
-  });
-
-  for (const scene of scenes) {
-    scene.button.addEventListener("click", () => {
-      video.currentTime = scene.start;
-      syncScene();
+  function play(showControlsOnFailure = false) {
+    video.play().catch(() => {
+      video.controls = started || showControlsOnFailure;
     });
   }
 
-  for (const event of ["play", "pause", "ended"]) video.addEventListener(event, syncPlayback);
-  video.addEventListener("timeupdate", syncScene);
-  video.addEventListener("seeked", syncScene);
-  video.addEventListener("error", () => {
+  video.addEventListener("play", () => {
+    started = true;
     video.controls = true;
-    toggle.hidden = true;
-    chapters.hidden = true;
+    toggle.textContent = "Pause opening";
+    status.textContent = "";
   });
+
+  video.addEventListener("pause", () => {
+    toggle.textContent = video.ended ? "Replay opening" : "Resume opening";
+  });
+
+  video.addEventListener("ended", () => {
+    toggle.textContent = "Replay opening";
+    toggle.classList.remove("button-primary");
+    next.classList.add("button", "button-primary");
+    status.textContent = "The opening has finished. Continue to gameplay.";
+  });
+
+  video.addEventListener("error", () => {
+    toggle.hidden = true;
+    video.controls = true;
+  });
+
+  toggle.addEventListener("click", () => {
+    if (video.paused) play(true);
+    else video.pause();
+  });
+
   motion.addEventListener("change", event => {
     if (event.matches) video.pause();
   });
 
   video.controls = false;
   toggle.hidden = false;
-  chapters.hidden = false;
-  syncScene();
   if (!motion.matches) play();
 })();

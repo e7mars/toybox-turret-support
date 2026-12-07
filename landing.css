@@ -106,7 +106,6 @@ nav a {
 nav a:hover, nav a:focus-visible { text-decoration: underline; }
 
 .hero {
-  --scene-art: url("media/opening-playtime.webp");
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -118,28 +117,6 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; }
   background-color: var(--stage);
   background-image: radial-gradient(ellipse at 80% 45%, #0000, #141020a8);
   border-radius: clamp(1.15rem, 3vw, 2rem);
-}
-
-.hero[data-scene="playtime"] { background-color: #45303b; }
-
-.hero[data-scene="shadow"] {
-  --scene-art: url("media/opening-shadow.webp");
-  background-color: #302345;
-}
-
-.hero[data-scene="curse"] {
-  --scene-art: url("media/opening-curse.webp");
-  background-color: #3b2047;
-}
-
-.hero[data-scene="leap"] {
-  --scene-art: url("media/opening-leap.webp");
-  background-color: #203a45;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero { transition: background-color .75s ease; }
-  .story-chapters button { transition: border-color .25s ease, background-color .25s ease; }
 }
 
 .hero h1 {
@@ -187,10 +164,31 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; }
 
 .button-primary:hover { background: #f0ffad; }
 .hero-link { text-underline-offset: .25em; }
+.hero-link.button-primary { color: var(--ink); }
 
-.opening { min-width: 0; }
+[data-story-toggle]:not(.button-primary) {
+  padding: .5rem .65rem .5rem 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
 
-.opening video {
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.opening, .gameplay-reel { min-width: 0; }
+
+.opening video, .gameplay-reel video {
   display: block;
   width: min(100%, 19rem);
   height: auto;
@@ -202,7 +200,7 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; }
   box-shadow: 0 1.4rem 3.5rem #0c091ab3;
 }
 
-.opening figcaption {
+.opening figcaption, .gameplay-reel figcaption {
   width: min(100%, 19rem);
   margin: .65rem auto 0;
   color: var(--stage-soft);
@@ -212,71 +210,22 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; }
 .opening summary { padding-block: .6rem; cursor: pointer; }
 .opening details p { margin-top: .25rem; }
 
-.story-chapters {
+.gameplay-reel figcaption { text-align: center; }
+
+.gameplay-guide {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .4rem;
-  max-width: 32rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  list-style: none;
+  gap: 1rem 2rem;
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--edge);
 }
 
-.story-chapters button {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  padding: 0;
-  border: 1px solid #ffffff50;
-  border-radius: .7rem;
-  color: var(--stage-ink);
-  background: #211b36b3;
-  font: 800 .8rem/1.2 Nunito, system-ui, sans-serif;
-  cursor: pointer;
-}
+.gameplay-guide article { min-width: 0; }
 
-.story-chapters img { width: 100%; height: auto; }
-.story-chapters span { display: block; padding: .45rem .15rem; }
-.story-chapters button[aria-current="step"], .story-chapters button:hover { border-color: var(--action); }
-.story-chapters button[aria-current="step"] { color: var(--action); background: var(--stage); }
+.gameplay-guide h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
 
-.hero-gameplay {
-  margin-inline: auto;
-  width: min(100%, 30rem);
-  overflow: hidden;
-  background: var(--stage-edge);
-  border: 1px solid var(--stage-edge);
-  border-radius: 1.1rem;
-}
-
-.hero-gameplay img {
-  width: 100%;
-  height: auto;
-}
-
-.hero-gameplay figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .15rem .7rem;
-  padding: .2rem .75rem;
-  color: var(--stage-soft);
-  font-size: .875rem;
-}
-
-.hero-gameplay strong { color: var(--stage-ink); }
-
-.hero-gameplay button {
-  min-height: 44px;
-  padding-inline: .4rem;
-  border: 0;
-  color: var(--stage-ink);
-  background: transparent;
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: .22em;
-  cursor: pointer;
+.gameplay-guide p {
+  margin-top: .55rem;
+  color: var(--muted);
 }
 
 .availability {
@@ -296,16 +245,7 @@ nav a:hover, nav a:focus-visible { text-decoration: underline; }
 .store span, .footer-social p, .footer-meta p { color: var(--muted); }
 .store a { color: var(--primary); }
 
-.worlds {
-  display: grid;
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  padding-block: clamp(2rem, 5vw, 4rem);
-}
-
-.worlds-copy > p { margin-top: .65rem; max-width: 40ch; color: var(--muted); }
-.worlds .button { margin-top: 1.1rem; }
-.worlds .hero-gameplay { width: min(100%, 25rem); }
+.worlds { padding-block: clamp(2rem, 5vw, 4rem); }
 
 h2 {
   font: 600 clamp(1.75rem, 4.5vw, 3rem)/1.05 var(--display);
@@ -373,35 +313,29 @@ h2 {
 
 @media (min-width: 42rem) {
   .availability { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .world-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (min-width: 48rem) {
-  .hero {
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
-    grid-template-areas: "copy opening" "chapters opening";
-    row-gap: 1.5rem;
-  }
+  .hero { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
 
   .hero::before {
     position: absolute;
     z-index: -1;
     inset: -10% -6% -10% 38%;
-    background: var(--scene-art) center / cover;
+    background: url("media/opening-poster.webp") center 44% / cover;
     content: "";
-    opacity: .26;
+    opacity: .24;
     filter: blur(28px);
     mask-image: linear-gradient(to right, transparent, #000 42%);
     pointer-events: none;
   }
 
-  .hero-copy { grid-area: copy; align-self: end; }
-  .opening { grid-area: opening; }
-  .story-chapters { grid-area: chapters; align-self: start; margin-top: 0; }
-  .worlds { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+  .gameplay::before { background-image: url("media/gameplay-reel-poster.webp"); }
+  .gameplay-guide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 47.99rem) {
-  .opening video, .opening figcaption { width: min(100%, 16rem); }
-  .story-chapters { margin: 0; }
-  .story-chapters img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .opening video, .opening figcaption,
+  .gameplay-reel video, .gameplay-reel figcaption { width: min(100%, 16rem); }
 }

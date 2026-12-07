@@ -16,9 +16,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://e7mars.github.io/toybox-turret-support/">
   <link rel="icon" href="media/mochi.webp" type="image/webp">
-  <link rel="stylesheet" href="landing.css">
-  <script defer src="landing.js"></script>
-  <script defer src="opening.js"></script>
+  <link rel="stylesheet" href="landing.css?v=20261206">
+  <script defer src="landing.js?v=20261206"></script>
+  <script defer src="opening.js?v=20261206"></script>
   <title>Toybox Survival</title>
 </head>
 <body>
@@ -29,8 +29,8 @@
       <span>Toybox Survival</span>
     </a>
     <nav aria-label="Main navigation">
-      <a href="#story">Story</a>
-      <a href="#worlds">Worlds</a>
+      <a href="./" aria-current="page">Story</a>
+      <a href="gameplay.html">Gameplay</a>
       <a href="#support">Support</a>
       <a href="#socials">Socials</a>
     </nav>
@@ -42,62 +42,24 @@
         <h1 id="hero-title">The toys vanished.</h1>
         <p>A shadow crossed the playroom. Light spilled from the toybox. Would you jump in after them?</p>
         <div class="hero-actions">
-          <button class="button button-primary" type="button" data-story-toggle aria-controls="opening-film" hidden>Play the opening</button>
-          <a class="hero-link" href="#worlds">See what’s beyond <span aria-hidden="true">↓</span></a>
+          <button class="button button-primary" type="button" data-story-toggle aria-controls="opening-film" hidden>Play opening with sound</button>
+          <a class="hero-link" href="gameplay.html" data-gameplay-next>See gameplay <span aria-hidden="true">→</span></a>
         </div>
-
+        <p class="visually-hidden" role="status" data-story-status></p>
       </div>
 
       <figure class="opening">
         <video id="opening-film" width="540" height="960" poster="media/opening-poster.webp" preload="metadata"
-          muted playsinline controls aria-label="The Toybox Survival opening teaser">
-          <source src="media/toybox-opening.webm" type="video/webm">
-          <source src="media/toybox-opening.mp4" type="video/mp4">
-          <a href="media/toybox-opening.mp4">Download the opening teaser</a>
+          playsinline controls aria-label="The Toybox Survival opening film">
+          <source src="media/rescue-opening.webm" type="video/webm">
+          <source src="media/rescue-opening.mp4" type="video/mp4">
+          <a href="media/rescue-opening.mp4">Download the opening film</a>
         </video>
         <figcaption>
           <details>
-            <summary>Read the scene</summary>
-            <p>A child in a cardboard robot helmet plays with a wind-up beetle and a little red car. A witch’s shadow falls across the room. The toys twist into monsters and vanish into a portal inside the toybox. The child jumps in after them.</p>
+            <summary>Read the opening</summary>
+            <p>A child in a cardboard robot helmet plays with a wind-up beetle and a little red car. A witch’s shadow falls across the room. The toys twist into monsters and vanish into a portal inside the toybox. The child jumps in after them and emerges as Mochi, a little mint-green robot in the desert.</p>
           </details>
-        </figcaption>
-      </figure>
-      <ol class="story-chapters" data-story-chapters aria-label="Opening scenes" hidden>
-          <li><button type="button" data-story-scene="playtime" data-story-time="0" aria-current="step">
-            <img src="media/opening-playtime.webp" width="280" height="200" alt=""><span>Playtime</span>
-          </button></li>
-          <li><button type="button" data-story-scene="shadow" data-story-time="3.5">
-            <img src="media/opening-shadow.webp" width="280" height="200" alt=""><span>The shadow</span>
-          </button></li>
-          <li><button type="button" data-story-scene="curse" data-story-time="8">
-            <img src="media/opening-curse.webp" width="280" height="200" alt=""><span>The curse</span>
-          </button></li>
-          <li><button type="button" data-story-scene="leap" data-story-time="13.5">
-            <img src="media/opening-leap.webp" width="280" height="200" alt=""><span>The leap</span>
-          </button></li>
-      </ol>
-    </section>
-
-    <section id="worlds" class="worlds" aria-labelledby="worlds-title">
-      <div class="worlds-copy">
-        <h2 id="worlds-title">Then you wake up as Mochi.</h2>
-        <p>Your toys are out there. Follow them through four worlds and break the spell that turned them into monsters.</p>
-        <ul class="world-grid">
-          <li class="world dunes">Sunbeam Dunes</li>
-          <li class="world meadow">Breezy Meadow</li>
-          <li class="world frost">Frostfall Lake</li>
-          <li class="world fire">Ember Hollow</li>
-        </ul>
-        <a class="button button-primary" data-explicit-launch href="toybox-turret://">Open installed game <span aria-hidden="true">↗</span></a>
-      </div>
-
-      <figure class="hero-gameplay">
-        <img id="gameplay-clip" src="media/toybox-gameplay-poster.webp" width="400" height="340"
-          data-gameplay-clip="media/toybox-gameplay.gif" loading="lazy"
-          alt="Mochi weaving through a crowd of cursed toys in Sunbeam Dunes.">
-        <figcaption>
-          <strong>Gameplay preview</strong>
-          <button type="button" data-gameplay-toggle aria-controls="gameplay-clip" hidden>Play preview</button>
         </figcaption>
       </figure>
     </section>
