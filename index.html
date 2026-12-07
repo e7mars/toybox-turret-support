@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F1F0F8">
+  <meta name="theme-color" content="#191428">
   <meta name="description" content="A witch cursed your toys. Jump in after them and play as Mochi across four worlds.">
   <meta property="og:title" content="Toybox Survival">
   <meta property="og:description" content="A shadow crossed the playroom. The toybox opened. Then the toys were gone.">
@@ -16,119 +16,32 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://e7mars.github.io/toybox-turret-support/">
   <link rel="icon" href="media/mochi.webp" type="image/webp">
-  <link rel="stylesheet" href="landing.css?v=single1">
-  <script defer src="landing.js?v=20261206"></script>
-  <script defer src="opening.js?v=single1"></script>
+  <link rel="stylesheet" href="landing.css?v=rescue1">
+  <script defer src="opening.js?v=rescue1"></script>
   <title>Toybox Survival</title>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="cinema-header">
-    <div class="site-header wrap">
-      <a class="brand" href="./">
-        <img src="media/mochi.webp" width="42" height="42" alt="">
-        <span>Toybox Survival</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#gameplay">Gameplay <span aria-hidden="true">↓</span></a>
-      </nav>
+<body class="intro-page">
+  <main class="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title" class="visually-hidden">Toybox Survival</h1>
+    <div class="intro-screen">
+      <video id="opening-film" width="540" height="960" poster="media/opening-poster.webp" preload="auto"
+        muted playsinline controls aria-label="The Toybox Survival opening film" aria-describedby="opening-description">
+        <source src="media/rescue-opening.webm" type="video/webm">
+        <source src="media/rescue-opening.mp4" type="video/mp4">
+        <a href="media/rescue-opening.mp4">Download the opening film</a>
+      </video>
+      <button class="intro-listen" data-intro-listen type="button" aria-controls="opening-film" hidden>
+        <span>Watch from the start with sound</span>
+      </button>
     </div>
-  </header>
-
-  <main id="main">
-    <section id="story" class="cinema" aria-labelledby="hero-title">
-      <div class="cinema-inner wrap">
-        <figure class="cinema-film">
-          <div class="cinema-frame">
-            <video id="opening-film" width="540" height="960" poster="media/opening-poster.webp" preload="metadata"
-              muted playsinline controls aria-label="The Toybox Survival opening film" aria-describedby="opening-description">
-              <source src="media/rescue-opening.webm" type="video/webm">
-              <source src="media/rescue-opening.mp4" type="video/mp4">
-              <a href="media/rescue-opening.mp4">Download the opening film</a>
-            </video>
-            <div class="cinema-controls" data-film-controls hidden>
-              <button type="button" data-story-toggle aria-controls="opening-film" aria-label="Play opening" title="Play opening">
-                <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></svg>
-                <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 5v14m6-14v14"/></svg>
-                <svg data-icon="replay" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>
-              </button>
-              <button type="button" data-story-sound aria-controls="opening-film" aria-label="Turn sound on" title="Turn sound on">
-                <svg data-icon="muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h4l4-4v12l-4-4H4Zm12 0 5 5m0-5-5 5"/></svg>
-                <svg data-icon="sound" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 10h4l4-4v12l-4-4H4Zm12-1a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
-              </button>
-            </div>
-            <progress class="cinema-progress" data-film-progress value="0" max="1" aria-label="Opening progress" hidden></progress>
-          </div>
-        </figure>
-
-        <div class="cinema-copy">
-          <h1 id="hero-title">The toys vanished.</h1>
-          <p>A witch cursed your toys. You jumped in after them.</p>
-        </div>
-      </div>
-    </section>
-
-    <p id="opening-description" class="visually-hidden">A child in a cardboard robot helmet plays with a wind-up beetle and a toy car. A witch’s shadow falls over the room, and the toys turn into monsters and vanish into the toybox. The child jumps in after them and emerges in the desert as Mochi, a little mint-green robot.</p>
-
-    <section id="gameplay" class="gameplay wrap" aria-labelledby="gameplay-title">
-      <figure class="gameplay-film">
-        <div class="cinema-frame">
-          <video id="gameplay-film" width="450" height="800" poster="media/gameplay-reel-poster.webp" preload="none"
-            muted playsinline loop controls aria-label="Mochi fighting a swarm, leveling up, and dodging a boss attack">
-            <source src="media/gameplay-reel.webm" type="video/webm">
-            <source src="media/gameplay-reel.mp4" type="video/mp4">
-            <a href="media/gameplay-reel.mp4">Download the gameplay reel</a>
-          </video>
-          <div class="cinema-controls" data-gameplay-controls hidden>
-            <button type="button" data-gameplay-toggle aria-controls="gameplay-film" aria-label="Play gameplay" title="Play gameplay">
-              <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></svg>
-              <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 5v14m6-14v14"/></svg>
-            </button>
-          </div>
-        </div>
-      </figure>
-      <div class="gameplay-copy">
-        <h2 id="gameplay-title">Fight through the toybox.</h2>
-        <ul class="gameplay-beats">
-          <li><strong>Fight and level up.</strong> Dodge swarms and pick upgrades as you earn XP.</li>
-          <li><strong>Beat bosses.</strong> Learn their attacks and equip gear for your next run.</li>
-          <li><strong>Climb the weekly rankings.</strong> Opt in and see where your Combat score lands.</li>
-        </ul>
-        <a class="game-link" data-explicit-launch href="toybox-turret://">Open installed game <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <section class="availability wrap" aria-label="Store availability">
-      <div class="store" data-store="ios">
-        <span data-store-status>Coming to iPhone &amp; iPad</span>
-        <a data-store-link="ios" hidden>Download on the App Store</a>
-      </div>
-      <div class="store" data-store="android">
-        <span data-store-status>Android planned</span>
-        <a data-store-link="android" hidden>Get it on Google Play</a>
-      </div>
-    </section>
-
+    <div class="intro-bar">
+      <a class="intro-skip" href="gameplay.html">Skip intro <span aria-hidden="true">→</span></a>
+      <button class="film-button" type="button" data-intro-play aria-controls="opening-film" aria-label="Play opening" title="Play opening" hidden>
+        <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></svg>
+        <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 5v14m6-14v14"/></svg>
+      </button>
+    </div>
+    <p id="opening-description" class="visually-hidden">A witch’s shadow falls over a child’s playroom. The toys turn into monsters and vanish into a portal inside the toybox. The child jumps in after them and emerges in the desert as Mochi.</p>
   </main>
-
-  <footer class="site-footer wrap" id="support">
-    <section class="footer-social" id="socials" aria-label="Social profiles">
-      <p data-social-status>Socials coming soon</p>
-      <ul>
-        <li><span>Instagram</span><a data-social-link="instagram" hidden>Instagram</a></li>
-        <li><span>TikTok</span><a data-social-link="tiktok" hidden>TikTok</a></li>
-        <li><span>Facebook</span><a data-social-link="facebook" hidden>Facebook</a></li>
-        <li><span>X</span><a data-social-link="x" hidden>X</a></li>
-        <li><span>YouTube</span><a data-social-link="youtube" hidden>YouTube</a></li>
-      </ul>
-    </section>
-    <div class="footer-meta">
-      <p>© Oytun Yegin</p>
-      <nav aria-label="Support and privacy">
-        <a href="contact.html">Private support</a>
-        <a href="privacy.html">Privacy policy</a>
-      </nav>
-    </div>
-  </footer>
 </body>
 </html>
