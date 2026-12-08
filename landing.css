@@ -289,7 +289,7 @@ html {
   width: auto;
   max-width: min(100%, 27rem);
   max-height: 100%;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: auto;
   object-fit: contain;
   border-radius: clamp(.75rem, 2vw, 1.45rem);
 }

@@ -53,7 +53,7 @@
     film.pause();
     loaded = next;
 
-    const media = preview ? `media/full-${next}` : "media/rescue-opening";
+    const media = preview ? `media/iphone18-${next}` : "media/rescue-opening";
     // Reuse the same media element so the browser can retain its autoplay permission.
     const poster = preview ? gameplayPoster : introPoster;
     poster.before(film);
@@ -102,7 +102,7 @@
     active = index;
     const preview = previews[active];
     rescue.dataset.scene = preview.dataset.preview;
-    gameplayPoster.src = `media/full-${preview.dataset.reel}-poster.webp`;
+    gameplayPoster.src = `media/iphone18-${preview.dataset.reel}-poster.webp`;
     gameplayPoster.alt = preview.dataset.description;
     for (const [position, panel] of previews.entries()) {
       panel.hidden = position !== active;
@@ -154,6 +154,22 @@
       film.pause();
     }
   });
+
+  function enableSoundFromNavigation(event) {
+    if (!event.isTrusted || wantsSound || !mayPlay() || film.paused) return;
+    enableSound();
+    void playFilm();
+  }
+
+  for (const link of document.querySelectorAll('a[href="#rescue"]')) {
+    link.addEventListener("click", enableSoundFromNavigation);
+  }
+  window.addEventListener("keydown", event => {
+    if (["ArrowDown", "PageDown"].includes(event.key)) enableSoundFromNavigation(event);
+  }, { capture: true });
+  // When the browser grants activation on a touch gesture, the video can
+  // become audible during a swipe without another tap.
+  window.addEventListener("touchend", enableSoundFromNavigation, { passive: true });
 
   introListen.addEventListener("click", () => {
     enableSound();
