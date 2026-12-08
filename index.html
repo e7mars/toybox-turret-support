@@ -16,9 +16,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://e7mars.github.io/toybox-turret-support/">
   <link rel="icon" href="media/mochi.webp" type="image/webp">
-  <link rel="stylesheet" href="landing.css?v=framing1">
+  <link rel="stylesheet" href="landing.css?v=reels1">
   <script defer src="opening.js?v=slides1"></script>
-  <script defer src="showcase.js?v=carousel1"></script>
+  <script defer src="showcase.js?v=reels1"></script>
   <script defer src="landing.js?v=20261206"></script>
   <script defer src="slides.js?v=slides1"></script>
   <title>Toybox Survival</title>
@@ -54,58 +54,42 @@
     </section>
 
     <section id="rescue" class="chapter gameplay-carousel" data-scene="combat" aria-label="Gameplay previews">
-      <article id="preview-combat" class="chapter-inner wrap" data-preview="combat" aria-labelledby="rescue-title">
+      <div class="chapter-inner wrap">
         <div class="chapter-copy">
-          <h2 id="rescue-title">Bring the toys home.</h2>
-          <p>Fight monsters and bosses to break the curse.</p>
+          <article id="preview-combat" data-preview="combat" data-reel="early"
+            data-description="Starter Popper repels a swarm in Sunbeam Dunes.">
+            <h2>Starter run.</h2>
+            <p>Popper <span aria-hidden="true">·</span> Sunbeam Dunes</p>
+          </article>
+          <article id="preview-progress" data-preview="progress" data-reel="mid"
+            data-description="Spark Link chains between enemies in Frostfall Lake." hidden>
+            <h2>Midgame.</h2>
+            <p>Spark Link <span aria-hidden="true">·</span> Frostfall Lake</p>
+          </article>
+          <article id="preview-gear" data-preview="gear" data-reel="late"
+            data-description="Mochi uses Candy Mortar against Volcano King in Ember Hollow." hidden>
+            <h2>Final boss.</h2>
+            <p>Candy Mortar <span aria-hidden="true">·</span> Volcano King</p>
+          </article>
         </div>
         <figure class="chapter-media">
           <div class="chapter-frame">
-            <video width="450" height="800" poster="media/gameplay-reel-poster.webp" preload="none"
-              muted playsinline aria-label="Mochi fights a swarm and dodges a boss attack.">
-              <source src="media/slide-combat.webm" type="video/webm">
-              <source src="media/slide-combat.mp4" type="video/mp4">
-              <a href="media/slide-combat.mp4">Download the preview</a>
+            <video id="gameplay-film" width="720" height="1280" poster="media/reel-early-poster.webp" preload="none"
+              muted playsinline aria-label="Starter Popper repels a swarm in Sunbeam Dunes.">
+              <source src="media/reel-early.webm" type="video/webm">
+              <source src="media/reel-early.mp4" type="video/mp4">
+              <a href="media/reel-early.mp4">Download the gameplay preview</a>
             </video>
+            <button class="intro-listen reel-listen" data-reel-listen type="button" aria-controls="gameplay-film" hidden>
+              <span>Enable gameplay sound</span>
+            </button>
           </div>
         </figure>
-      </article>
-      <article id="preview-progress" class="chapter-inner detail-preview wrap" data-preview="progress" aria-labelledby="progress-title" hidden>
-        <div class="chapter-copy">
-          <h2 id="progress-title">Level up.</h2>
-          <p>Pick upgrades and climb the weekly rankings.</p>
-        </div>
-        <figure class="chapter-media">
-          <div class="chapter-frame">
-            <video width="450" height="500" poster="media/feature-progress-poster.webp" preload="none"
-              muted playsinline aria-label="An in-game level-up choice followed by the run results.">
-              <source src="media/feature-progress.webm" type="video/webm">
-              <source src="media/feature-progress.mp4" type="video/mp4">
-              <a href="media/feature-progress.mp4">Download the preview</a>
-            </video>
-          </div>
-        </figure>
-      </article>
-      <article id="preview-gear" class="chapter-inner detail-preview wrap" data-preview="gear" aria-labelledby="gear-title" hidden>
-        <div class="chapter-copy">
-          <h2 id="gear-title">Gear up.</h2>
-          <p>Earn equipment and build your loadout.</p>
-        </div>
-        <figure class="chapter-media">
-          <div class="chapter-frame">
-            <video width="450" height="500" poster="media/feature-gear-poster.webp" preload="none"
-              muted playsinline aria-label="A gear reward reveal and Mochi’s equipped loadout.">
-              <source src="media/feature-gear.webm" type="video/webm">
-              <source src="media/feature-gear.mp4" type="video/mp4">
-              <a href="media/feature-gear.mp4">Download the preview</a>
-            </video>
-          </div>
-        </figure>
-      </article>
+      </div>
       <nav class="preview-dots" aria-label="Choose a gameplay preview" hidden>
-        <button type="button" aria-label="Combat" aria-controls="preview-combat" aria-current="true"></button>
-        <button type="button" aria-label="Progress" aria-controls="preview-progress"></button>
-        <button type="button" aria-label="Gear" aria-controls="preview-gear"></button>
+        <button type="button" aria-label="Starter run" aria-controls="preview-combat" aria-current="true"></button>
+        <button type="button" aria-label="Midgame" aria-controls="preview-progress"></button>
+        <button type="button" aria-label="Final boss" aria-controls="preview-gear"></button>
       </nav>
     </section>
   </main>
