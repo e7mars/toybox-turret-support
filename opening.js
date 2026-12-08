@@ -2,15 +2,40 @@
   "use strict";
 
   const film = document.querySelector("#opening-film");
-  const listen = document.querySelector("[data-intro-listen]");
-  const playback = document.querySelector("[data-intro-play]");
   const intro = document.querySelector(".intro");
   const rescue = document.querySelector("#rescue");
+  const introPoster = document.querySelector("#intro-poster");
+  const gameplayPoster = document.querySelector("#gameplay-poster");
+  const introListen = document.querySelector("[data-intro-listen]");
+  const gameplayListen = document.querySelector("[data-reel-listen]");
+  const playback = document.querySelector("[data-intro-play]");
+  const navigation = rescue.querySelector(".preview-dots");
+  const buttons = [...navigation.querySelectorAll("button")];
+  const previews = [...rescue.querySelectorAll("[data-preview]")];
+  const sources = [...film.querySelectorAll("source")];
+  const fallback = film.querySelector("a");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let started = false;
-  let wantsPlayback = !motion.matches;
+  const openingLabel = film.getAttribute("aria-label");
+  const openingPosterURL = film.getAttribute("poster");
 
-  function syncPlayback() {
+  let visibleChapter = null;
+  let loaded = "opening";
+  let active = 0;
+  let wantsSound = true;
+  let openingPlays = !motion.matches;
+  let openingTime = 0;
+  let pendingPlay = null;
+
+  function syncControls() {
+    const isOpening = loaded === "opening";
+    introPoster.hidden = isOpening;
+    gameplayPoster.hidden = !isOpening;
+    playback.hidden = !isOpening || film.controls;
+    const canListen = visibleChapter && film.muted && !film.paused && !film.controls;
+    introListen.hidden = !canListen || !isOpening;
+    gameplayListen.hidden = !canListen || isOpening;
+    if (!isOpening) return;
+
     const label = film.ended ? "Replay opening" : film.paused ? "Play opening" : "Pause opening";
     for (const icon of playback.querySelectorAll("[data-icon]")) {
       icon.toggleAttribute("hidden", icon.dataset.icon !== (film.paused ? "play" : "pause"));
@@ -19,66 +44,176 @@
     playback.title = label;
   }
 
-  function useNativeControls() {
-    film.controls = true;
-    listen.hidden = true;
-    playback.hidden = true;
+  function loadFilm(preview) {
+    const next = preview?.dataset.reel ?? "opening";
+    if (next === loaded) return;
+
+    if (loaded === "opening") openingTime = film.ended ? 0 : film.currentTime;
+    pendingPlay = null;
+    film.pause();
+    loaded = next;
+
+    const media = preview ? `media/full-${next}` : "media/rescue-opening";
+    // Reuse the same media element so the browser can retain its autoplay permission.
+    const poster = preview ? gameplayPoster : introPoster;
+    poster.before(film);
+    film.controls = false;
+    film.poster = preview ? gameplayPoster.src : openingPosterURL;
+    film.setAttribute("aria-label", preview?.dataset.description ?? openingLabel);
+    if (preview) film.removeAttribute("aria-describedby");
+    else film.setAttribute("aria-describedby", "opening-description");
+    for (const source of sources) {
+      source.src = `${media}.${source.type === "video/webm" ? "webm" : "mp4"}`;
+    }
+    fallback.href = `${media}.mp4`;
+    fallback.textContent = preview ? "Download the gameplay preview" : "Download the opening film";
+    film.load();
+    if (!preview && openingTime > 0) film.currentTime = openingTime;
+    syncControls();
   }
 
-  function visible() {
-    const bounds = intro.getBoundingClientRect();
-    return Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0) >= bounds.height * .55;
+  function mayPlay() {
+    return visibleChapter === intro ? openingPlays :
+      visibleChapter === rescue && !motion.matches;
   }
 
-  async function start(withSound = !started) {
-    started = true;
-    if (withSound) film.muted = false;
+  async function playFilm() {
+    if (!mayPlay() || pendingPlay) return;
+    const request = {};
+    pendingPlay = request;
+    film.muted = !wantsSound;
     try {
       await film.play();
-      listen.hidden = !film.muted;
     } catch (error) {
-      if (error.name !== "NotAllowedError" || !wantsPlayback || !visible()) return;
-      film.muted = true;
-      await film.play().then(() => { listen.hidden = false; }).catch(useNativeControls);
+      if (pendingPlay === request && mayPlay() && error.name === "NotAllowedError" && !film.muted) {
+        wantsSound = false;
+        film.muted = true;
+        await film.play().catch(() => {});
+      }
+    } finally {
+      if (pendingPlay === request) {
+        pendingPlay = null;
+        syncControls();
+      }
     }
   }
 
+  function selectPreview(index) {
+    active = index;
+    const preview = previews[active];
+    rescue.dataset.scene = preview.dataset.preview;
+    gameplayPoster.src = `media/full-${preview.dataset.reel}-poster.webp`;
+    gameplayPoster.alt = preview.dataset.description;
+    for (const [position, panel] of previews.entries()) {
+      panel.hidden = position !== active;
+      if (position === active) buttons[position].setAttribute("aria-current", "true");
+      else buttons[position].removeAttribute("aria-current");
+    }
+    if (visibleChapter === rescue && !motion.matches) {
+      loadFilm(preview);
+      if (film.ended) film.currentTime = 0;
+      void playFilm();
+    }
+  }
+
+  function advancePreview() {
+    if (visibleChapter === rescue && !motion.matches && film.ended &&
+        !navigation.querySelector(":focus-visible")) {
+      selectPreview((active + 1) % previews.length);
+    }
+  }
+
+  function onscreen(chapter) {
+    const bounds = chapter.getBoundingClientRect();
+    return Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0) >= bounds.height * .55;
+  }
+
+  function syncChapter() {
+    visibleChapter = onscreen(intro) ? intro : onscreen(rescue) ? rescue : null;
+    if (visibleChapter === intro) loadFilm();
+    if (visibleChapter === rescue && !motion.matches) loadFilm(previews[active]);
+    if (visibleChapter === rescue && motion.matches) loadFilm();
+    if (!mayPlay()) film.pause();
+    else if (film.ended) advancePreview();
+    else if (film.paused) void playFilm();
+    syncControls();
+  }
+
+  function enableSound() {
+    pendingPlay = null;
+    wantsSound = true;
+  }
+
   playback.addEventListener("click", () => {
-    wantsPlayback = film.paused;
-    if (wantsPlayback) void start();
-    else film.pause();
+    if (loaded !== "opening") return;
+    openingPlays = film.paused;
+    if (openingPlays) {
+      enableSound();
+      void playFilm();
+    } else {
+      film.pause();
+    }
   });
 
-  listen.addEventListener("click", () => {
-    wantsPlayback = true;
+  introListen.addEventListener("click", () => {
+    enableSound();
+    openingPlays = true;
     film.currentTime = 0;
-    void start(true);
+    void playFilm();
   });
+  gameplayListen.addEventListener("click", () => {
+    enableSound();
+    void playFilm();
+  });
+  for (const [index, button] of buttons.entries()) {
+    button.addEventListener("click", () => {
+      enableSound();
+      selectPreview(index);
+    });
+  }
 
-  for (const event of ["playing", "pause", "ended"]) film.addEventListener(event, syncPlayback);
-  film.addEventListener("error", useNativeControls);
+  for (const event of ["playing", "pause", "volumechange"]) film.addEventListener(event, syncControls);
+  film.addEventListener("error", () => {
+    if (loaded === "opening") {
+      film.controls = true;
+      syncControls();
+    }
+  });
   film.addEventListener("ended", () => {
-    listen.hidden = true;
+    if (loaded !== "opening") {
+      advancePreview();
+      return;
+    }
+    openingPlays = false;
+    syncControls();
     if (!motion.matches && document.visibilityState === "visible" && Math.abs(intro.getBoundingClientRect().top) <= 12) {
       rescue.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
 
+  function selectFromHash() {
+    const index = previews.findIndex(panel => panel.dataset.preview === location.hash.slice(1));
+    if (index < 0) return;
+    selectPreview(index);
+    rescue.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+
+  navigation.addEventListener("focusout", () => requestAnimationFrame(advancePreview));
   motion.addEventListener("change", event => {
-    if (!event.matches) return;
-    wantsPlayback = false;
-    film.pause();
+    if (event.matches) openingPlays = false;
+    syncChapter();
   });
+  window.addEventListener("hashchange", selectFromHash);
 
   film.controls = false;
-  playback.hidden = false;
+  navigation.hidden = false;
+  selectFromHash();
+  syncChapter();
   if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(() => {
-      if (!visible()) film.pause();
-      else if (wantsPlayback && film.paused && !film.ended) void start();
-    }, { threshold: .55 });
+    const observer = new IntersectionObserver(syncChapter, { threshold: .55 });
     observer.observe(intro);
-  } else if (wantsPlayback && visible()) {
-    void start();
+    observer.observe(rescue);
+  } else {
+    window.addEventListener("scroll", syncChapter, { passive: true });
   }
 })();
