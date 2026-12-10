@@ -16,9 +16,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://e7mars.github.io/toybox-turret-support/">
   <link rel="icon" href="media/mochi.webp" type="image/webp">
-  <link rel="stylesheet" href="landing.css?v=sequence1">
-  <script defer src="opening.js?v=portal2"></script>
-  <script defer src="landing.js?v=20261206"></script>
+  <link rel="stylesheet" href="landing.css?v=release3">
+  <script defer src="opening.js?v=release3"></script>
+  <script defer src="landing.js?v=release3"></script>
   <title>Toybox Survival</title>
 </head>
 <body>
@@ -66,8 +66,8 @@
             <h2>Sunbeam Dunes</h2>
             <p>I fought my way through the desert sandstorms.</p>
           </article>
-          <article id="preview-meadow" data-preview="meadow" data-reel="meadow"
-            data-description="Mochi uses Spark Link against a swarm in Breezy Meadow." hidden>
+          <article id="preview-meadow" data-preview="meadow" data-reel="meadow" data-revision="vine3"
+            data-description="A vine lashes across Breezy Meadow as Mochi runs clear." hidden>
             <h2>Breezy Meadow</h2>
             <p>I had to run to escape the vines.</p>
           </article>
@@ -90,6 +90,7 @@
           <button type="button" aria-label="Frostfall Lake" aria-controls="preview-progress"></button>
           <button type="button" aria-label="Ember Hollow" aria-controls="preview-gear"></button>
         </nav>
+        <a class="release-jump" href="#download">Release info <span aria-hidden="true">↓</span></a>
       </div>
     </section>
   </main>
@@ -108,39 +109,42 @@
     <div class="closing-inner wrap" data-slide-overflow>
       <section class="download" aria-labelledby="download-title">
         <div class="release-links">
-          <h2 id="download-title">Download Toybox Survival</h2>
+          <img class="release-mochi" src="media/mochi.webp" width="88" height="88" loading="lazy" alt="">
+          <h2 id="download-title">Coming soon to iPhone.</h2>
           <div class="stores" aria-label="Store availability">
             <div class="store" data-store="ios">
-              <span data-store-status>App Store · Coming soon</span>
+              <span data-store-status hidden></span>
               <a class="store-link" data-store-link="ios" hidden>Download on the App Store</a>
             </div>
             <div class="store" data-store="android">
-              <span data-store-status>Google Play · Planned</span>
+              <span data-store-status>Android is planned.</span>
               <a class="store-link" data-store-link="android" hidden>Get it on Google Play</a>
             </div>
           </div>
-          <a class="installed" data-explicit-launch href="toybox-turret://">Open installed game <span aria-hidden="true">↗</span></a>
+          <button class="save-link" type="button" data-save-link hidden>Copy website link</button>
+          <p class="save-response" role="status" data-copy-status></p>
+          <input class="copy-fallback" aria-label="Website link to copy" readonly hidden>
         </div>
         <div class="thanks">
-          <img src="media/mochi.webp" width="88" height="88" loading="lazy" alt="">
           <h2>Thanks for sticking around.</h2>
-          <p>With so many games and apps coming out in the age of AI, it means a lot that you took the time to give ours a try. Thank you for playing Toybox Survival.</p>
+          <p>There are so many games and apps to choose from in the age of AI. Thanks for spending a little time with Mochi. We hope you’ll come back and play.</p>
         </div>
       </section>
       <footer class="site-footer" id="support">
       <section class="footer-social" id="socials" aria-label="Social profiles">
         <p data-social-status>Socials coming soon</p>
         <ul>
-          <li><span>Instagram</span><a data-social-link="instagram" hidden>Instagram</a></li>
-          <li><span>TikTok</span><a data-social-link="tiktok" hidden>TikTok</a></li>
-          <li><span>Facebook</span><a data-social-link="facebook" hidden>Facebook</a></li>
-          <li><span>X</span><a data-social-link="x" hidden>X</a></li>
-          <li><span>YouTube</span><a data-social-link="youtube" hidden>YouTube</a></li>
+          <li hidden><a data-social-link="instagram">Instagram</a></li>
+          <li hidden><a data-social-link="tiktok">TikTok</a></li>
+          <li hidden><a data-social-link="facebook">Facebook</a></li>
+          <li hidden><a data-social-link="x">X</a></li>
+          <li hidden><a data-social-link="youtube">YouTube</a></li>
         </ul>
       </section>
       <div class="footer-meta">
         <p>Toybox Survival Team</p>
         <nav aria-label="Support and privacy">
+          <a class="installed" data-explicit-launch href="toybox-turret://">Open installed game</a>
           <a href="contact.html">Private support</a>
           <a href="privacy.html">Privacy policy</a>
         </nav>
