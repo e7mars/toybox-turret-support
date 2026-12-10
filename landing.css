@@ -216,6 +216,28 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
   .site-footer { display: flex; justify-content: space-between; align-items: center; }
   .footer-meta { margin: 0; column-gap: 1.5rem; }
 }
+/* Keep the story on the same sightline as the picture on desktop.
+   Reserve two lines so changing captions never moves a playing video. */
+@media (min-width: 56rem) and (min-aspect-ratio: 5/4) {
+  .intro,.gameplay-carousel {
+    --caption-font: clamp(1.375rem,min(2.2vw,3.9vh),2.125rem);
+    --caption-space: clamp(.35rem,.9vh,.65rem);
+  }
+  .intro { grid-template-rows: minmax(0,1fr) auto; }
+  .opening-brand { grid-area: 1/1/3/2; align-self: center; }
+  .intro-screen { grid-area: 1/2; align-items: end; margin-block: clamp(.6rem,3vh,1.75rem) 0; }
+  .intro-message { grid-area: 2/2; width: 100%; margin: 0; padding: var(--caption-space) 0 clamp(.5rem,2vh,1.25rem); text-align: center; }
+  .chapter-frame { align-items: end; }
+  .chapter-copy { padding: var(--caption-space) 0 0; }
+  .intro-story,.chapter-copy article > p {
+    display: grid; align-content: center; margin: 0 auto; width: 100%; max-width: 32ch;
+    min-height: 2.3em; font: 800 var(--caption-font)/1.15 Nunito,sans-serif;
+    color: var(--stage-ink); text-wrap: balance;
+  }
+  .chapter-copy article:not([hidden]) { display: flex; flex-direction: column-reverse; }
+  .chapter-copy h2 { margin-top: .2rem; color: var(--world); font: 800 1rem/1.25 Nunito,sans-serif; letter-spacing: 0; }
+  :is(.intro-message,.chapter-copy) > .film-rail { height: 44px; width: min(100%,23rem); margin: .15rem auto 0; }
+}
 @media (max-height: 30rem) and (min-aspect-ratio: 5/4) {
   .chapter-copy h2 { font-size: 1.3rem; }
   .chapter-copy p { font-size: .85rem; }
