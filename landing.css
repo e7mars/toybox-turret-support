@@ -165,19 +165,29 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
   font: 800 clamp(1.32rem,min(2.15vw,3.9vh),2.125rem)/1.15 Nunito,sans-serif; color: var(--stage-ink); text-wrap: balance; }
 .intro-message > .film-rail { height: 44px; width: min(100%,23rem); margin: 0 auto; }
 @media (min-width: 48rem) and (min-aspect-ratio: 5/4) {
-  .intro { grid-template: "brand availability" auto "film film" minmax(0,1fr) "story story" auto / 1fr 1fr;
+  .intro { grid-template: "brand" auto "film" minmax(0,1fr) "story" auto "availability" auto / minmax(0,1fr);
     padding: clamp(.65rem,2.2vh,1.6rem) clamp(1.3rem,4vw,4rem) max(.45rem,1.3vh); }
   .intro[data-cover]::before { background-image:
     linear-gradient(180deg,rgba(25,20,40,.38),transparent 25%,transparent 43%,rgba(25,20,40,.78) 80%,var(--night)),
     linear-gradient(100deg,rgba(25,20,40,.36),transparent 45%),
     url("media/playroom-cover.webp"); background-size: cover; background-position: center 43%; }
-  .brand-name { justify-self: start; padding: 0; gap: .65rem; }
+  .brand-name { justify-self: center; padding: 0; gap: .65rem; }
   .brand-name img { width: clamp(2.25rem,4vw,3.75rem); }
   .brand-name h1 { font-size: clamp(1.45rem,2.25vw,2.15rem); line-height: .91; }
   .brand-name h1 span { display: block; }
-  .opening-download { justify-self: end; align-self: center; padding: 0; }
+  .opening-download { justify-self: center; align-self: center; padding: 0; }
   .intro[data-cover] .intro-screen { width: calc(100% + clamp(2.6rem,8vw,8rem)); }
   .intro-screen { align-items: end; }
+}
+/* On desktop the unreleased download reads as a status beneath the player.
+   Only the published storefront is presented as an action. */
+@media (min-width: 48rem) and (hover: hover), (min-width: 60.01rem) {
+  .opening-download .store-pending {
+    padding: .1rem 0 .25rem; border: 0; background: transparent;
+    color: var(--stage-soft); font-size: .875rem; font-weight: 600;
+  }
+  .opening-download .store-pending svg { display: none; }
+  .intro[data-cover] .brand-name h1 { text-shadow: 0 1px 5px var(--night); }
 }
 @media (pointer:coarse) and (orientation:landscape) and (max-width:60rem) and (max-height:32rem) {
   .intro { grid-template: "brand" auto "film" minmax(0,1fr) "story" auto / 1fr; padding: .2rem 1rem; }
