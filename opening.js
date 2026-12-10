@@ -50,7 +50,7 @@
     film.pause();
     loaded = next;
 
-    const media = preview ? `media/action-${next}` : "media/rescue-opening";
+    const media = preview ? `media/world-${next}` : "media/rescue-opening";
     // Reuse the same media element so the browser can retain its autoplay permission.
     const poster = preview ? gameplayPoster : introPoster;
     poster.before(film);
@@ -99,7 +99,7 @@
     active = index;
     const preview = previews[active];
     rescue.dataset.scene = preview.dataset.preview;
-    gameplayPoster.src = `media/action-${preview.dataset.reel}-poster.webp`;
+    gameplayPoster.src = `media/world-${preview.dataset.reel}-poster.webp`;
     gameplayPoster.alt = preview.dataset.description;
     for (const [position, panel] of previews.entries()) {
       panel.hidden = position !== active;

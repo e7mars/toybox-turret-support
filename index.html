@@ -16,10 +16,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://e7mars.github.io/toybox-turret-support/">
   <link rel="icon" href="media/mochi.webp" type="image/webp">
-  <link rel="stylesheet" href="landing.css?v=action1">
-  <script defer src="opening.js?v=action1"></script>
+  <link rel="stylesheet" href="landing.css?v=fourworlds1">
+  <script defer src="opening.js?v=fourworlds1"></script>
   <script defer src="landing.js?v=20261206"></script>
-  <script defer src="slides.js?v=slides1"></script>
   <title>Toybox Survival</title>
 </head>
 <body>
@@ -40,41 +39,55 @@
         <img src="media/mochi.webp" width="34" height="34" alt="">
         <span>Toybox Survival</span>
       </header>
-      <div class="intro-bar">
-        <button class="intro-sound" data-intro-listen type="button" aria-controls="opening-film" hidden>Watch with sound</button>
-        <a class="intro-skip" href="#rescue">Scroll <span aria-hidden="true">↓</span></a>
-        <button class="film-button" type="button" data-intro-play aria-controls="opening-film" aria-label="Play opening" title="Play opening" hidden>
-          <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></svg>
-          <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 5v14m6-14v14"/></svg>
-        </button>
+      <div class="intro-message wrap">
+        <div class="intro-story" id="opening-description">
+          <h2>A witch cursed the toys.</h2>
+          <p>The toys turned into monsters and vanished through the toybox. You jumped in after them and landed as Mochi. Now you have four worlds to cross to bring them home.</p>
+        </div>
+        <div class="intro-bar">
+          <button class="intro-sound" data-intro-listen type="button" aria-controls="opening-film" hidden>Watch with sound</button>
+          <a class="intro-skip" href="#rescue">Scroll <span aria-hidden="true">↓</span></a>
+          <button class="film-button" type="button" data-intro-play aria-controls="opening-film" aria-label="Play opening" title="Play opening" hidden>
+            <svg data-icon="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></svg>
+            <svg data-icon="pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 5v14m6-14v14"/></svg>
+          </button>
+        </div>
       </div>
-      <p id="opening-description" class="visually-hidden">A witch’s shadow falls over a child’s playroom. The toys turn into monsters and vanish into a portal inside the toybox. The child jumps in after them and emerges in the desert as Mochi.</p>
     </section>
 
     <section id="rescue" class="chapter gameplay-carousel" data-scene="combat" aria-label="Gameplay previews">
       <div class="chapter-inner wrap">
+        <figure class="chapter-media">
+          <div class="chapter-frame">
+            <img id="gameplay-poster" src="media/world-dunes-poster.webp" width="800" height="1638" alt="Mochi fights with the starter Popper in Sunbeam Dunes.">
+          </div>
+        </figure>
         <div class="chapter-copy">
           <article id="preview-combat" data-preview="combat" data-reel="dunes"
-            data-description="Mochi fights a swarm in Sunbeam Dunes.">
+            data-description="Mochi fights with the starter Popper in Sunbeam Dunes.">
             <h2>Sunbeam Dunes</h2>
+            <p>One Popper. No gear. Keep moving.</p>
+          </article>
+          <article id="preview-meadow" data-preview="meadow" data-reel="meadow"
+            data-description="Mochi uses Spark Link against a swarm in Breezy Meadow." hidden>
+            <h2>Breezy Meadow</h2>
+            <p>Early gear and a new weapon. Chain shots through the swarm.</p>
           </article>
           <article id="preview-progress" data-preview="progress" data-reel="frost"
-            data-description="Mochi uses Spark Link against a swarm in Frostfall Lake." hidden>
+            data-description="Mochi sees Glacier Serpent arrive in Frostfall Lake." hidden>
             <h2>Frostfall Lake</h2>
+            <p>Your build is coming together. Then Glacier Serpent arrives.</p>
           </article>
           <article id="preview-gear" data-preview="gear" data-reel="ember"
             data-description="Mochi uses Candy Mortar against Cinder Tortoise in Ember Hollow." hidden>
             <h2>Ember Hollow</h2>
+            <p>A full loadout and Candy Mortar bring Cinder Tortoise down.</p>
           </article>
         </div>
-        <figure class="chapter-media">
-          <div class="chapter-frame">
-            <img id="gameplay-poster" src="media/action-dunes-poster.webp" width="800" height="1650" alt="Mochi fights a swarm in Sunbeam Dunes.">
-          </div>
-        </figure>
       </div>
       <nav class="preview-dots" aria-label="Choose a gameplay preview" hidden>
         <button type="button" aria-label="Sunbeam Dunes" aria-controls="preview-combat" aria-current="true"></button>
+        <button type="button" aria-label="Breezy Meadow" aria-controls="preview-meadow"></button>
         <button type="button" aria-label="Frostfall Lake" aria-controls="preview-progress"></button>
         <button type="button" aria-label="Ember Hollow" aria-controls="preview-gear"></button>
       </nav>

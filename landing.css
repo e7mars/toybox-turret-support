@@ -74,6 +74,7 @@ a { color: inherit; }
 
 .intro {
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   position: relative;
   isolation: isolate;
   color: var(--stage-ink);
@@ -100,13 +101,33 @@ a { color: inherit; }
   object-fit: contain;
 }
 
+.intro-message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem 1.4rem;
+  padding-block: .65rem max(.65rem, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.intro-story h2 {
+  font: 600 clamp(1.4rem, 3vw, 2rem)/1.05 var(--display);
+}
+
+.intro-story p {
+  max-width: 51ch;
+  margin-top: .25rem;
+  color: var(--stage-soft);
+  font-size: clamp(.85rem, 1.6vw, 1rem);
+  line-height: 1.4;
+}
+
 .intro-bar {
   display: flex;
+  justify-content: center;
   gap: .55rem;
   align-items: center;
-  position: absolute;
-  bottom: max(.8rem, env(safe-area-inset-bottom));
-  right: max(.8rem, env(safe-area-inset-right));
 }
 
 .intro-skip, .film-button, .intro-sound {
@@ -168,7 +189,6 @@ a { color: inherit; }
 }
 
 html {
-  scroll-snap-type: y mandatory;
   overscroll-behavior-y: none;
   background: var(--night);
 }
@@ -177,8 +197,12 @@ html {
   height: 100vh;
   height: 100dvh;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
   overflow: hidden;
+}
+
+@media (pointer: coarse) {
+  html { scroll-snap-type: y mandatory; }
+  .chapter { scroll-snap-stop: always; }
 }
 
 .gameplay-carousel {
@@ -189,8 +213,9 @@ html {
 }
 
 .gameplay-carousel[data-scene="combat"] { --glow: #4b3c48; }
+.gameplay-carousel[data-scene="meadow"] { --glow: #303f45; }
 .gameplay-carousel[data-scene="progress"] { --glow: #3c2d58; }
-.gameplay-carousel[data-scene="gear"] { --glow: #303f45; }
+.gameplay-carousel[data-scene="gear"] { --glow: #573141; }
 
 .preview-dots {
   display: flex;
@@ -227,12 +252,12 @@ html {
 
 .chapter-inner {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
   align-items: center;
   justify-items: center;
   height: 100%;
-  gap: clamp(.75rem, 2.4svh, 1.65rem);
-  padding: clamp(.95rem, 4svh, 2.9rem) 0 .2rem;
+  gap: clamp(.45rem, 1.5svh, .9rem);
+  padding: clamp(.7rem, 2.6svh, 1.8rem) 0 .25rem;
   text-align: center;
 }
 
@@ -242,11 +267,21 @@ html {
   text-wrap: balance;
 }
 
+.chapter-copy h2 { font-size: clamp(1.65rem, 4vw, 2.8rem); }
+
 .chapter-copy p, .thanks p {
   max-width: 42ch;
   margin: clamp(.45rem, 1.5svh, .85rem) auto 0;
   color: var(--stage-soft);
   font-size: clamp(.95rem, 1.65vw, 1.2rem);
+}
+
+.chapter-copy p {
+  min-height: 2.55em;
+  margin-top: .3rem;
+  font-size: clamp(.88rem, 1.5vw, 1.06rem);
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .chapter-media {
