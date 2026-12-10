@@ -92,11 +92,21 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
 }
 .opening-brand, .intro-message { width: min(100% - 2rem,72rem); margin-inline: auto; }
 .opening-brand {
-  display: flex; align-items: center; gap: .5rem;
-  padding-block: max(.4rem,env(safe-area-inset-top)) .4rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem;
+  padding-block: max(.5rem,env(safe-area-inset-top)) .5rem;
 }
-.opening-brand img { width: 2rem; height: auto; }
-.opening-brand h1 { font: 600 1.32rem/1 var(--display); letter-spacing: -.035em; }
+.brand-name { display: flex; align-items: center; justify-content: center; gap: .5rem; }
+.opening-download .stores { margin: 0; }
+.opening-download .store-link { color: var(--ink); }
+.opening-download .stores:not([hidden]) + .store-pending { display: none; }
+.store-pending {
+  display: inline-flex; align-items: center; gap: .4em; padding: .28em .8em;
+  border: 1px solid var(--stage-edge); border-radius: 999px; background: var(--stage); color: var(--stage-soft);
+  font: 800 .8rem/1.3 Nunito,sans-serif; opacity: 1;
+}
+.store-pending svg { width: 1em; height: 1em; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.opening-brand img { flex: none; width: clamp(1.85rem,7vw,2.25rem); height: auto; }
+.opening-brand h1 { font: 600 clamp(1.25rem,5.1vw,1.55rem)/1 var(--display); letter-spacing: -.025em; white-space: nowrap; }
 .intro-screen, .chapter-frame { min-height: 0; display: grid; place-items: center; container-type: size; }
 .film-player {
   --ratio: .5625; --rail: 0px; position: relative;
@@ -195,9 +205,11 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
   .intro { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0,1fr) minmax(0,1fr); }
   .intro-screen { grid-area: 1/2/3/3; margin-block: clamp(.65rem,4vh,3rem); }
   .opening-brand,.intro-message { width: 100%; text-align: left; margin: 0; }
-  .opening-brand { align-self: end; display: block; padding: 0; }
-  .opening-brand img { width: clamp(2.2rem,6vh,3.8rem); margin-bottom: .65rem; }
-  .opening-brand h1 { font-size: clamp(3rem,min(7.8vw,14vh),7rem); line-height: .88; letter-spacing: -.055em; }
+  .opening-brand { align-self: end; justify-content: center; gap: clamp(.8rem,2.1vh,1.35rem); padding: 0; }
+  .brand-name { gap: clamp(.65rem,1.55vw,1.5rem); }
+  .store-pending { font-size: .95rem; padding: .5em 1em; }
+  .opening-brand img { width: clamp(3rem,min(8.2vw,14vh),7.75rem); }
+  .opening-brand h1 { font-size: clamp(2.35rem,min(6.25vw,12vh),6rem); line-height: .93; letter-spacing: -.04em; }
   .opening-brand h1 span { display: block; }
   .intro-message { align-self: start; margin-top: clamp(.85rem,3.5vh,2rem); padding: 0; }
   .intro-story { min-height: 0; max-width: 29ch; display: block; color: var(--stage-soft); font: 600 clamp(1.2rem,2vw,1.7rem)/1.3 Nunito,sans-serif; text-wrap: pretty; }
@@ -241,6 +253,17 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
 @media (max-height: 30rem) and (min-aspect-ratio: 5/4) {
   .chapter-copy h2 { font-size: 1.3rem; }
   .chapter-copy p { font-size: .85rem; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 32rem) and (max-width: 60rem) {
+  .intro { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto; }
+  .opening-brand { grid-area: 1/1; justify-self: center; align-self: center; gap: .45rem; padding-block: .3rem; }
+  .store-pending { font-size: .75rem; padding: .18em .65em; }
+  .opening-brand img { width: 1.65rem; }
+  .opening-brand h1 { font-size: 1.2rem; line-height: 1; }
+  .opening-brand h1 span { display: inline; }
+  .intro-screen { grid-area: 2/1; margin: 0; }
+  .intro-message { grid-area: 3/1; margin: 0; padding: .15rem 0; text-align: center; }
+  .intro-story { margin-inline: auto; max-width: none; min-height: 1.25em; font-size: 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
