@@ -11,13 +11,13 @@
   const dots = [...navigation.querySelectorAll("button")];
   const openingLine = intro.querySelector("[data-opening-line]");
   const lines = [
-    [16, "When I landed, I was Mochi."],
-    [12.3, "Of course I went after them."],
+    [16, "I’m getting my toys back!"],
+    [11.5, "Of course I went after them."],
     [2.3, "Then a witch cursed them and took them away."],
     [0, "I knew every toy in my room."],
   ];
   const durations = [7.75, 8.15, 9.6, 9.4];
-  const opening = { base: "media/rescue-opening", version: "", poster: film.poster,
+  const opening = { base: "media/rescue-opening", version: "?v=portal2", poster: film.poster,
     label: film.getAttribute("aria-label"), duration: Number(frames[0].dataset.duration) };
   const clips = labels.map((panel, i) => ({ base: "media/world-" + panel.dataset.reel,
     version: "?v=512b", poster: "media/world-" + panel.dataset.reel + "-poster.webp?v=512b",
