@@ -50,33 +50,14 @@
     if (!store?.published || !store.href) continue;
     link.href = store.href;
     link.hidden = false;
-    link.closest("[data-store]").querySelector("[data-store-status]").hidden = true;
+    link.closest(".stores").hidden = false;
   }
 
   const title = document.querySelector("#download-title");
-  const save = document.querySelector("[data-save-link]");
   const anyStore = Object.values(storefronts).some(store => store.published && store.href);
   if (anyStore) {
     title.textContent = "Get Toybox Survival";
     document.querySelector(".release-jump").textContent = "Get the game ↓";
-  } else {
-    save.hidden = false;
-    save.addEventListener("click", async () => {
-      const url = document.querySelector('link[rel="canonical"]').href;
-      const status = document.querySelector("[data-copy-status]");
-      const fallback = document.querySelector(".copy-fallback");
-      try {
-        await navigator.clipboard.writeText(url);
-        fallback.hidden = true;
-        status.textContent = "Website link copied.";
-      } catch {
-        fallback.value = url;
-        fallback.hidden = false;
-        fallback.focus();
-        fallback.select();
-        status.textContent = "Copy the selected link to keep it.";
-      }
-    });
   }
 
   const socialLinks = [...document.querySelectorAll("[data-social-link]")];

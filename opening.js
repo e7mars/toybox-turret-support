@@ -14,7 +14,7 @@
     [16, "I’m getting my toys back!"],
     [11.5, "Of course I went after them."],
     [2.3, "Then a witch cursed them and took them away."],
-    [0, "I knew every toy in my room."],
+    [0, "I loved every toy in my room."],
   ];
   const durations = [7.75, 4.4, 9.6, 9.4];
   const opening = { base: "media/rescue-opening", version: "?v=portal2", poster: film.poster,

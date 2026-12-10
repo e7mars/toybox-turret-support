@@ -344,7 +344,7 @@ html {
 .download h2 { font-size: clamp(1.8rem, 4.8vw, 3.45rem); }
 .thanks h2 { font-size: clamp(1.25rem, 3vw, 1.75rem); }
 .release-mochi { width: clamp(3rem, 10svh, 5.5rem); height: auto; margin: 0 auto .6rem; }
-.thanks p, .footer-social, .footer-meta > p, .store span { color: var(--stage-soft); }
+.thanks p, .footer-social, .footer-meta > p { color: var(--stage-soft); }
 
 .stores, .footer-social, .footer-social ul, .footer-meta, .footer-meta nav {
   display: flex;
@@ -355,17 +355,12 @@ html {
 }
 
 .stores { margin: .5rem auto 0; }
-.store span { font-size: .9rem; }
-.store-link, .save-link {
+.store-link {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding: .55rem 1.2rem; border: 0; border-radius: 2rem;
   background: var(--action); color: var(--ink); font: inherit; font-weight: 800;
   text-decoration: none; cursor: pointer;
 }
-.save-link { margin-top: .85rem; }
-.save-response { font-size: .875rem; color: var(--stage-soft); }
-.save-response:not(:empty) { margin-top: .45rem; }
-.copy-fallback { max-width: 100%; width: 23rem; padding: .5rem; font: inherit; }
 .site-footer .installed { color: var(--stage-soft); }
 .site-footer {
   margin-top: clamp(.7rem, 3svh, 1.8rem);
