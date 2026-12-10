@@ -86,7 +86,7 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
   color: var(--stage-ink); background-color: var(--night);
   display: grid; grid-template-rows: auto minmax(0,1fr) auto;
 }
-/* The cover uses the original playroom art. Playback uses its own fitted frame. */
+/* The cover uses the original playroom art. Desktop playback shows the complete frame. */
 .intro {
   isolation: isolate;
   background: var(--night);
@@ -275,6 +275,29 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
 @media (max-height: 30rem) and (min-aspect-ratio: 5/4) {
   .chapter-copy h2 { font-size: 1.3rem; }
   .chapter-copy p { font-size: .85rem; }
+}
+/* Keep the opening full-bleed on phones after the first tap, including while paused.
+   The existing grid continues to place the logo, captions, and sound control above it. */
+@media (orientation: portrait) and (max-width: 47.99rem),
+       (orientation: landscape) and (pointer: coarse) and (max-height: 32rem) {
+  .intro:not([data-cover]):has(.film-toggle) .intro-screen {
+    position: absolute; inset: 0; grid-area: auto; container-type: normal; z-index: 0;
+  }
+  .intro:not([data-cover]) .intro-screen .film-player:has(.film-toggle) {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+  .intro:not([data-cover]) .film-player:has(.film-toggle) :is(video,.film-poster) {
+    width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover;
+    object-position: center 39%; border-radius: 0;
+  }
+  .intro:not([data-cover]) .intro-screen:has(.film-toggle)::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg,rgba(25,20,40,.78),transparent 20%,transparent 50%,rgba(25,20,40,.72) 80%,var(--night));
+  }
+  .intro-screen .film-toggle { -webkit-tap-highlight-color: transparent; }
+  .intro:not([data-cover]) .intro-screen .film-toggle { z-index: 1; border-radius: 0; }
+  .intro:not([data-cover]) .intro-message { pointer-events: none; }
+  .intro:not([data-cover]) .film-sound { pointer-events: auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
