@@ -34,17 +34,6 @@
     android: { href: "", published: false },
   };
 
-  const handle = "toyboxsurvival";
-  const socials = {
-    instagram: `https://www.instagram.com/${handle}/`,
-    tiktok: `https://www.tiktok.com/@${handle}`,
-    facebook: `https://www.facebook.com/${handle}`,
-    x: `https://x.com/${handle}`,
-    youtube: `https://www.youtube.com/@${handle}`,
-  };
-  // Add a platform here after claiming its official profile and checking the URL.
-  const publishedSocials = [];
-
   for (const link of document.querySelectorAll("[data-store-link]")) {
     const store = storefronts[link.dataset.storeLink];
     if (!store?.published || !store.href) continue;
@@ -58,20 +47,5 @@
   if (anyStore) {
     title.textContent = "Get Toybox Survival";
     document.querySelector(".release-jump").textContent = "Get the game ↓";
-  }
-
-  const socialLinks = [...document.querySelectorAll("[data-social-link]")];
-  for (const link of socialLinks) {
-    const platform = link.dataset.socialLink;
-    if (!publishedSocials.includes(platform)) continue;
-    link.href = socials[platform];
-    link.closest("li").hidden = false;
-  }
-
-  const socialStatus = document.querySelector("[data-social-status]");
-  if (socialLinks.every(link => !link.closest("li").hidden)) {
-    socialStatus.hidden = true;
-  } else if (socialLinks.some(link => !link.closest("li").hidden)) {
-    socialStatus.textContent = "More social profiles coming soon.";
   }
 })();
