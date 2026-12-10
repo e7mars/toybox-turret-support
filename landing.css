@@ -217,7 +217,49 @@ html {
 .preview-dots {
   display: flex;
   justify-content: center;
-  margin-bottom: max(.2rem, env(safe-area-inset-bottom));
+}
+
+.preview-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.25rem, 2vw, 1rem);
+  margin-top: .35rem;
+  margin-bottom: max(.55rem, env(safe-area-inset-bottom));
+}
+
+.preview-sound {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-width: 7rem;
+  min-height: 44px;
+  padding: .35rem .7rem;
+  border: 1px solid #ffffff52;
+  border-radius: 999px;
+  background: var(--stage);
+  color: var(--stage-ink);
+  font: 800 .875rem/1 Nunito, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.preview-sound[data-muted] {
+  background: var(--action);
+  color: var(--night);
+  border-color: transparent;
+}
+
+.preview-sound:focus-visible { outline-color: var(--action); }
+.preview-sound[data-muted] [data-audible-mark],
+.preview-sound:not([data-muted]) [data-muted-mark] { display: none; }
+
+.preview-sound svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .preview-dots button {
@@ -274,7 +316,7 @@ html {
 }
 
 .chapter-copy p {
-  min-height: 2.55em;
+  min-height: 1.3em;
   margin-top: .3rem;
   font-size: clamp(.88rem, 1.5vw, 1.06rem);
   line-height: 1.25;

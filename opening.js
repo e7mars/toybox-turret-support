@@ -8,6 +8,7 @@
   const gameplayPoster = document.querySelector("#gameplay-poster");
   const openingLine = intro.querySelector("[data-opening-line]");
   const introListen = document.querySelector("[data-intro-listen]");
+  const gameplaySound = rescue.querySelector("[data-gameplay-sound]");
   const playback = document.querySelector("[data-intro-play]");
   const navigation = rescue.querySelector(".preview-dots");
   const buttons = [...navigation.querySelectorAll("button")];
@@ -47,6 +48,10 @@
     gameplayPoster.hidden = !isOpening;
     playback.hidden = !isOpening || film.controls;
     introListen.hidden = visibleChapter !== intro || !isOpening || wantsSound || film.controls;
+    gameplaySound.hidden = isOpening || motion.matches;
+    gameplaySound.toggleAttribute("data-muted", film.muted);
+    gameplaySound.querySelector("span").textContent = film.muted ? "Unmute" : "Mute";
+    gameplaySound.title = film.muted ? "Turn gameplay sound on" : "Mute gameplay";
     if (!isOpening) return;
 
     const label = film.ended ? "Replay opening" : film.paused ? "Play opening" : "Pause opening";
@@ -67,7 +72,7 @@
     loaded = next;
 
     const media = preview ? `media/world-${next}` : "media/rescue-opening";
-    const revision = preview ? "?v=512" : "";
+    const revision = preview ? "?v=512b" : "";
     // Reuse the same media element so the browser can retain its autoplay permission.
     const poster = preview ? gameplayPoster : introPoster;
     poster.before(film);
@@ -117,7 +122,7 @@
     active = index;
     const preview = previews[active];
     rescue.dataset.scene = preview.dataset.preview;
-    gameplayPoster.src = `media/world-${preview.dataset.reel}-poster.webp?v=512`;
+    gameplayPoster.src = `media/world-${preview.dataset.reel}-poster.webp?v=512b`;
     gameplayPoster.alt = preview.dataset.description;
     for (const [position, panel] of previews.entries()) {
       panel.hidden = position !== active;
@@ -153,6 +158,15 @@
     else if (film.paused) void playFilm();
     syncControls();
   }
+
+  gameplaySound.addEventListener("click", () => {
+    if (loaded === "opening") return;
+    wantsSound = film.muted;
+    pendingPlay = null;
+    film.muted = !wantsSound;
+    syncControls();
+    void playFilm();
+  });
 
   playback.addEventListener("click", () => {
     if (loaded !== "opening") return;

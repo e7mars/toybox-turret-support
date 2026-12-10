@@ -16,8 +16,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://e7mars.github.io/toybox-turret-support/">
   <link rel="icon" href="media/mochi.webp" type="image/webp">
-  <link rel="stylesheet" href="landing.css?v=story1">
-  <script defer src="opening.js?v=game512"></script>
+  <link rel="stylesheet" href="landing.css?v=reels2">
+  <script defer src="opening.js?v=reels2"></script>
   <script defer src="landing.js?v=20261206"></script>
   <title>Toybox Survival</title>
 </head>
@@ -57,38 +57,48 @@
       <div class="chapter-inner wrap">
         <figure class="chapter-media">
           <div class="chapter-frame">
-            <img id="gameplay-poster" src="media/world-dunes-poster.webp?v=512" width="1080" height="2210" alt="Mochi fights with the starter Popper in Sunbeam Dunes.">
+            <img id="gameplay-poster" src="media/world-dunes-poster.webp?v=512b" width="1080" height="2210" alt="Mochi fights with the starter Popper in Sunbeam Dunes.">
           </div>
         </figure>
         <div class="chapter-copy">
           <article id="preview-combat" data-preview="combat" data-reel="dunes"
             data-description="Mochi fights with the starter Popper in Sunbeam Dunes.">
             <h2>Sunbeam Dunes</h2>
-            <p>The sand is shifting. Outrun the swarm.</p>
+            <p>Run, Mochi! They’re closing in!</p>
           </article>
           <article id="preview-meadow" data-preview="meadow" data-reel="meadow"
             data-description="Mochi uses Spark Link against a swarm in Breezy Meadow." hidden>
             <h2>Breezy Meadow</h2>
-            <p>One spark can sweep through the whole swarm.</p>
+            <p>Let them bunch up, then zap them!</p>
           </article>
           <article id="preview-progress" data-preview="progress" data-reel="frost"
             data-description="Mochi sees Glacier Serpent arrive in Frostfall Lake." hidden>
             <h2>Frostfall Lake</h2>
-            <p>Something stirs beneath the ice.</p>
+            <p>Be careful! It’s slippery!</p>
           </article>
           <article id="preview-gear" data-preview="gear" data-reel="ember"
-            data-description="Mochi uses Candy Mortar against Ember Moth in Ember Hollow." hidden>
+            data-description="A meteor falls as Mochi faces Ember Moth with Candy Mortar." hidden>
             <h2>Ember Hollow</h2>
-            <p>Dodge the wings. Fire back with Candy Mortar.</p>
+            <p>Look up, Mochi! Here comes a meteor!</p>
           </article>
         </div>
       </div>
-      <nav class="preview-dots" aria-label="Choose a gameplay preview" hidden>
-        <button type="button" aria-label="Sunbeam Dunes" aria-controls="preview-combat" aria-current="true"></button>
-        <button type="button" aria-label="Breezy Meadow" aria-controls="preview-meadow"></button>
-        <button type="button" aria-label="Frostfall Lake" aria-controls="preview-progress"></button>
-        <button type="button" aria-label="Ember Hollow" aria-controls="preview-gear"></button>
-      </nav>
+      <div class="preview-controls">
+        <nav class="preview-dots" aria-label="Choose a gameplay preview" hidden>
+          <button type="button" aria-label="Sunbeam Dunes" aria-controls="preview-combat" aria-current="true"></button>
+          <button type="button" aria-label="Breezy Meadow" aria-controls="preview-meadow"></button>
+          <button type="button" aria-label="Frostfall Lake" aria-controls="preview-progress"></button>
+          <button type="button" aria-label="Ember Hollow" aria-controls="preview-gear"></button>
+        </nav>
+        <button class="preview-sound" type="button" data-gameplay-sound aria-controls="opening-film" hidden>
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 4 5.5 9H2v6h3.5l5.5 5Z"/>
+            <path data-muted-mark d="m16 10 5 5m0-5-5 5"/>
+            <path data-audible-mark d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+          </svg>
+          <span>Unmute</span>
+        </button>
+      </div>
     </section>
   </main>
 
