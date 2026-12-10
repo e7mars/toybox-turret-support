@@ -1,155 +1,174 @@
 (() => {
   "use strict";
 
+  const intro = document.querySelector(".intro");
   const rescue = document.querySelector("#rescue");
-  const previews = [...rescue.querySelectorAll("[data-reel]")];
+  const film = document.querySelector("#opening-film");
+  const reelFallback = document.querySelector("#gameplay-film");
+  const frames = [film.parentElement, reelFallback.parentElement];
+  const labels = [...rescue.querySelectorAll("[data-reel]")];
   const navigation = rescue.querySelector(".preview-dots");
   const dots = [...navigation.querySelectorAll("button")];
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const template = document.querySelector("#film-controls");
-  const positions = new Map();
-  const openingLine = document.querySelector("[data-opening-line]");
+  const openingLine = intro.querySelector("[data-opening-line]");
   const lines = [
-    [16, "I’ll bring them all home."],
+    [16, "When I landed, I was Mochi."],
     [12.3, "Of course I went after them."],
     [2.3, "Then a witch cursed them and took them away."],
     [0, "I knew every toy in my room."],
   ];
-  const lengths = [7.75, 8.15, 9.6, 9.4];
-  let active = 0;
-  let pendingSeek = null;
-  let muted = false;
-  const players = [];
+  const durations = [7.75, 8.15, 9.6, 9.4];
+  const opening = { base: "media/rescue-opening", version: "", poster: film.poster,
+    label: film.getAttribute("aria-label"), duration: Number(frames[0].dataset.duration) };
+  const clips = labels.map((panel, i) => ({ base: "media/world-" + panel.dataset.reel,
+    version: "?v=512b", poster: "media/world-" + panel.dataset.reel + "-poster.webp?v=512b",
+    label: panel.dataset.description, duration: durations[i] }));
 
-  function stamp(seconds) {
-    return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+  const posters = frames.map((frame, i) => {
+    const image = document.createElement("img");
+    image.className = "film-poster";
+    image.alt = "";
+    image.src = i ? clips[0].poster : opening.poster;
+    image.hidden = i === 0;
+    if (i) reelFallback.replaceWith(image);
+    else film.before(image);
+    frame.append(document.querySelector("#film-controls").content.cloneNode(true));
+    return image;
+  });
+  const controls = frames.map(frame => ({
+    toggle: frame.querySelector(".film-toggle"), glyph: frame.querySelector(".film-toggle span"),
+    sound: frame.querySelector(".film-sound"), time: frame.querySelector(".film-time"),
+    progress: frame.querySelector("progress"),
+  }));
+  let section = 0, active = 0, pendingSeek = null;
+  let current = opening;
+  const positions = new Map();
+  film.controls = false;
+
+  function stamp(value) {
+    return Math.floor(value / 60) + ":" + String(value % 60).padStart(2, "0");
   }
-
-  for (const frame of document.querySelectorAll("[data-player]")) {
-    const video = frame.querySelector("video");
-    const chapter = frame.closest(".chapter");
-    const isIntro = video.id === "opening-film";
-    frame.append(template.content.cloneNode(true));
-    const toggle = frame.querySelector(".film-toggle");
-    const glyph = toggle.querySelector("span");
-    const sound = frame.querySelector(".film-sound");
-    const time = frame.querySelector(".film-time");
-    const progress = frame.querySelector("progress");
-    const player = { video, frame, play, draw };
-    players.push(player);
-    video.controls = false;
-    toggle.setAttribute("aria-controls", video.id);
-    sound.setAttribute("aria-controls", video.id);
-
-    function draw() {
-      const duration = Number.isFinite(video.duration) ? video.duration : Number(frame.dataset.duration);
-      const at = video.currentTime || 0;
-      const playing = !video.paused && !video.ended;
-      const action = playing ? "Pause" : video.ended ? "Replay" : at > 0 ? "Resume" : "Play";
-      const label = isIntro ? "trailer" : previews[active].querySelector("h2").textContent;
-      toggle.setAttribute("aria-label", action + " " + label);
-      frame.toggleAttribute("data-playing", playing);
+  function draw() {
+    frames.forEach((frame, i) => {
+      const clip = i ? clips[active] : opening;
+      const live = current === clip;
+      const at = live ? pendingSeek ?? film.currentTime : positions.get(clip) || 0;
+      const duration = live && film.readyState >= 1 && Number.isFinite(film.duration) ? film.duration : clip.duration;
+      const playing = live && !film.paused && !film.ended;
+      const ended = live && film.ended;
+      const { toggle, glyph, sound, time, progress } = controls[i];
+      const action = playing ? "Pause" : ended ? "Replay" : at > 0 ? "Resume" : "Play";
+      toggle.setAttribute("aria-label", action + " " + (i ? labels[active].querySelector("h2").textContent : "trailer"));
       glyph.textContent = playing ? "Ⅱ" : "▶";
-      time.textContent = stamp(video.ended ? Math.ceil(duration) : Math.floor(at)) + " / " + stamp(Math.ceil(duration));
-      progress.max = duration || 1;
+      frame.toggleAttribute("data-playing", playing);
+      sound.title = film.muted ? "Unmute" : "Mute";
+      sound.setAttribute("aria-label", sound.title);
+      sound.toggleAttribute("data-muted", film.muted);
+      time.textContent = stamp(ended ? Math.ceil(duration) : Math.floor(at)) + " / " + stamp(Math.ceil(duration));
+      progress.max = duration;
       progress.value = at;
-      sound.setAttribute("aria-label", video.muted ? "Unmute" : "Mute");
-      sound.title = video.muted ? "Unmute" : "Mute";
-      sound.toggleAttribute("data-muted", video.muted);
-      if (isIntro) openingLine.textContent = lines.find(([start]) => start <= at)[1];
-    }
-
-    function play() {
-      for (const other of players) if (other.video !== video) other.video.pause();
-      video.muted = muted;
-      if (video.ended) video.currentTime = 0;
-      // Called directly from the gesture, or when continuing an already playing reel.
-      video.play().catch(draw);
-    }
-
-    function togglePlayback() {
-      if (video.paused || video.ended) play();
-      else video.pause();
-    }
-    toggle.addEventListener("click", togglePlayback);
-    video.addEventListener("click", togglePlayback);
-    sound.addEventListener("click", () => {
-      muted = !video.muted;
-      for (const other of players) {
-        other.video.muted = muted;
-        other.draw();
-      }
+      if (!i) openingLine.textContent = lines.find(([start]) => start <= at)[1];
     });
-    for (const event of ["play", "pause", "timeupdate", "durationchange", "volumechange", "seeked", "emptied"]) {
-      video.addEventListener(event, draw);
-    }
-    video.addEventListener("loadedmetadata", () => {
-      if (!isIntro && pendingSeek !== null) {
-        video.currentTime = Math.min(pendingSeek, video.duration);
-        pendingSeek = null;
-      }
-      draw();
-    });
-    video.addEventListener("ended", () => {
-      draw();
-      if (document.hidden || motion.matches || !inView(chapter)) return;
-      if (isIntro) rescue.scrollIntoView({ behavior: "smooth", block: "start" });
-      else select((active + 1) % previews.length, true, true);
-    });
-    draw();
   }
-
-  const reel = players.find(p => p.video.id === "gameplay-film");
-  function select(index, keepPlaying = !reel.video.paused, fromEnd = false) {
-    if (index === active) return;
-    const { video, frame } = reel;
-    positions.set(active, fromEnd || video.ended ? 0 : pendingSeek ?? video.currentTime);
-    video.pause();
+  function choose(index) {
     active = index;
-    pendingSeek = fromEnd ? 0 : positions.get(index) || 0;
-    const preview = previews[index];
-    const base = "media/world-" + preview.dataset.reel;
-    frame.dataset.duration = lengths[index];
-    video.poster = base + "-poster.webp?v=512b";
-    video.setAttribute("aria-label", preview.dataset.description);
-    for (const source of video.querySelectorAll("source")) {
-      source.src = base + (source.type === "video/webm" ? ".webm" : ".mp4") + "?v=512b";
-    }
-    video.querySelector("a").href = base + ".mp4?v=512b";
-    rescue.dataset.scene = preview.dataset.preview;
-    previews.forEach((panel, i) => {
+    posters[1].src = clips[index].poster;
+    rescue.dataset.scene = labels[index].dataset.preview;
+    labels.forEach((panel, i) => {
       panel.hidden = i !== index;
       if (i === index) dots[i].setAttribute("aria-current", "true");
       else dots[i].removeAttribute("aria-current");
     });
-    video.load();
-    reel.draw();
-    if (keepPlaying && !document.hidden && inView(rescue)) reel.play();
   }
-
-  function inView(chapter) {
-    const { top, bottom, height } = chapter.getBoundingClientRect();
+  function load(i, restart = false) {
+    const clip = i ? clips[active] : opening;
+    if (current === clip) return;
+    positions.set(current, film.ended ? 0 : pendingSeek ?? film.currentTime);
+    film.pause();
+    if (section !== i) {
+      posters[section].hidden = false;
+      frames[i].insertBefore(film, posters[i]);
+      posters[i].hidden = true;
+    }
+    section = i;
+    current = clip;
+    pendingSeek = restart ? 0 : positions.get(clip) || 0;
+    // Keep the element that the visitor started so the next source can play with sound.
+    film.id = i ? "gameplay-film" : "opening-film";
+    film.poster = clip.poster;
+    film.setAttribute("aria-label", clip.label);
+    if (i) film.removeAttribute("aria-describedby");
+    else film.setAttribute("aria-describedby", "opening-description");
+    for (const source of film.querySelectorAll("source")) {
+      source.src = clip.base + (source.type === "video/webm" ? ".webm" : ".mp4") + clip.version;
+    }
+    film.querySelector("a").href = clip.base + ".mp4" + clip.version;
+    film.load();
+    draw();
+  }
+  function play() {
+    if (film.ended) film.currentTime = 0;
+    film.play().catch(draw);
+  }
+  function toggle(i) {
+    if (section === i && !film.paused && !film.ended) return film.pause();
+    load(i);
+    play();
+  }
+  controls.forEach(({ toggle: button, sound }, i) => {
+    button.addEventListener("click", () => toggle(i));
+    sound.addEventListener("click", () => { film.muted = !film.muted; draw(); });
+  });
+  film.addEventListener("click", () => toggle(section));
+  film.addEventListener("loadedmetadata", () => {
+    if (pendingSeek > 0) film.currentTime = Math.min(pendingSeek, film.duration);
+    pendingSeek = null;
+    draw();
+  });
+  for (const event of ["play", "pause", "timeupdate", "durationchange", "volumechange", "seeked", "emptied"]) {
+    film.addEventListener(event, draw);
+  }
+  function inView() {
+    const { top, bottom, height } = (section ? rescue : intro).getBoundingClientRect();
     return Math.min(innerHeight, bottom) - Math.max(0, top) >= height * .5;
   }
+  film.addEventListener("ended", () => {
+    draw();
+    if (document.hidden || !inView()) return;
+    if (!section) {
+      choose(0);
+      rescue.scrollIntoView({ behavior: "instant", block: "start" });
+    } else choose((active + 1) % clips.length);
+    load(1, true);
+    play();
+  });
+  function select(index) {
+    if (active === index) return;
+    const wasPlaying = section === 1 && !film.paused && !film.ended;
+    choose(index);
+    if (section === 1) load(1);
+    if (wasPlaying && !document.hidden && inView()) play();
+    draw();
+  }
+  dots.forEach((dot, i) => dot.addEventListener("click", () => select(i)));
   function pauseOffscreen() {
-    for (const { video, frame } of players) {
-      if (document.hidden || !inView(frame.closest(".chapter"))) video.pause();
-    }
+    if (document.hidden || !inView()) film.pause();
   }
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(pauseOffscreen, { threshold: [0, .5, 1] });
-    players.forEach(({ frame }) => observer.observe(frame.closest(".chapter")));
+    observer.observe(intro);
+    observer.observe(rescue);
   } else window.addEventListener("scroll", pauseOffscreen, { passive: true });
   document.addEventListener("visibilitychange", pauseOffscreen);
-  window.addEventListener("pagehide", () => players.forEach(({ video }) => video.pause()));
-  dots.forEach((dot, i) => dot.addEventListener("click", () => select(i)));
-  navigation.hidden = false;
+  window.addEventListener("pagehide", () => film.pause());
   function followHash() {
-    const index = previews.findIndex(p => location.hash.slice(1) === p.dataset.preview);
+    const index = labels.findIndex(panel => location.hash.slice(1) === panel.dataset.preview);
     if (index < 0) return;
-    select(index, false);
+    film.pause();
+    select(index);
     rescue.scrollIntoView({ behavior: "instant", block: "start" });
   }
   window.addEventListener("hashchange", followHash);
+  navigation.hidden = false;
   followHash();
+  draw();
 })();

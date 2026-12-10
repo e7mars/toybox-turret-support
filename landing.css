@@ -107,10 +107,10 @@ a { color: inherit; }
   color: var(--stage-ink);
 }
 
-.film-player video { width: 100%; height: auto; border-radius: .85rem; background: var(--night); }
-.intro-screen video { aspect-ratio: 9 / 16; }
+.film-player :is(video, .film-poster) { width: 100%; height: auto; border-radius: .85rem; background: var(--night); }
+.intro-screen :is(video, .film-poster) { aspect-ratio: 9 / 16; }
 .chapter-frame .film-player { --ratio: .48869; max-width: 27rem; }
-.chapter-frame video { aspect-ratio: 1080 / 2210; }
+.chapter-frame :is(video, .film-poster) { aspect-ratio: 1080 / 2210; }
 
 .film-toggle {
   position: absolute;
