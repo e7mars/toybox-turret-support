@@ -36,7 +36,7 @@
     return image;
   });
   const controls = frames.map(frame => ({
-    toggle: frame.querySelector(".film-toggle"), glyph: frame.querySelector(".film-toggle span"),
+    toggle: frame.querySelector(".film-toggle"),
     sound: frame.querySelector(".film-sound"), time: frame.querySelector(".film-time"),
     progress: frame.querySelector("progress"),
   }));
@@ -56,10 +56,9 @@
       const duration = live && film.readyState >= 1 && Number.isFinite(film.duration) ? film.duration : clip.duration;
       const playing = live && !film.paused && !film.ended;
       const ended = live && film.ended;
-      const { toggle, glyph, sound, time, progress } = controls[i];
+      const { toggle, sound, time, progress } = controls[i];
       const action = playing ? "Pause" : ended ? "Replay" : at > 0 ? "Resume" : "Play";
       toggle.setAttribute("aria-label", action + " " + (i ? labels[active].querySelector("h2").textContent : "trailer"));
-      glyph.textContent = playing ? "Ⅱ" : "▶";
       frame.toggleAttribute("data-playing", playing);
       sound.title = film.muted ? "Unmute" : "Mute";
       sound.setAttribute("aria-label", sound.title);
@@ -67,7 +66,10 @@
       time.textContent = stamp(ended ? Math.ceil(duration) : Math.floor(at)) + " / " + stamp(Math.ceil(duration));
       progress.max = duration;
       progress.value = at;
-      if (!i) openingLine.textContent = lines.find(([start]) => start <= at)[1];
+      if (!i) {
+        const line = lines.find(([start]) => start <= at)[1];
+        if (line !== openingLine.textContent) openingLine.textContent = line;
+      }
     });
   }
   function choose(index) {
@@ -151,6 +153,37 @@
     draw();
   }
   dots.forEach((dot, i) => dot.addEventListener("click", () => select(i)));
+  navigation.addEventListener("keydown", event => {
+    const index = dots.indexOf(event.target);
+    if (index < 0 || event.altKey || event.ctrlKey || event.metaKey) return;
+    const dest = { ArrowRight: (index + 1) % dots.length, ArrowLeft: (index + dots.length - 1) % dots.length,
+      Home: 0, End: dots.length - 1 }[event.key];
+    if (dest === undefined) return;
+    event.preventDefault();
+    select(dest);
+    dots[dest].focus({ preventScroll: true });
+  });
+
+  const surface = controls[1].toggle;
+  let swipe = null, skipClick = false;
+  surface.addEventListener("pointerdown", event => {
+    skipClick = false;
+    swipe = event.isPrimary && event.pointerType !== "mouse"
+      ? { x: event.clientX, y: event.clientY, id: event.pointerId } : null;
+  });
+  surface.addEventListener("pointercancel", () => { swipe = null; });
+  surface.addEventListener("pointerup", event => {
+    if (!swipe || swipe.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.x, dy = event.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    skipClick = true;
+    select((active + (dx < 0 ? 1 : -1) + dots.length) % dots.length);
+  });
+  surface.addEventListener("click", event => {
+    if (skipClick && event.detail) { event.stopImmediatePropagation(); event.preventDefault(); }
+    skipClick = false;
+  }, true);
   function pauseOffscreen() {
     if (document.hidden || !inView()) film.pause();
   }

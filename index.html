@@ -16,8 +16,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://e7mars.github.io/toybox-turret-support/">
   <link rel="icon" href="media/mochi.webp" type="image/webp">
-  <link rel="stylesheet" href="landing.css?v=release4">
-  <script defer src="opening.js?v=release4"></script>
+  <link rel="stylesheet" href="landing.css?v=design5">
+  <script defer src="opening.js?v=design5"></script>
   <script defer src="landing.js?v=release4"></script>
   <title>Toybox Survival</title>
 </head>
@@ -25,7 +25,10 @@
   <a class="skip-link" href="#rescue">Skip the opening</a>
   <main id="main">
     <section class="intro chapter" aria-labelledby="intro-title">
-      <h1 id="intro-title" class="visually-hidden">Toybox Survival</h1>
+      <header class="opening-brand">
+        <img src="media/mochi.webp" width="42" height="42" alt="">
+        <h1 id="intro-title"><span>Toybox</span> Survival</h1>
+      </header>
       <div class="intro-screen">
         <div class="film-player" data-player data-duration="19.5">
           <video id="opening-film" width="540" height="960" poster="media/opening-poster.webp" preload="metadata"
@@ -36,10 +39,6 @@
           </video>
         </div>
       </div>
-      <header class="opening-brand" aria-hidden="true">
-        <img src="media/mochi.webp" width="34" height="34" alt="">
-        <span>Toybox Survival</span>
-      </header>
       <div class="intro-message wrap">
         <p class="intro-story" data-opening-line aria-hidden="true">I loved every toy in my room.</p>
         <p id="opening-description" class="visually-hidden">A witch curses your toys. They come to life and vanish into the toybox. You jump in after them, emerge as Mochi, and set out to bring them home.</p>
@@ -84,18 +83,19 @@
         </div>
       </div>
       <div class="preview-controls">
+        <p class="worlds-title">The four worlds</p>
         <nav class="preview-dots" aria-label="Choose a gameplay preview" hidden>
-          <button type="button" aria-label="Sunbeam Dunes" aria-controls="preview-combat" aria-current="true"></button>
-          <button type="button" aria-label="Breezy Meadow" aria-controls="preview-meadow"></button>
-          <button type="button" aria-label="Frostfall Lake" aria-controls="preview-progress"></button>
-          <button type="button" aria-label="Ember Hollow" aria-controls="preview-gear"></button>
+          <button type="button" aria-label="Sunbeam Dunes" aria-controls="preview-combat" aria-current="true"><span class="world-short">Dunes</span><span class="world-full">Sunbeam Dunes</span></button>
+          <button type="button" aria-label="Breezy Meadow" aria-controls="preview-meadow"><span class="world-short">Meadow</span><span class="world-full">Breezy Meadow</span></button>
+          <button type="button" aria-label="Frostfall Lake" aria-controls="preview-progress"><span class="world-short">Frost</span><span class="world-full">Frostfall Lake</span></button>
+          <button type="button" aria-label="Ember Hollow" aria-controls="preview-gear"><span class="world-short">Ember</span><span class="world-full">Ember Hollow</span></button>
         </nav>
         <a class="release-jump" href="#download">Release info <span aria-hidden="true">↓</span></a>
       </div>
     </section>
   </main>
   <template id="film-controls">
-    <button class="film-toggle" type="button"><span aria-hidden="true">▶</span></button>
+    <button class="film-toggle" type="button"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path class="play-shape" d="M7 4.8a.8.8 0 0 1 1.2-.7l12 7.2a.8.8 0 0 1 0 1.4l-12 7.2a.8.8 0 0 1-1.2-.7Z"/><path class="pause-shape" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></span></button>
     <div class="film-rail">
       <span class="film-time" role="timer" aria-live="off"></span>
       <progress aria-label="Video progress" value="0" max="1"></progress>
