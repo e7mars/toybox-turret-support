@@ -22,7 +22,7 @@
         <h1>Privacy Policy</h1>
         <p class="meta">
           Publisher: Oytun Yegin<br />Last updated:
-          <time datetime="2026-12-03">December 3, 2026</time>
+          <time datetime="2026-12-09">December 9, 2026</time>
         </p>
 
         <section aria-labelledby="overview-title">
@@ -74,8 +74,8 @@
         <section aria-labelledby="ranking-title">
           <h2 id="ranking-title">Optional public rankings</h2>
           <p>
-            Public rankings are available only to profiles set to 16–17 or 18 or
-            older. A fresh player sees the local age-range choice before joining
+            Public rankings are optional and available only to profiles set to
+            16–17 or 18 or older. A fresh player sees the local age-range choice before joining
             rankings. To appear on a ranking board, a player first chooses a
             public nickname. Please do not use a real name, email address, or
             other private information in that nickname.
@@ -93,6 +93,25 @@
             relevant ranking period. The nickname, Combat score, elapsed time,
             boss wins, monsters killed, and rank can be visible to other
             players. Combat scores are labelled unverified.
+          </p>
+          <p>
+            In builds with the Player options update, an age-eligible player can
+            deliberately open Player options for another ranked player.
+            <strong>Block player</strong> hides that player's nickname and gear
+            only on the player's own device and can be reversed with
+            Unblock; it sends no report or data. <strong>Report nickname</strong>
+            creates a private Help message only after the player taps Report
+            nickname. That message contains only the public nickname, world,
+            rank and, when present, public player and run references. It does
+            not attach gameplay records, diagnostics, ad identifiers, or an
+            analytics record.
+          </p>
+          <p>
+            Rankings are not player-to-player messaging: they have no user chat
+            or post feed. A nickname report is private to the player's Help
+            conversation and the publisher's support operator.
+            Builds before the Player options update do not offer these report or
+            local block controls.
           </p>
           <p>
             All-star placement compares base Combat score before the 1×/2×/3×
@@ -124,39 +143,55 @@
           <p>
             Profiles set to Under 13 are not offered Google advertising or
             public rankings. When a fresh player first chooses a rewarded ad,
-            the game first presents the local age-range choice. For profiles set
-            to 13–15, 16–17, or 18 or older, a player may choose to watch an
-            optional Google rewarded ad. No ad is required to play, unlock a
-            world, or finish a run.
+            the game first presents the local age-range choice.
           </p>
           <p>
-            A rewarded ad can enable XP Magnet for the current run. After the
-            first boss, an available rewarded ad can also grant one Star Token
-            when your token balance is zero, up to three times a day in builds
-            starting with 1.0.2 (482). A failed, unavailable, cancelled,
-            or incomplete ad grants no reward, and the player can always
-            continue without it.
+            For iOS version 1.0.2 builds starting with TestFlight build 515
+            and App Store build 516 or later, an adult may choose an optional Google
+            rewarded ad only after the native Apple App Tracking Transparency
+            request has completed. It does not initialize Google Mobile Ads or
+            request a Google ad until permission is allowed.
           </p>
           <p>
-            The app requests non-personalized ads and applies its
-            age-appropriate ad settings. Before it requests a rewarded ad, it
-            updates consent information, presents any required privacy form, and
-            checks whether ads may be requested. If Google requires a
-            privacy-options entry point, the game shows
-            <strong>Ad privacy choices</strong> in Settings → Game.
+            In those future iOS builds, profiles set to 13–17, and adults who
+            decline, are restricted from, or cannot receive that permission,
+            receive the same available local reward with the same eligibility
+            rules and caps, without a Google ad, Google Mobile Ads request, or
+            Google consent request. The tracking choice never limits the core
+            game.
           </p>
           <p>
-            Non-personalized ads can still involve information processing by
-            Google and its service providers, such as device or advertising
+            iOS version 1.0.2 build 514 and Android releases retain their
+            existing optional-ad flow: profiles set to 13–15, 16–17, or 18 or
+            older may choose an optional Google rewarded ad. No ad is required
+            to play, unlock a world, or finish a run.
+          </p>
+          <p>
+            An available reward can enable XP Magnet for the current run. After
+            the first boss, it can also grant one Star Token when your token
+            balance is zero, up to three times a day in builds starting with
+            1.0.2 (482). The same availability rules and daily cap apply to the
+            future iOS local-reward path. In an existing Google-ad flow, a
+            failed, unavailable, cancelled, or incomplete ad grants no reward,
+            and the player can always continue without it.
+          </p>
+          <p>
+            Whenever the game uses the Google-ad path, it requests
+            non-personalized ads and applies age-appropriate ad settings.
+            Before it requests a rewarded ad, it updates consent information,
+            presents any required privacy form, and checks whether ads may be
+            requested. If Google requires a privacy-options entry point, the
+            game shows <strong>Ad privacy choices</strong> in Settings → Game.
+          </p>
+          <p>
+            Non-personalized Google ads can still involve information processing
+            by Google and its service providers, such as device or advertising
             identifiers, IP-derived information, ad interactions, diagnostics,
             and information used for ad delivery, measurement, fraud prevention,
-            and service operation. Google describes its handling in its
-            <a href="https://policies.google.com/privacy">Privacy Policy</a> and
-            its
-            <a
-              href="https://developers.google.com/admob/ios/privacy/data-disclosure"
-              >iOS SDK data disclosure</a
-            >.
+            and service operation. The future iOS local-reward path does not
+            make a Google Mobile Ads or consent request. Google describes its
+            handling in its <a href="https://policies.google.com/privacy">Privacy Policy</a>
+            and its <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">iOS SDK data disclosure</a>.
           </p>
         </section>
 
@@ -347,9 +382,12 @@
             you are under 13, ask a parent or guardian to help contact us.
           </p>
           <p>
-            Only the topic and message you write are sent as message content;
-            scores, names, age ranges and local diagnostic reports are not
-            attached automatically. A separate random conversation key
+            Only the topic and message you write are sent as message content.
+            A Report nickname action is a narrow exception: only after its
+            explicit tap, it creates a private Help message with the public
+            nickname, world, rank, and available public player/run references
+            listed above. Scores, other names, age ranges and local diagnostic
+            reports are not attached automatically. A separate random conversation key
             authenticates requests, and its hash is stored by the service.
             The service retains your messages, developer replies, message
             receipts and timestamps. Network information is processed for
