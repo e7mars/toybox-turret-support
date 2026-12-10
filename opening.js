@@ -40,13 +40,19 @@
     sound: frame.querySelector(".film-sound"), time: frame.querySelector(".film-time"),
     progress: frame.querySelector("progress"),
   }));
-  // Wide layouts keep the caption between the picture and its playback controls.
+  // Keep opening captions adjacent to the picture at every size, and gameplay captions on wide screens.
   // Move only the rail so the user-activated video and caption nodes stay intact.
   const wide = matchMedia("(min-width: 56rem) and (min-aspect-ratio: 5/4)");
   const captionAreas = [intro.querySelector(".intro-message"), rescue.querySelector(".chapter-copy")];
   const rails = frames.map(frame => frame.querySelector(".film-rail"));
+  intro.setAttribute("data-cover", "");
+  film.addEventListener("playing", function uncoverOpening() {
+    if (film.id !== "opening-film") return;
+    intro.removeAttribute("data-cover");
+    film.removeEventListener("playing", uncoverOpening);
+  });
   function placeRails() {
-    rails.forEach((rail, i) => (wide.matches ? captionAreas[i] : frames[i]).append(rail));
+    rails.forEach((rail, i) => (i === 0 || wide.matches ? captionAreas[i] : frames[i]).append(rail));
   }
   wide.addEventListener("change", placeRails);
   placeRails();

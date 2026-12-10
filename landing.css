@@ -86,27 +86,39 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
   color: var(--stage-ink); background-color: var(--night);
   display: grid; grid-template-rows: auto minmax(0,1fr) auto;
 }
+/* The cover uses the original playroom art. Playback uses its own fitted frame. */
 .intro {
   isolation: isolate;
-  background: radial-gradient(ellipse at 72% 40%,var(--stage) 0%,var(--night) 76%);
+  background: var(--night);
+  grid-template: "brand" auto "film" minmax(0,1fr) "story" auto "availability" auto / minmax(0,1fr);
+  justify-items: center;
 }
-.opening-brand, .intro-message { width: min(100% - 2rem,72rem); margin-inline: auto; }
-.opening-brand {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem;
-  padding-block: max(.5rem,env(safe-area-inset-top)) .5rem;
+.intro[data-cover]::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg,rgba(25,20,40,.78),transparent 20%,transparent 48%,rgba(25,20,40,.7) 74%,var(--night)),
+    url("media/opening-poster.webp") center 39% / cover no-repeat;
 }
-.brand-name { display: flex; align-items: center; justify-content: center; gap: .5rem; }
+.opening-brand { display: contents; }
+.brand-name {
+  grid-area: brand; position: relative; z-index: 1; pointer-events: none;
+  display: flex; align-items: center; gap: .55rem; padding: max(.6rem,env(safe-area-inset-top)) 0 .45rem;
+}
+.brand-name img { width: clamp(1.85rem,7vw,2.4rem); height: auto; }
+.brand-name h1 { font: 600 clamp(1.35rem,5.5vw,1.75rem)/.98 var(--display); letter-spacing: -.035em; }
+.opening-download { grid-area: availability; z-index: 1; padding-bottom: max(.65rem,env(safe-area-inset-bottom)); }
 .opening-download .stores { margin: 0; }
 .opening-download .store-link { color: var(--ink); }
 .opening-download .stores:not([hidden]) + .store-pending { display: none; }
-.store-pending {
-  display: inline-flex; align-items: center; gap: .4em; padding: .28em .8em;
-  border: 1px solid var(--stage-edge); border-radius: 999px; background: var(--stage); color: var(--stage-soft);
-  font: 800 .8rem/1.3 Nunito,sans-serif; opacity: 1;
-}
-.store-pending svg { width: 1em; height: 1em; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.opening-brand img { flex: none; width: clamp(1.85rem,7vw,2.25rem); height: auto; }
-.opening-brand h1 { font: 600 clamp(1.25rem,5.1vw,1.55rem)/1 var(--display); letter-spacing: -.025em; white-space: nowrap; }
+.store-pending { display: inline-flex; align-items: center; gap: .45rem; padding: .23rem .72rem;
+  border: 1px solid var(--stage-edge); border-radius: 999px; background: var(--night); color: var(--stage-soft);
+  font: 800 .8rem/1.4 Nunito,sans-serif; opacity: 1; }
+.store-pending svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.intro-screen { grid-area: film; width: 100%; }
+.intro[data-cover] .intro-screen { container-type: normal; position: relative; }
+.intro[data-cover] .intro-screen .film-player { position: absolute; inset: 0; width: 100%; }
+.intro[data-cover] :is(video,.film-poster) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; }
+.intro[data-cover] .film-toggle { align-items: end; padding-bottom: clamp(.85rem,3vh,2.2rem); }
+.intro[data-cover] .film-toggle span { width: clamp(3.5rem,7vh,4.75rem); height: auto; aspect-ratio: 1; }
 .intro-screen, .chapter-frame { min-height: 0; display: grid; place-items: center; container-type: size; }
 .film-player {
   --ratio: .5625; --rail: 0px; position: relative;
@@ -148,8 +160,33 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
 .film-sound .cross,.film-sound[data-muted] .waves { display: none; }
 .film-sound[data-muted] .cross { display: inline; }
 .intro :focus-visible,.gameplay-carousel :focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
-.intro-message { padding-block: .2rem max(.65rem,env(safe-area-inset-bottom)); text-align: center; }
-.intro-story { display: grid; align-content: center; min-height: 2.35em; font: 600 clamp(1.25rem,3.5vw,1.85rem)/1.15 var(--display); text-wrap: balance; }
+.intro-message { grid-area: story; width: min(100% - 2rem,42rem); text-align: center; padding: .35rem 0 0; z-index: 1; }
+.intro-story { display: grid; align-content: center; margin: auto; max-width: 32ch; min-height: 2.3em;
+  font: 800 clamp(1.32rem,min(2.15vw,3.9vh),2.125rem)/1.15 Nunito,sans-serif; color: var(--stage-ink); text-wrap: balance; }
+.intro-message > .film-rail { height: 44px; width: min(100%,23rem); margin: 0 auto; }
+@media (min-width: 48rem) and (min-aspect-ratio: 5/4) {
+  .intro { grid-template: "brand availability" auto "film film" minmax(0,1fr) "story story" auto / 1fr 1fr;
+    padding: clamp(.65rem,2.2vh,1.6rem) clamp(1.3rem,4vw,4rem) max(.45rem,1.3vh); }
+  .intro[data-cover]::before { background-image:
+    linear-gradient(180deg,rgba(25,20,40,.38),transparent 25%,transparent 43%,rgba(25,20,40,.78) 80%,var(--night)),
+    linear-gradient(100deg,rgba(25,20,40,.36),transparent 45%),
+    url("media/playroom-cover.webp"); background-size: cover; background-position: center 43%; }
+  .brand-name { justify-self: start; padding: 0; gap: .65rem; }
+  .brand-name img { width: clamp(2.25rem,4vw,3.75rem); }
+  .brand-name h1 { font-size: clamp(1.45rem,2.25vw,2.15rem); line-height: .91; }
+  .brand-name h1 span { display: block; }
+  .opening-download { justify-self: end; align-self: center; padding: 0; }
+  .intro[data-cover] .intro-screen { width: calc(100% + clamp(2.6rem,8vw,8rem)); }
+  .intro-screen { align-items: end; }
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-width:60rem) and (max-height:32rem) {
+  .intro { grid-template: "brand" auto "film" minmax(0,1fr) "story" auto / 1fr; padding: .2rem 1rem; }
+  .brand-name { justify-self: center; padding: 0; } .brand-name img { width: 1.6rem; }
+  .brand-name h1 { font-size: 1.2rem; } .brand-name h1 span { display: inline; }
+  .opening-download { grid-area: brand; justify-self: end; align-self: center; padding: 0; }
+  .intro-story { min-height: 1.3em; max-width: none; font-size: 1.12rem; }
+  .intro[data-cover] .intro-screen { width: 100%; }
+}
 .gameplay-carousel {
   --world: var(--desert); grid-template-rows: minmax(0,1fr) auto;
   background: radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--world) 12%,var(--night)),var(--night) 76%);
@@ -201,18 +238,7 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
   .footer-meta a { font-size: .81rem; }
 }
 @media (min-width: 37.5rem) and (min-aspect-ratio: 5/4) {
-  .intro,.gameplay-carousel { --gutter: max(5vw,calc((100vw - 72rem)/2)); padding-inline: var(--gutter); column-gap: clamp(2rem,5vw,6rem); }
-  .intro { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0,1fr) minmax(0,1fr); }
-  .intro-screen { grid-area: 1/2/3/3; margin-block: clamp(.65rem,4vh,3rem); }
-  .opening-brand,.intro-message { width: 100%; text-align: left; margin: 0; }
-  .opening-brand { align-self: end; justify-content: center; gap: clamp(.8rem,2.1vh,1.35rem); padding: 0; }
-  .brand-name { gap: clamp(.65rem,1.55vw,1.5rem); }
-  .store-pending { font-size: .95rem; padding: .5em 1em; }
-  .opening-brand img { width: clamp(3rem,min(8.2vw,14vh),7.75rem); }
-  .opening-brand h1 { font-size: clamp(2.35rem,min(6.25vw,12vh),6rem); line-height: .93; letter-spacing: -.04em; }
-  .opening-brand h1 span { display: block; }
-  .intro-message { align-self: start; margin-top: clamp(.85rem,3.5vh,2rem); padding: 0; }
-  .intro-story { min-height: 0; max-width: 29ch; display: block; color: var(--stage-soft); font: 600 clamp(1.2rem,2vw,1.7rem)/1.3 Nunito,sans-serif; text-wrap: pretty; }
+  .gameplay-carousel { --gutter: max(5vw,calc((100vw - 72rem)/2)); padding-inline: var(--gutter); column-gap: clamp(2rem,5vw,6rem); }
   .gameplay-carousel { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0,1fr); }
   .chapter-inner { grid-area: 1/2; width: 100%; padding-block: clamp(.5rem,2vh,1.4rem); }
   .preview-controls { grid-area: 1/1; align-self: center; width: 100%; max-width: 29rem; margin: 0; text-align: left; }
@@ -231,39 +257,24 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
 /* Keep the story on the same sightline as the picture on desktop.
    Reserve two lines so changing captions never moves a playing video. */
 @media (min-width: 56rem) and (min-aspect-ratio: 5/4) {
-  .intro,.gameplay-carousel {
+  .gameplay-carousel {
     --caption-font: clamp(1.375rem,min(2.2vw,3.9vh),2.125rem);
     --caption-space: clamp(.35rem,.9vh,.65rem);
   }
-  .intro { grid-template-rows: minmax(0,1fr) auto; }
-  .opening-brand { grid-area: 1/1/3/2; align-self: center; }
-  .intro-screen { grid-area: 1/2; align-items: end; margin-block: clamp(.6rem,3vh,1.75rem) 0; }
-  .intro-message { grid-area: 2/2; width: 100%; margin: 0; padding: var(--caption-space) 0 clamp(.5rem,2vh,1.25rem); text-align: center; }
   .chapter-frame { align-items: end; }
   .chapter-copy { padding: var(--caption-space) 0 0; }
-  .intro-story,.chapter-copy article > p {
+  .chapter-copy article > p {
     display: grid; align-content: center; margin: 0 auto; width: 100%; max-width: 32ch;
     min-height: 2.3em; font: 800 var(--caption-font)/1.15 Nunito,sans-serif;
     color: var(--stage-ink); text-wrap: balance;
   }
   .chapter-copy article:not([hidden]) { display: flex; flex-direction: column-reverse; }
   .chapter-copy h2 { margin-top: .2rem; color: var(--world); font: 800 1rem/1.25 Nunito,sans-serif; letter-spacing: 0; }
-  :is(.intro-message,.chapter-copy) > .film-rail { height: 44px; width: min(100%,23rem); margin: .15rem auto 0; }
+  .chapter-copy > .film-rail { height: 44px; width: min(100%,23rem); margin: .15rem auto 0; }
 }
 @media (max-height: 30rem) and (min-aspect-ratio: 5/4) {
   .chapter-copy h2 { font-size: 1.3rem; }
   .chapter-copy p { font-size: .85rem; }
-}
-@media (pointer: coarse) and (orientation: landscape) and (max-height: 32rem) and (max-width: 60rem) {
-  .intro { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto; }
-  .opening-brand { grid-area: 1/1; justify-self: center; align-self: center; gap: .45rem; padding-block: .3rem; }
-  .store-pending { font-size: .75rem; padding: .18em .65em; }
-  .opening-brand img { width: 1.65rem; }
-  .opening-brand h1 { font-size: 1.2rem; line-height: 1; }
-  .opening-brand h1 span { display: inline; }
-  .intro-screen { grid-area: 2/1; margin: 0; }
-  .intro-message { grid-area: 3/1; margin: 0; padding: .15rem 0; text-align: center; }
-  .intro-story { margin-inline: auto; max-width: none; min-height: 1.25em; font-size: 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
