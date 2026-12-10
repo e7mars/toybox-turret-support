@@ -67,6 +67,7 @@
     loaded = next;
 
     const media = preview ? `media/world-${next}` : "media/rescue-opening";
+    const revision = preview ? "?v=512" : "";
     // Reuse the same media element so the browser can retain its autoplay permission.
     const poster = preview ? gameplayPoster : introPoster;
     poster.before(film);
@@ -76,9 +77,9 @@
     if (preview) film.removeAttribute("aria-describedby");
     else film.setAttribute("aria-describedby", "opening-description");
     for (const source of sources) {
-      source.src = `${media}.${source.type === "video/webm" ? "webm" : "mp4"}`;
+      source.src = `${media}.${source.type === "video/webm" ? "webm" : "mp4"}${revision}`;
     }
-    fallback.href = `${media}.mp4`;
+    fallback.href = `${media}.mp4${revision}`;
     fallback.textContent = preview ? "Download the gameplay preview" : "Download the opening film";
     film.load();
     if (!preview && openingTime > 0) film.currentTime = openingTime;
@@ -116,7 +117,7 @@
     active = index;
     const preview = previews[active];
     rescue.dataset.scene = preview.dataset.preview;
-    gameplayPoster.src = `media/world-${preview.dataset.reel}-poster.webp`;
+    gameplayPoster.src = `media/world-${preview.dataset.reel}-poster.webp?v=512`;
     gameplayPoster.alt = preview.dataset.description;
     for (const [position, panel] of previews.entries()) {
       panel.hidden = position !== active;
