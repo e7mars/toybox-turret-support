@@ -111,16 +111,13 @@ a { color: inherit; }
   text-align: center;
 }
 
-.intro-story h2 {
-  font: 600 clamp(1.4rem, 3vw, 2rem)/1.05 var(--display);
-}
-
-.intro-story p {
-  max-width: 51ch;
-  margin-top: .25rem;
-  color: var(--stage-soft);
-  font-size: clamp(.85rem, 1.6vw, 1rem);
-  line-height: 1.4;
+.intro-story {
+  display: grid;
+  place-items: center;
+  width: min(100%, 27rem);
+  min-height: 2.3em;
+  font: 600 clamp(1.2rem, 3.2vw, 2rem)/1.15 var(--display);
+  text-wrap: balance;
 }
 
 .intro-bar {

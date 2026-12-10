@@ -6,6 +6,7 @@
   const rescue = document.querySelector("#rescue");
   const introPoster = document.querySelector("#intro-poster");
   const gameplayPoster = document.querySelector("#gameplay-poster");
+  const openingLine = intro.querySelector("[data-opening-line]");
   const introListen = document.querySelector("[data-intro-listen]");
   const playback = document.querySelector("[data-intro-play]");
   const navigation = rescue.querySelector(".preview-dots");
@@ -17,6 +18,15 @@
   const openingLabel = film.getAttribute("aria-label");
   const openingPosterURL = film.getAttribute("poster");
 
+  const openingLines = [
+    [16, "Now you’re Mochi. Bring them home."],
+    [12.3, "You jumped in after them."],
+    [9.1, "The toybox swallowed them."],
+    [5.7, "Then the toys came to life."],
+    [2.3, "A witch cursed your toys."],
+    [0, "It started in the playroom."],
+  ];
+
   let visibleChapter = null;
   let loaded = "opening";
   let active = 0;
@@ -24,6 +34,12 @@
   let openingPlays = !motion.matches;
   let openingTime = 0;
   let pendingPlay = null;
+
+  function syncOpeningLine() {
+    if (loaded !== "opening") return;
+    const [, line] = openingLines.find(([start]) => start <= film.currentTime);
+    if (openingLine.textContent !== line) openingLine.textContent = line;
+  }
 
   function syncControls() {
     const isOpening = loaded === "opening";
@@ -66,6 +82,7 @@
     fallback.textContent = preview ? "Download the gameplay preview" : "Download the opening film";
     film.load();
     if (!preview && openingTime > 0) film.currentTime = openingTime;
+    syncOpeningLine();
     syncControls();
   }
 
@@ -148,6 +165,7 @@
     wantsSound = true;
     openingPlays = true;
     film.currentTime = 0;
+    syncOpeningLine();
     if (event.detail === 0) playback.focus({ preventScroll: true });
     void playFilm();
   });
@@ -156,6 +174,8 @@
     button.addEventListener("click", () => selectPreview(index));
   }
 
+  film.addEventListener("timeupdate", syncOpeningLine);
+  film.addEventListener("seeking", syncOpeningLine);
   for (const event of ["playing", "pause", "volumechange"]) film.addEventListener(event, syncControls);
   film.addEventListener("error", () => {
     if (loaded === "opening") {
