@@ -187,7 +187,9 @@
             a reward in Summon to earn one token, up to three times a day.
             The Coin Shop offers up to three stock refreshes a day once
             unlocked. The same limits apply to local rewards on iOS.
-            Some versions also offered XP Magnet for the current run.
+            Where available, optional XP Magnet collects XP stars for the
+            rest of the current run. You can also collect stars by moving
+            close to them.
             On the Google ad path, a
             failed, unavailable, cancelled, or incomplete ad grants no reward,
             and the player can always continue without it.
@@ -258,9 +260,13 @@
         <section aria-labelledby="analytics-title">
           <h2 id="analytics-title">Gameplay analysis</h2>
           <p>
-            Run analytics help the publisher balance the game. Builds starting
-            with 1.0.2 (482) enable run analytics automatically for profiles with a saved age
-            range of 16–17 or 18 or older. Older versions use a sharing setting.
+            Run analytics help the publisher balance the game. Starting with build 543, players
+            aged 16 or older with no saved analytics decision see an unchecked
+            choice on the Rankings nickname screen. You can join Rankings with
+            the box unchecked. Data sharing also provides an explicit opt-in.
+            Saving or changing your nickname preserves your existing analytics
+            and gear choices. To withdraw permission, turn off Gameplay
+            analytics under Settings → Game → About &amp; privacy → Privacy → Data sharing.
             The game keeps analytics separate from rankings, support reports,
             Google ad privacy choices, and shared run cards. Profiles below 16
             and profiles without a saved age range are ineligible.
@@ -281,6 +287,10 @@
             identifiers.
           </p>
           <p>
+            Starting with build 543, the latest completed run summary stays on this
+            device even when sharing is off. A new analytics grant does not
+            upload a completed local run or earlier local summaries. Shared runs include damage dealt and taken,
+            enemy and boss counts, and a summary of frame timing.
             The game sends a bounded run history: app and balance versions;
             broad platform and release channel; world, difficulty and challenge
             context; the starting item loadout, item stat lines and grades,
@@ -293,17 +303,24 @@
             not a free-text survey.
           </p>
           <p>
+            TestFlight builds can include up to 12 performance drops per run with the build,
+            stage, game time, speed, quality, gameplay moment and rendering timings.
+            The full frame report stays local.
+          </p>
+          <p>
             A stat-bearing equipped combat item can use an item identifier that
             begins with <code>look:</code>; its identity and stat lines are
             included because they affect the run. The history does not include a
             purely cosmetic outfit or wardrobe snapshot.
           </p>
           <p>
-            The separate <strong>Share gear inventory</strong> setting sends
-            saved item ownership, equipped slots, stat levels, and coin and
-            token balances using the same random analytics identifier.
-            Turning it off stops future inventory sharing. Delete shared run
-            records also removes the live inventory history.
+            Starting with build 544, turning on gameplay analytics also enables
+            <strong>Share gear inventory</strong>. This sends your owned items,
+            equipped slots, stat levels, coins and tokens under the same random
+            analytics identifier. Updating the game preserves your existing
+            preferences. You can stop sharing inventory under Data sharing → Gear
+            and continue sharing gameplay. Choosing Delete records also removes
+            your shared inventory history.
           </p>
           <p>
             The history does not include a nickname, buddy name, age range,
@@ -320,8 +337,7 @@
             The on-device queue is limited to 31 days, 300 events and 2 MiB,
             and is kept only to retry uploads. To remove live analytics records, open Settings → Game →
             About &amp; privacy → Privacy → Data sharing → Records and
-            choose <strong>Delete records</strong>. In current versions, future runs use a
-            new analytics ID after reopening the game once deletion finishes.
+            choose <strong>Delete records</strong>. From build 543, deletion stops sharing until you allow it again.
             If the device is offline, the deletion request stays on the
             device until it can be delivered. The service retains the random
             analytics identifier, a one-way credential hash and deletion timing

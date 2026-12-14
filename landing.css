@@ -21,17 +21,17 @@
 
 :root {
   /* TOY, TOY_STAGE and TOY_WORLD_ACCENT from the native Toybox theme. */
-  --paper: #f1f0f8;
-  --ink: #1b1a31;
-  --muted: #5e5a73;
-  --edge: #d9d6e6;
-  --primary: #5636a2;
-  --night: #191428;
-  --action: #eaf18c;
-  --stage: #211b36;
-  --stage-ink: #fbf8ff;
-  --stage-soft: #cfc5e2;
-  --stage-edge: #3f3459;
+  --paper: #f5f5fd;
+  --ink: #201d3c;
+  --muted: #565371;
+  --edge: #d8d7ee;
+  --primary: #5a3db2;
+  --night: #18152e;
+  --action: #e1f568;
+  --stage: #242040;
+  --stage-ink: #fcfaff;
+  --stage-soft: #ddd7f5;
+  --stage-edge: #463e69;
   --desert: #f8d390;
   --meadow: #bee5ab;
   --frost: #bce5f7;
@@ -97,7 +97,7 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
 .intro[data-cover]::before {
   content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
   background: linear-gradient(180deg,rgba(25,20,40,.78),transparent 20%,transparent 48%,rgba(25,20,40,.7) 74%,var(--night)),
-    url("media/opening-poster.webp") center 39% / cover no-repeat;
+    url("media/story-opening.jpg") center 39% / cover no-repeat;
 }
 .opening-brand { display: contents; }
 .brand-name {
@@ -139,7 +139,7 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
 }
 .film-toggle span {
   display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%;
-  background: var(--action); box-shadow: 0 3px 16px #19142833;
+  background: var(--action); box-shadow: 0 3px 16px #18152e33;
 }
 .film-toggle svg { width: 1.55rem; fill: currentColor; }
 .pause-shape, [data-playing] .play-shape { display: none; }
@@ -317,3 +317,19 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
   html { scroll-behavior: smooth; }
   .film-toggle span { transition: opacity .15s; }
 }
+
+/* The story films use the game's portrait frame. Gameplay uses the taller device capture. */
+[data-story] .chapter-frame .film-player { --ratio: .5625; }
+[data-story] .chapter-frame :is(video,.film-poster) { aspect-ratio: 9/16; }
+.film-modes:not([hidden]) {
+  display: flex; gap: .25rem; padding: .2rem; margin-bottom: .5rem;
+  background: var(--stage); border-radius: 2rem;
+}
+.film-modes button {
+  flex: 1; min-height: 44px; border: 0; border-radius: inherit; cursor: pointer;
+  font: 800 .94rem Nunito,sans-serif; background: transparent; color: var(--stage-soft);
+}
+.film-modes button[aria-pressed="true"] { background: var(--action); color: var(--ink); }
+.cut-label { font: 600 .78rem Nunito,sans-serif; color: var(--stage-soft); margin-right: 1rem; }
+@media (max-width: 22rem) { .cut-label { font-size: .7rem; margin-right: .4rem; } }
+@media (max-height: 25rem) and (min-aspect-ratio: 5/4) { .worlds-title { display: none; } }

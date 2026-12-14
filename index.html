@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#191428">
-  <meta name="description" content="A witch cursed your toys. Jump in after them and play as Mochi across four worlds.">
+  <meta name="theme-color" content="#18152e">
+  <meta name="description" content="Dive into the toybox as Mochi. Dodge toy armies, build your turret and chase a witch across four worlds to rescue Pip.">
   <meta property="og:title" content="Toybox Survival">
-  <meta property="og:description" content="A shadow crossed the playroom. The toybox opened. Then the toys were gone.">
+  <meta property="og:description" content="Pip called for help. I jumped into the toybox. Now I’m a toy, too. Watch the story and explore four worlds.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://e7mars.github.io/toybox-turret-support/">
   <meta property="og:image" content="https://e7mars.github.io/toybox-turret-support/media/toybox-survival-share.jpg">
@@ -16,8 +16,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://e7mars.github.io/toybox-turret-support/">
   <link rel="icon" href="media/mochi.webp" type="image/webp">
-  <link rel="stylesheet" href="landing.css?v=spacing11">
-  <script defer src="opening.js?v=playroom8"></script>
+  <link rel="stylesheet" href="landing.css?v=films1">
+  <script defer src="opening.js?v=films1"></script>
   <script defer src="landing.js?v=socials1"></script>
   <title>Toybox Survival</title>
 </head>
@@ -41,22 +41,22 @@
         </div>
       </header>
       <div class="intro-screen">
-        <div class="film-player" data-player data-duration="19.5">
-          <video id="opening-film" width="540" height="960" poster="media/opening-poster.webp" preload="metadata"
-            playsinline controls aria-label="Toybox Survival trailer" aria-describedby="opening-description">
-            <source src="media/rescue-opening.webm?v=portal2" type="video/webm">
-            <source src="media/rescue-opening.mp4?v=portal2" type="video/mp4">
-            <a href="media/rescue-opening.mp4?v=portal2">Download video</a>
+        <div class="film-player" data-player data-duration="30">
+          <video id="opening-film" width="720" height="1280" poster="media/story-opening.jpg" preload="metadata"
+            playsinline controls aria-label="The Toys Are Gone • Toybox Survival opening film" aria-describedby="opening-description">
+            <source src="media/story-opening.webm?v=films1" type="video/webm">
+            <source src="media/story-opening.mp4?v=films1" type="video/mp4">
+            <a href="media/story-opening.mp4?v=films1">Download video</a>
           </video>
         </div>
       </div>
       <div class="intro-message wrap">
-        <p class="intro-story" data-opening-line aria-hidden="true">I loved every toy in my room.</p>
+        <p class="intro-story" data-opening-line aria-hidden="true">Pip and I were racing when the witch came.</p>
         <p id="opening-description" class="visually-hidden">A witch curses your toys. They come to life and vanish into the toybox. You jump in after them, emerge as Mochi, and set out to bring them home.</p>
       </div>
     </section>
 
-    <section id="rescue" class="chapter gameplay-carousel" data-scene="combat" aria-label="Gameplay previews">
+    <section id="rescue" class="chapter gameplay-carousel" data-scene="combat" aria-label="Story films and gameplay previews">
       <div class="chapter-inner wrap">
         <figure class="chapter-media">
           <div class="chapter-frame">
@@ -74,33 +74,38 @@
           <article id="preview-combat" data-preview="combat" data-reel="dunes"
             data-description="Mochi fights with the starter Popper in Sunbeam Dunes.">
             <h2>Sunbeam Dunes</h2>
-            <p>I fought my way through the desert sandstorms.</p>
+            <p>I steer. My Popper takes care of the shooting.</p>
           </article>
           <article id="preview-meadow" data-preview="meadow" data-reel="meadow" data-revision="vine3"
             data-description="A vine lashes across Breezy Meadow as Mochi runs clear." hidden>
             <h2>Breezy Meadow</h2>
-            <p>I had to run to escape the vines.</p>
+            <p>See that warning? Time to Dash past the vines.</p>
           </article>
           <article id="preview-progress" data-preview="progress" data-reel="frost"
             data-description="Mochi sees Glacier Serpent arrive in Frostfall Lake." hidden>
             <h2>Frostfall Lake</h2>
-            <p>The ice was slippery, but I stayed on my feet.</p>
+            <p>The Glacier Serpent just crashed my run.</p>
           </article>
           <article id="preview-gear" data-preview="gear" data-reel="ember"
             data-description="A meteor falls as Mochi faces Ember Moth with Candy Mortar." hidden>
             <h2>Ember Hollow</h2>
-            <p>Even falling meteors can’t stop me.</p>
+            <p>I saved Rage for the Ember Moth.</p>
           </article>
         </div>
       </div>
       <div class="preview-controls">
         <p class="worlds-title">The four worlds</p>
-        <nav class="preview-dots" aria-label="Choose a gameplay preview" hidden>
+        <div class="film-modes" role="group" aria-label="Preview type" hidden>
+          <button type="button" aria-pressed="true">Gameplay</button>
+          <button type="button" aria-pressed="false">Story films</button>
+        </div>
+        <nav class="preview-dots" aria-label="Choose a world" hidden>
           <button type="button" aria-label="Sunbeam Dunes" aria-controls="preview-combat" aria-current="true"><span class="world-short">Dunes</span><span class="world-full">Sunbeam Dunes</span></button>
           <button type="button" aria-label="Breezy Meadow" aria-controls="preview-meadow"><span class="world-short">Meadow</span><span class="world-full">Breezy Meadow</span></button>
           <button type="button" aria-label="Frostfall Lake" aria-controls="preview-progress"><span class="world-short">Frost</span><span class="world-full">Frostfall Lake</span></button>
           <button type="button" aria-label="Ember Hollow" aria-controls="preview-gear"><span class="world-short">Ember</span><span class="world-full">Ember Hollow</span></button>
         </nav>
+        <span class="cut-label">Early gameplay · Build 512</span>
         <a class="release-jump" href="#download">Release info <span aria-hidden="true">↓</span></a>
       </div>
     </section>
@@ -121,15 +126,15 @@
       <section class="download" aria-labelledby="download-title">
         <div class="release-links">
           <img class="release-mochi" src="media/mochi.webp" width="88" height="88" loading="lazy" alt="">
-          <h2 id="download-title">Coming soon to iPhone.</h2>
+          <h2 id="download-title">Coming soon to iPhone and iPad.</h2>
           <div class="stores" aria-label="Store availability" hidden>
             <a class="store-link" data-store-link="ios" hidden>Download on the App Store</a>
             <a class="store-link" data-store-link="android" hidden>Get it on Google Play</a>
           </div>
         </div>
         <div class="thanks">
-          <h2>Thanks for sticking around.</h2>
-          <p>There are so many games and apps to choose from in the age of AI. Thanks for spending a little time with Mochi. We hope you’ll come back and play.</p>
+          <h2>Four bosses stand between you and the next world.</h2>
+          <p>Dodge with one thumb while your turret fires. Pick upgrades as you level up, then beat your first boss to unlock Summon and start collecting gear. Beat four bosses in one run to open the next world, or keep going in Endless for a spot on the weekly rankings.</p>
         </div>
       </section>
       <footer class="site-footer" id="support">

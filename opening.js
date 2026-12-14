@@ -10,20 +10,187 @@
   const navigation = rescue.querySelector(".preview-dots");
   const dots = [...navigation.querySelectorAll("button")];
   const openingLine = intro.querySelector("[data-opening-line]");
-  const lines = [
-    [16, "I’m getting my toys back!"],
-    [11.5, "Of course I went after them."],
-    [2.3, "Then a witch cursed them and took them away."],
-    [0, "I loved every toy in my room."],
-  ];
+  const modes = rescue.querySelector(".film-modes");
+  const modeButtons = [...modes.querySelectorAll("button")];
+  const cutLabel = rescue.querySelector(".cut-label");
+  const captions = labels.map(panel => panel.querySelector("p"));
+  const gameplayText = captions.map(p => p.textContent);
+  const coverText = openingLine.textContent;
+  const stories = [
+  {
+    "key": "opening",
+    "label": "The Toys Are Gone",
+    "duration": 30,
+    "cues": [
+      [
+        0.275,
+        1.22,
+        "Ready, Captain?"
+      ],
+      [
+        1.59,
+        2.24,
+        "Go!"
+      ],
+      [
+        3.48,
+        5.075,
+        "Catch me if you can!"
+      ],
+      [
+        6.245,
+        7.842,
+        "Wait! The witch!"
+      ],
+      [
+        7.905,
+        9.996,
+        "She is putting a curse on us!"
+      ],
+      [
+        10.073,
+        10.97,
+        "Mine!"
+      ],
+      [
+        11.012,
+        11.832,
+        "Help!"
+      ],
+      [
+        12.01,
+        13.677,
+        "Hang on, Pip! I'm coming!"
+      ],
+      [
+        22.185,
+        23.912,
+        "I'm a toy?!"
+      ],
+      [
+        24.075,
+        25.394,
+        "She's got everyone!"
+      ],
+      [
+        25.505,
+        26.98,
+        "I’ll save you all!"
+      ]
+    ]
+  },
+  {
+    "key": "meadow",
+    "label": "Something in the Grass",
+    "duration": 19,
+    "cues": [
+      [
+        5.55,
+        7.45,
+        "[Sand trickles]"
+      ],
+      [
+        9.32,
+        11.24,
+        "[Leaves whip past]"
+      ],
+      [
+        11.862,
+        14.313,
+        "Can’t even trust plants these days!"
+      ]
+    ]
+  },
+  {
+    "key": "frost",
+    "label": "The Quiet Lake",
+    "duration": 20,
+    "cues": [
+      [
+        5.0,
+        6.798,
+        "Brrr! It’s freezing!"
+      ],
+      [
+        7.55,
+        8.78,
+        "[Boots slide across the ice]"
+      ],
+      [
+        8.86,
+        9.88,
+        "Whoa!"
+      ],
+      [
+        11.1,
+        12.636,
+        "Easy… easy…"
+      ],
+      [
+        12.78,
+        14.12,
+        "[Ice scrapes]"
+      ]
+    ]
+  },
+  {
+    "key": "ember",
+    "label": "Beyond the Ash",
+    "duration": 22,
+    "cues": [
+      [
+        6.95,
+        7.9,
+        "[A rushing sound builds]"
+      ],
+      [
+        7.937,
+        8.957,
+        "Whoa!"
+      ],
+      [
+        9.12,
+        10.277,
+        "[Mochi exhales]"
+      ],
+      [
+        10.312,
+        11.448,
+        "That was close!"
+      ],
+      [
+        11.548,
+        13.542,
+        "Oh! I have an idea!"
+      ],
+      [
+        14.82,
+        16.18,
+        "[Marshmallow sizzles]"
+      ],
+      [
+        16.245,
+        17.995,
+        "[Mochi laughs]"
+      ]
+    ]
+  }
+].map(story => ({
+    ...story, base: "media/story-" + story.key, version: "?v=films1",
+    poster: "media/story-" + story.key + ".jpg",
+  }));
+  function subtitle(clip, at) {
+    return clip.cues.find(([start, end]) => at >= start && at < end)?.[2] || clip.label;
+  }
   const durations = [7.75, 4.4, 9.6, 9.4];
-  const opening = { base: "media/rescue-opening", version: "?v=portal2", poster: film.poster,
-    label: film.getAttribute("aria-label"), duration: Number(frames[0].dataset.duration) };
-  const clips = labels.map((panel, i) => ({ base: "media/world-" + panel.dataset.reel,
+  // The opening and its carousel replay have independent playback positions.
+  const opening = { ...stories[0], poster: film.poster };
+  const gameplay = labels.map((panel, i) => ({ base: "media/world-" + panel.dataset.reel,
     version: "?v=" + (panel.dataset.revision || "512b"),
     poster: "media/world-" + panel.dataset.reel + "-poster.webp?v=" + (panel.dataset.revision || "512b"),
     label: panel.dataset.description, duration: durations[i] }));
 
+  let clips = gameplay;
   const posters = frames.map((frame, i) => {
     const image = document.createElement("img");
     image.className = "film-poster";
@@ -69,7 +236,9 @@
       const clip = i ? clips[active] : opening;
       const live = current === clip;
       const at = live ? pendingSeek ?? film.currentTime : positions.get(clip) || 0;
-      const duration = live && film.readyState >= 1 && Number.isFinite(film.duration) ? film.duration : clip.duration;
+      // Opus padding can add a few milliseconds to a whole-second story film.
+      const duration = !clip.cues && live && film.readyState >= 1 && Number.isFinite(film.duration)
+        ? film.duration : clip.duration;
       const playing = live && !film.paused && !film.ended;
       const ended = live && film.ended;
       const { toggle, sound, time, progress } = controls[i];
@@ -83,8 +252,11 @@
       progress.max = duration;
       progress.value = at;
       if (!i) {
-        const line = lines.find(([start]) => start <= at)[1];
+        const line = intro.hasAttribute("data-cover") ? coverText : subtitle(opening, at);
         if (line !== openingLine.textContent) openingLine.textContent = line;
+      } else {
+        const line = clip.cues ? subtitle(clip, at) : gameplayText[active];
+        if (captions[active].textContent !== line) captions[active].textContent = line;
       }
     });
   }
@@ -154,14 +326,27 @@
     draw();
     if (document.hidden || !inView()) return;
     if (!section) {
+      setMode(false);
       choose(0);
       rescue.scrollIntoView({ behavior: "instant", block: "start" });
     } else choose((active + 1) % clips.length);
     load(1, true);
     play();
   });
-  function select(index) {
-    if (active === index) return;
+  function setMode(story) {
+    clips = story ? stories : gameplay;
+    rescue.toggleAttribute("data-story", story);
+    cutLabel.textContent = story ? "Story films · English captions" : "Early gameplay · Build 512";
+    modeButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === Number(story))));
+  }
+  modeButtons.forEach((button, i) => button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    setMode(i === 1);
+    select(active, true);
+  }));
+  modes.hidden = false;
+  function select(index, changedMode = false) {
+    if (active === index && !changedMode) return;
     const wasPlaying = section === 1 && !film.paused && !film.ended;
     choose(index);
     if (section === 1) load(1);
