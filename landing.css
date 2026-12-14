@@ -77,9 +77,9 @@ a { color: inherit; }
   margin-inline: auto;
 }
 
-html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: var(--night); }
+html { background: var(--night); }
 .chapter {
-  height: 100vh; height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always;
+  height: 100vh; height: 100dvh;
   overflow: hidden; position: relative;
 }
 .intro, .gameplay-carousel {
@@ -87,66 +87,6 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
   color: var(--stage-ink); background-color: var(--night);
   display: grid; grid-template-rows: auto minmax(0,1fr) auto;
 }
-/* Frames from The Toys Are Gone frame the opening action. */
-.intro {
-  isolation: isolate;
-  background: var(--night);
-  grid-template: "brand" auto "film" minmax(0,1fr) "story" auto "availability" auto / minmax(0,1fr);
-  justify-items: center;
-}
-.intro[data-cover] .portal-art {
-  position: absolute; z-index: -2; inset: 0; pointer-events: none;
-  background: url("media/cover-mochi.jpg") center 50% / cover no-repeat;
-}
-.intro[data-cover]::before {
-  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg,rgba(24,21,46,.78),transparent 32%,transparent 53%,rgba(24,21,46,.92) 82%,var(--night));
-}
-.intro[data-cover] .brand-name img,.intro[data-cover] .store-pending,
-.intro[data-cover] .film-rail,.intro:not([data-cover]) .see-gameplay,
-.intro:not([data-cover]) .film-toggle strong { display: none; }
-.intro[data-cover] .brand-name {
-  padding-top: max(5dvh,env(safe-area-inset-top)); transform: rotate(-4deg);
-}
-.intro[data-cover] .brand-name h1 {
-  text-align: center; font-size: clamp(2.4rem,min(15vw,8dvh),5.75rem); line-height: .88;
-  text-shadow: 0 .06em 0 var(--night),0 .08em .24em var(--night);
-}
-.intro[data-cover] .brand-name h1 span { display: block; }
-.intro[data-cover] .brand-name h1 span + span { color: var(--action); }
-.intro[data-cover] .film-toggle span {
-  width: auto; aspect-ratio: auto; display: inline-flex; gap: .55rem;
-  padding: .95rem 1.45rem; border-radius: 2rem; font: 800 1.05rem/1.2 Nunito,sans-serif;
-}
-.intro[data-cover] .film-toggle strong { font: inherit; }
-.intro[data-cover] .intro-story { max-width: 24ch; }
-.see-gameplay {
-  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px;
-  color: var(--stage-ink); font: 800 .95rem Nunito,sans-serif; text-decoration: none;
-}
-.see-gameplay span { color: var(--action); font-size: 1.3rem; }
-.see-gameplay:hover { text-decoration: underline; }
-.opening-brand { display: contents; }
-.brand-name {
-  grid-area: brand; position: relative; z-index: 1; pointer-events: none;
-  display: flex; align-items: center; gap: .55rem; padding: max(.6rem,env(safe-area-inset-top)) 0 .45rem;
-}
-.brand-name img { width: clamp(1.85rem,7vw,2.4rem); height: auto; }
-.brand-name h1 { font: 600 clamp(1.35rem,5.5vw,1.75rem)/.98 var(--display); letter-spacing: -.035em; }
-.opening-download { grid-area: availability; z-index: 1; padding-bottom: max(.65rem,env(safe-area-inset-bottom)); }
-.opening-download .stores { margin: 0; }
-.opening-download .store-link { color: var(--ink); }
-.opening-download .stores:not([hidden]) ~ .store-pending { display: none; }
-.store-pending { display: inline-flex; align-items: center; gap: .45rem; padding: .23rem .72rem;
-  border: 1px solid var(--stage-edge); border-radius: 999px; background: var(--night); color: var(--stage-soft);
-  font: 800 .8rem/1.4 Nunito,sans-serif; opacity: 1; }
-.store-pending svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.intro-screen { grid-area: film; width: 100%; }
-.intro[data-cover] .intro-screen { container-type: normal; position: relative; }
-.intro[data-cover] .intro-screen .film-player { position: absolute; inset: 0; width: 100%; }
-.intro[data-cover] :is(video,.film-poster) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; }
-.intro[data-cover] .film-toggle { align-items: end; padding-bottom: clamp(.85rem,3vh,2.2rem); }
-
 .intro-screen, .chapter-frame { min-height: 0; display: grid; place-items: center; container-type: size; }
 .film-player {
   --ratio: .5625; --rail: 0px; position: relative;
@@ -188,102 +128,159 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
 .film-sound .cross,.film-sound[data-muted] .waves { display: none; }
 .film-sound[data-muted] .cross { display: inline; }
 .intro :focus-visible,.gameplay-carousel :focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
-.intro-message { grid-area: story; width: min(100% - 2rem,42rem); text-align: center; padding: .35rem 0 0; z-index: 1; }
-.intro-story { display: grid; align-content: center; margin: auto; max-width: 32ch; min-height: 2.3em;
-  font: 800 clamp(1.32rem,min(2.15vw,3.9vh),2.125rem)/1.15 Nunito,sans-serif; color: var(--stage-ink); text-wrap: balance; }
-/* Space external captions and the wordmark away from the fitted trailer.
-   Full-bleed phone playback keeps its overlay geometry below. */
-.intro:not([data-cover]) .intro-screen { margin-block-start: var(--video-copy-gap); }
-.intro:not([data-cover]) .intro-message { padding-block-start: var(--video-copy-gap); }
-.intro-message > .film-rail { height: 44px; width: min(100%,23rem); margin: 0 auto; }
-@media (min-width: 48rem) and (min-aspect-ratio: 5/4) {
-  .intro { grid-template: "brand" auto "film" minmax(0,1fr) "story" auto "availability" auto / minmax(0,1fr);
-    padding: clamp(.65rem,2.2vh,1.6rem) clamp(1.3rem,4vw,4rem) max(.45rem,1.3vh); }
-  .intro[data-cover] .portal-art {
-    background-size: max(41%,56.25dvh) auto; background-color: var(--night);
-  }
-  .intro[data-cover] .portal-art::before,.intro[data-cover] .portal-art::after {
-    content: ""; position: absolute; inset-block: 0; width: 36%;
-    background: center / cover no-repeat; filter: brightness(.82);
-  }
-  .intro[data-cover] .portal-art::before {
-    left: 0; background-image: url("media/cover-kid.jpg");
-    clip-path: polygon(0 0,100% 0,83% 100%,0 100%);
-  }
-  .intro[data-cover] .portal-art::after {
-    right: 0; background-image: url("media/cover-witch.jpg");
-    clip-path: polygon(17% 0,100% 0,100% 100%,0 100%);
-  }
-  .brand-name { justify-self: center; padding: 0; gap: .65rem; }
-  .brand-name img { width: clamp(2.25rem,4vw,3.75rem); }
-  .brand-name h1 { font-size: clamp(1.45rem,2.25vw,2.15rem); line-height: .91; }
-  .brand-name h1 span { display: block; }
-  .opening-download { justify-self: center; align-self: center; padding: 0; }
-  .intro[data-cover] .intro-screen { width: calc(100% + clamp(2.6rem,8vw,8rem)); }
-  .intro-screen { align-items: end; }
+.intro {
+  isolation: isolate; justify-items: center; align-items:center;
+  padding: max(.5rem,env(safe-area-inset-top)) 5% max(.5rem,env(safe-area-inset-bottom));
+  grid-template: "top" auto "brand" auto "film" minmax(0,1fr) "next" auto / 100%;
 }
-/* On desktop the unreleased download reads as a status beneath the player.
-   Only the published storefront is presented as an action. */
-@media (min-width: 48rem) and (hover: hover), (min-width: 60.01rem) {
-  .opening-download .store-pending {
-    padding: .1rem 0 .25rem; border: 0; background: transparent;
-    color: var(--stage-soft); font-size: .875rem; font-weight: 600;
-  }
-  .opening-download .store-pending svg { display: none; }
-
+.intro[data-cover] {
+  grid-template: "top" auto "brand" auto "." 1fr "copy" auto "film" auto "next" auto / 100%;
 }
-@media (pointer:coarse) and (orientation:landscape) and (max-width:60rem) and (max-height:32rem) {
-  .intro { grid-template: "brand" auto "film" minmax(0,1fr) "story" auto / 1fr; padding: .2rem 1rem; }
-  .brand-name { justify-self: center; padding: 0; } .brand-name img { width: 1.6rem; }
-  .brand-name h1 { font-size: 1.2rem; } .brand-name h1 span { display: inline; }
-  .opening-download { grid-area: brand; justify-self: end; align-self: center; padding: 0; }
-  .intro-story { min-height: 1.3em; max-width: none; font-size: 1.12rem; }
-  .intro[data-cover] .intro-screen { width: 100%; }
+.portal-art {
+  position:absolute; inset:0; z-index:-2;
+  background:linear-gradient(var(--night),#25184799 48%,var(--night)),url("media/cover-mochi.jpg") center / cover;
 }
-@media (orientation: portrait) and (max-width: 47.99rem),
-       (orientation: landscape) and (pointer: coarse) and (max-height: 32rem) {
-  .intro:not([data-cover]):has(.film-toggle) .intro-screen {
-    position: absolute; inset: 0; grid-area: auto; margin: 0; container-type: normal; z-index: 0;
-  }
-  .intro:not([data-cover]) .intro-screen .film-player:has(.film-toggle) {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-  }
-  .intro:not([data-cover]) .film-player:has(.film-toggle) :is(video,.film-poster) {
-    width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover;
-    object-position: center 39%; border-radius: 0;
-  }
-  .intro:not([data-cover]) .intro-screen:has(.film-toggle)::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg,rgba(25,20,40,.78),transparent 20%,transparent 50%,rgba(25,20,40,.72) 80%,var(--night));
-  }
-  .intro-screen .film-toggle { -webkit-tap-highlight-color: transparent; }
-  .intro:not([data-cover]) .intro-screen .film-toggle { z-index: 1; border-radius: 0; }
-  .intro:not([data-cover]) .intro-message { padding-block-start: .35rem; pointer-events: none; }
-  .intro:not([data-cover]) .film-sound { pointer-events: auto; }
+[data-cover] .portal-art {
+  background:linear-gradient(var(--night),transparent 34%,transparent 54%,#18152eef 76%,var(--night)),
+    url("media/cover-mochi.jpg") center 54% / cover;
 }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  .film-toggle span { transition: opacity .15s; }
+.intro::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(ellipse, #fff9 1px,transparent 2px) 0 0 / 143px 127px,
+    radial-gradient(ellipse, #ffebaf99 1.5px, transparent 3px) 0 0 / 233px 201px;
+  mask-image:linear-gradient(100deg,black,transparent 48%,black);
 }
-
-@media (max-height: 32rem) and (orientation: landscape) {
-  .intro[data-cover] .brand-name h1 { font-size: 2rem; }
-  .intro[data-cover] .brand-name { padding-top: .35rem; }
-  .intro[data-cover] .intro-story { font-size: 1rem; max-width: none; }
-  .intro[data-cover] .film-toggle { padding-bottom: 0; }
-  .intro[data-cover] .film-toggle span { padding: .6rem 1rem; }
-  .intro[data-cover] .opening-download { grid-area: availability; justify-self: center; padding: 0; }
-  .intro[data-cover] { grid-template-rows: auto minmax(0,1fr) auto auto; grid-template-areas: "brand" "film" "story" "availability"; }
+.opening-brand { display:contents; }
+.brand-name { grid-area:brand; text-align:center; transform:rotate(-5deg); }
+.brand-name img,.intro[data-cover] :is(.film-heading,.film-rail,video,.film-poster),
+.intro:not([data-cover]) :is(.brand-name,.film-toggle strong),.stores:not([hidden]) + .follow { display:none; }
+.brand-name h1,.film-heading h2 {
+  font:600 min(16vw,8.3dvh)/.89 var(--display); letter-spacing:-.035em;
+  text-shadow:0 .065em var(--night),0 .09em .3em #18152eaf;
+}
+.brand-name span,.film-heading h2 span { display:block; }
+.brand-name span + span,.film-heading h2 span,.see-gameplay span,.follow span { color:var(--action); }
+.opening-download { grid-area:top; justify-self:end; }
+.opening-download .stores { margin:0; }
+.opening-download .store-link { color:var(--ink); }
+.follow,.see-gameplay,.return-cover {
+  display:inline-flex; gap:.5rem; align-items:center; min-height:44px; padding:0; border:none;
+  color:white; background:none; font:800 .95rem Nunito,sans-serif; text-decoration:none; cursor:pointer;
+}
+.follow { background:#282144dc; padding:0 1.1rem; border-radius:2rem; font-size:.87rem; }
+.see-gameplay { grid-area:next; }
+:is(.follow,.see-gameplay,.return-cover):hover { text-decoration:underline; text-underline-offset:.24em; }
+.film-heading {display:contents}
+.return-cover {grid-area:top; justify-self:start}
+.film-heading h2 {grid-area:brand; font-size:min(8vw,4dvh); padding:.3em 0 .5em;}
+.film-heading h2 span {display:inline}
+.intro-screen {grid-area:film; height:100%; width:100%; position:relative;}
+.intro-screen .film-player {filter:drop-shadow(0 10px 22px #10092388)}
+.intro-screen .film-rail {position:absolute; bottom:0; width:min(100%,50cqh); height:44px}
+.intro:not([data-cover]) .film-player {--rail:44px; margin-bottom:44px}
+.intro-screen .film-toggle {bottom:0}
+.intro-message {grid-area:film; z-index:1; align-self:end; margin-bottom:55px; pointer-events:none; text-align:center}
+.intro-story {font:600 clamp(1rem,2.6dvh,1.5rem)/1.18 var(--display); text-wrap:balance}
+.intro:not([data-cover]) .intro-story:not(:empty) {
+  display:inline-block; padding:.38em .75em; background:#18152ef0; border-radius:.75em;
+}
+[data-cover] .intro-message {grid-area:copy; margin:0 0 2.5dvh; max-width:29ch}
+[data-cover] .intro-screen {container-type:normal; height:auto}
+[data-cover] .intro-screen .film-player {width:auto; filter:none}
+[data-cover] .film-toggle {position:static; margin-bottom:1dvh}
+.intro[data-cover] .film-toggle span {
+  width:auto; height:auto; display:flex; gap:.6rem; padding:1em 1.5em;
+  border-radius:3rem; font:800 clamp(.95rem,2.4dvh,1.2rem)/1.2 Nunito,sans-serif;
+  box-shadow:0 5px 0 #989f43,0 10px 24px #130c2a88;
+}
+.intro[data-cover] .film-toggle strong {font:inherit}
+@media (min-aspect-ratio: 6/5) {
+  .intro,.intro[data-cover] {
+    padding:2dvh 7%;
+    grid-template:"top top" auto ". film" 1fr "brand film" auto "copy film" auto "next film" auto ". film" 1fr / 48% 52%;
+    justify-items:start;
+  }
+  .intro[data-cover] {
+    grid-template:"top top" auto ". ." 1fr "brand ." auto "copy ." auto "film ." auto "next ." auto ". ." 1fr / 48% 52%;
+  }
+  .intro .portal-art {left:34%; mask-image:linear-gradient(90deg,transparent,black 57%)}
+  [data-cover] .portal-art {
+    background:linear-gradient(0deg,var(--night),transparent 23%,transparent 84%,#18152e88),
+      url("media/cover-mochi.jpg") 50% 48% / cover;
+  }
+  .intro[data-cover] .brand-name,.intro[data-cover] .intro-message,.intro[data-cover] .intro-screen,.see-gameplay {
+    justify-self:center; width:auto;
+  }
+  .intro:not([data-cover]) .see-gameplay {
+    background:var(--action); color:var(--ink); padding:.7em 1.5em; border-radius:2em;
+  }
+  .intro:not([data-cover]) .see-gameplay span {color:inherit}
+  .brand-name h1,.film-heading h2 {font-size:min(9.5vw,14dvh)}
+  .film-heading h2 span {display:block}
+  .film-heading h2 {justify-self:center; transform:rotate(-4deg); text-align:center; padding:.2em 0 .4em}
+  [data-cover] .intro-message {margin:5dvh 0 3.5dvh; max-width:min(100%,36ch)}
+  .intro:not([data-cover]) .intro-message {justify-self:center; max-width:100%}
+}
+@media (max-height: 32rem) and (orientation:landscape) {
+  .intro[data-cover] .brand-name h1 {font-size:11dvh}
+  [data-cover] .intro-message {margin:3dvh 0}
+  .intro[data-cover] .film-toggle span {padding:.6em 1em}
 }
 /* World selector. The four landscapes come from the game's WorldPreview. */
-.gameplay-carousel { display: block; isolation: isolate; --world: var(--desert); --map: url("media/map-dunes.svg"); }
-[data-scene="meadow"] { --world: var(--meadow); --map: url("media/map-meadow.svg"); }
-[data-scene="progress"] { --world: var(--frost); --map: url("media/map-frost.svg"); }
-[data-scene="gear"] { --world: var(--fire); --map: url("media/map-ember.svg"); }
+.gameplay-carousel { display: block; isolation: isolate; --world: var(--desert); --map: url("media/map-dunes.svg?v=portal3#motion"); }
+[data-scene="meadow"] { --world: var(--meadow); --map: url("media/map-meadow.svg?v=portal3#motion"); }
+[data-scene="progress"] { --world: var(--frost); --map: url("media/map-frost.svg?v=portal3#motion"); }
+[data-scene="gear"] { --world: var(--fire); --map: url("media/map-ember.svg?v=portal3#motion"); }
+@media (prefers-reduced-motion: reduce) {
+.gameplay-carousel { --map: url("media/map-dunes.svg?v=portal3"); }
+[data-scene="meadow"] { --map: url("media/map-meadow.svg?v=portal3"); }
+[data-scene="progress"] { --map: url("media/map-frost.svg?v=portal3"); }
+[data-scene="gear"] { --map: url("media/map-ember.svg?v=portal3"); }
+}
 .landscape {
   position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(var(--night),#18152ead 15%,transparent 34%,transparent 50%,var(--night) 81%),
     var(--map) center 38% / cover;
+}
+/* Two seamless layers of sand, petals, snow or sparks behind the player. */
+@media (prefers-reduced-motion: no-preference) {
+  .landscape {
+    overflow:hidden;
+    mask-image:linear-gradient(transparent,black 27%,black 66%,transparent 85%);
+    --drift-x:1; --drift-y:0; --period:5s;
+    --particles:radial-gradient(ellipse 23px 2px at 18% 20%,#fff7cb,transparent),
+      radial-gradient(ellipse 15px 2px at 78% 62%,#fff7cb,transparent),
+      radial-gradient(circle at 40% 25%,#ffe7a5 2px,transparent 3px),
+      radial-gradient(circle at 14% 84%,#ffe7a5 1px,transparent 2px);
+  }
+  [data-scene="meadow"] .landscape {
+    --drift-y:1; --period:8s;
+    --particles:radial-gradient(ellipse 6px 3px at 18% 20%,#ffb2cd 80%,transparent),
+      radial-gradient(ellipse 4px 6px at 68% 62%,#fff2f5 75%,transparent),
+      radial-gradient(ellipse 5px 3px at 4% 85%,#fff2f5 75%,transparent);
+  }
+  [data-scene="progress"] .landscape {
+    --drift-x:0; --drift-y:1; --period:6s;
+    --particles:radial-gradient(circle at 11% 20%,white 3px,transparent 4px),
+      radial-gradient(circle at 80% 61%,white 2px,transparent 3px),
+      radial-gradient(circle at 36% 74%,white 2px,transparent 3px),
+      radial-gradient(circle at 59% 38%,white 1px,transparent 2px);
+  }
+  [data-scene="gear"] .landscape {
+    --drift-x:0; --drift-y:-1; --period:4s;
+    --particles:radial-gradient(circle at 13% 47%,#fff390 2px,#ff8a33aa 3px,transparent 8px),
+      radial-gradient(circle at 40% 80%,#ff9e47 2px,transparent 4px),
+      radial-gradient(circle at 81% 20%,#ffe997 2px,#ff7047 3px,transparent 6px);
+  }
+  .landscape::before,.landscape::after {
+    content:""; position:absolute; inset:-200px; --tile:200px;
+    background:var(--particles); background-size:var(--tile) var(--tile);
+    animation:drift var(--period) linear infinite; opacity:.8;
+  }
+  .landscape::after { --tile:139px; opacity:.45; animation-duration:calc(var(--period) * 1.55); }
+  @keyframes drift {
+    to { transform:translate(calc(var(--tile) * var(--drift-x)),calc(var(--tile) * var(--drift-y))); }
+  }
 }
 .chapter-inner {
   margin: auto; width: min(100% - 2rem, 78rem); height: 100%;
@@ -381,11 +378,18 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
   .footer-meta a { font-size: .77rem; }
 }
 @media (min-aspect-ratio: 5/4) and (min-width: 28rem) {
-  .gameplay-carousel { --map: url("media/wide-dunes.svg"); }
-  [data-scene="meadow"] { --map: url("media/wide-meadow.svg"); }
-  [data-scene="progress"] { --map: url("media/wide-frost.svg"); }
-  [data-scene="gear"] { --map: url("media/wide-ember.svg"); }
+  .gameplay-carousel { --map: url("media/wide-dunes.svg?v=portal3#motion"); }
+  [data-scene="meadow"] { --map: url("media/wide-meadow.svg?v=portal3#motion"); }
+  [data-scene="progress"] { --map: url("media/wide-frost.svg?v=portal3#motion"); }
+  [data-scene="gear"] { --map: url("media/wide-ember.svg?v=portal3#motion"); }
+@media (prefers-reduced-motion: reduce) {
+  .gameplay-carousel { --map: url("media/wide-dunes.svg?v=portal3"); }
+  [data-scene="meadow"] { --map: url("media/wide-meadow.svg?v=portal3"); }
+  [data-scene="progress"] { --map: url("media/wide-frost.svg?v=portal3"); }
+  [data-scene="gear"] { --map: url("media/wide-ember.svg?v=portal3"); }
+}
   .landscape {
+    mask-image:linear-gradient(90deg,transparent 5%,black 29%);
     inset: 0 0 0 29%; background: linear-gradient(90deg,var(--night) 2%,#18152ed9 21%,transparent 59%),
       linear-gradient(0deg,#18152eec,transparent 33%),var(--map) center 45% / 100% 100% no-repeat;
   }

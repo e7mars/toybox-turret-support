@@ -29,7 +29,7 @@
     ],
   };
   function subtitle(at) {
-    return opening.cues.find(([start, end]) => at >= start && at < end)?.[2] || opening.label;
+    return opening.cues.find(([start, end]) => at >= start && at < end)?.[2] || "";
   }
   const clips = labels.map(panel => ({
     base: "media/world-" + panel.dataset.reel,
@@ -50,21 +50,35 @@
     return image;
   });
   const openingAction = document.createElement("strong");
-  openingAction.textContent = "Watch opening · 0:30";
+  openingAction.textContent = "Watch the story · 0:30";
   frames[0].querySelector(".film-toggle span").append(openingAction);
   const controls = frames.map(frame => ({
     toggle: frame.querySelector(".film-toggle"),
     sound: frame.querySelector(".film-sound"), time: frame.querySelector(".film-time"),
     progress: frame.querySelector("progress"),
   }));
-  intro.querySelector(".intro-message").append(frames[0].querySelector(".film-rail"));
+  intro.querySelector(".intro-screen").append(frames[0].querySelector(".film-rail"));
   rescue.querySelector(".chapter-media").append(frames[1].querySelector(".film-rail"));
   intro.setAttribute("data-cover", "");
-  film.addEventListener("playing", function uncoverOpening() {
-    if (film.id !== "opening-film") return;
+  const back = intro.querySelector(".return-cover");
+  back.hidden = false;
+  film.addEventListener("playing", () => {
+    if (section !== 0) return;
     intro.removeAttribute("data-cover");
-    film.removeEventListener("playing", uncoverOpening);
+    draw();
   });
+  back.addEventListener("click", () => {
+    film.pause();
+    positions.delete(opening);
+    if (!section) {
+      pendingSeek = null;
+      film.currentTime = 0;
+    }
+    intro.setAttribute("data-cover", "");
+    draw();
+    controls[0].toggle.focus({ preventScroll: true });
+  });
+
   let section = 0, active = 0, pendingSeek = null;
   let current = opening;
   const positions = new Map();

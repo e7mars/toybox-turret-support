@@ -16,4 +16,12 @@
 <g transform="translate(144 301)"><g transform="scale(0.679 1.132)"><path d="M0 -3 C-8 -10 -13 0 -6 2 C-10 10 0 11 1 6 C8 12 13 3 7 1 C13 -7 4 -11 0 -3Z" fill="#FFAABE"/><circle cx="0" cy="1" r="3.3" fill="#FFBE52"/></g></g>
 <g transform="translate(204 269)"><g transform="scale(1.403 2.338)"><path d="M0 -3 C-8 -10 -13 0 -6 2 C-10 10 0 11 1 6 C8 12 13 3 7 1 C13 -7 4 -11 0 -3Z" fill="#FFAABE"/><circle cx="0" cy="1" r="3.3" fill="#FFBE52"/></g></g>
 <g transform="translate(228 290)"><g transform="scale(0.738 1.231)"><path d="M0 -3 C-8 -10 -13 0 -6 2 C-10 10 0 11 1 6 C8 12 13 3 7 1 C13 -7 4 -11 0 -3Z" fill="#FFAABE"/><circle cx="0" cy="1" r="3.3" fill="#FFBE52"/></g></g>
-<path d="M5 216 L34 211 M49 206 L64 205 M156 188 L164 186" fill="none" stroke="#E9FFEE" stroke-width="2"/></g></svg>
+<path d="M5 216 L34 211 M49 206 L64 205 M156 188 L164 186" fill="none" stroke="#E9FFEE" stroke-width="2"/>
+<style>#motion:target{animation:move 10s linear infinite}@keyframes move{to{transform:rotate(360deg)}}</style>
+<g transform="translate(52 111) scale(0.738 1.231)"><g id="motion">
+<path stroke="#8F5361" fill="none" d="M0 -40 V40 M-40 0 H40" stroke-width="2.6" />
+<path fill="#FFFCEE" d="M1 -41 Q13 -43 12 -38 L6 -11 H1Z M41 1 Q43 13 38 12 L11 6 V1Z M-1 41 Q-13 43 -12 38 L-6 11 H-1Z M-41 -1 Q-43 -13 -38 -12 L-11 -6 V-1Z" />
+<path fill="#FF9175" d="M1 -35 H11 L10 -30 H1Z M35 1 V11 L30 10 V1Z M-1 35 H-11 L-10 30 H-1Z M-35 -1 V-11 L-30 -10 V-1Z" />
+<circle cx="0" cy="0" r="6" fill="#B8504D" />
+<circle cx="0" cy="0" r="3.5" fill="#FFDF83" />
+</g></g></g></svg>
