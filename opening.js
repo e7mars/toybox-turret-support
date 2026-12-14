@@ -182,12 +182,12 @@
   function subtitle(clip, at) {
     return clip.cues.find(([start, end]) => at >= start && at < end)?.[2] || clip.label;
   }
-  const durations = [7.75, 4.4, 9.6, 9.4];
+  const durations = [9.5, 7.5, 10.5, 11.5];
   // The opening and its carousel replay have independent playback positions.
   const opening = { ...stories[0], poster: film.poster };
   const gameplay = labels.map((panel, i) => ({ base: "media/world-" + panel.dataset.reel,
-    version: "?v=" + (panel.dataset.revision || "512b"),
-    poster: "media/world-" + panel.dataset.reel + "-poster.webp?v=" + (panel.dataset.revision || "512b"),
+    version: "?v=" + (panel.dataset.revision || "548a"),
+    poster: "media/world-" + panel.dataset.reel + "-poster.jpg?v=" + (panel.dataset.revision || "548a"),
     label: panel.dataset.description, duration: durations[i] }));
 
   let clips = gameplay;
@@ -202,6 +202,9 @@
     frame.append(document.querySelector("#film-controls").content.cloneNode(true));
     return image;
   });
+  const openingAction = document.createElement("strong");
+  openingAction.textContent = "Play opening · 0:30";
+  frames[0].querySelector(".film-toggle span").append(openingAction);
   const controls = frames.map(frame => ({
     toggle: frame.querySelector(".film-toggle"),
     sound: frame.querySelector(".film-sound"), time: frame.querySelector(".film-time"),
@@ -336,7 +339,7 @@
   function setMode(story) {
     clips = story ? stories : gameplay;
     rescue.toggleAttribute("data-story", story);
-    cutLabel.textContent = story ? "Story films · English captions" : "Early gameplay · Build 512";
+    cutLabel.textContent = story ? "Story films · English captions" : "Gameplay · Build 548";
     modeButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === Number(story))));
   }
   modeButtons.forEach((button, i) => button.addEventListener("click", () => {

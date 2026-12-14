@@ -87,18 +87,45 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
   color: var(--stage-ink); background-color: var(--night);
   display: grid; grid-template-rows: auto minmax(0,1fr) auto;
 }
-/* The cover uses the original playroom art. Desktop playback shows the complete frame. */
+/* Frames from The Toys Are Gone frame the opening action. */
 .intro {
   isolation: isolate;
   background: var(--night);
   grid-template: "brand" auto "film" minmax(0,1fr) "story" auto "availability" auto / minmax(0,1fr);
   justify-items: center;
 }
+.intro[data-cover] .portal-art {
+  position: absolute; z-index: -2; inset: 0; pointer-events: none;
+  background: url("media/cover-mochi.jpg") center 50% / cover no-repeat;
+}
 .intro[data-cover]::before {
   content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg,rgba(25,20,40,.78),transparent 20%,transparent 48%,rgba(25,20,40,.7) 74%,var(--night)),
-    url("media/story-opening.jpg") center 39% / cover no-repeat;
+  background: linear-gradient(180deg,rgba(24,21,46,.78),transparent 32%,transparent 53%,rgba(24,21,46,.92) 82%,var(--night));
 }
+.intro[data-cover] .brand-name img,.intro[data-cover] .store-pending,
+.intro[data-cover] .film-rail,.intro:not([data-cover]) .see-gameplay,
+.intro:not([data-cover]) .film-toggle strong { display: none; }
+.intro[data-cover] .brand-name {
+  padding-top: max(5dvh,env(safe-area-inset-top)); transform: rotate(-4deg);
+}
+.intro[data-cover] .brand-name h1 {
+  text-align: center; font-size: clamp(2.4rem,min(15vw,8dvh),5.75rem); line-height: .88;
+  text-shadow: 0 .06em 0 var(--night),0 .08em .24em var(--night);
+}
+.intro[data-cover] .brand-name h1 span { display: block; }
+.intro[data-cover] .brand-name h1 span + span { color: var(--action); }
+.intro[data-cover] .film-toggle span {
+  width: auto; aspect-ratio: auto; display: inline-flex; gap: .55rem;
+  padding: .95rem 1.45rem; border-radius: 2rem; font: 800 1.05rem/1.2 Nunito,sans-serif;
+}
+.intro[data-cover] .film-toggle strong { font: inherit; }
+.intro[data-cover] .intro-story { max-width: 24ch; }
+.see-gameplay {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px;
+  color: var(--stage-ink); font: 800 .95rem Nunito,sans-serif; text-decoration: none;
+}
+.see-gameplay span { color: var(--action); font-size: 1.3rem; }
+.see-gameplay:hover { text-decoration: underline; }
 .opening-brand { display: contents; }
 .brand-name {
   grid-area: brand; position: relative; z-index: 1; pointer-events: none;
@@ -109,7 +136,7 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
 .opening-download { grid-area: availability; z-index: 1; padding-bottom: max(.65rem,env(safe-area-inset-bottom)); }
 .opening-download .stores { margin: 0; }
 .opening-download .store-link { color: var(--ink); }
-.opening-download .stores:not([hidden]) + .store-pending { display: none; }
+.opening-download .stores:not([hidden]) ~ .store-pending { display: none; }
 .store-pending { display: inline-flex; align-items: center; gap: .45rem; padding: .23rem .72rem;
   border: 1px solid var(--stage-edge); border-radius: 999px; background: var(--night); color: var(--stage-soft);
   font: 800 .8rem/1.4 Nunito,sans-serif; opacity: 1; }
@@ -119,7 +146,7 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
 .intro[data-cover] .intro-screen .film-player { position: absolute; inset: 0; width: 100%; }
 .intro[data-cover] :is(video,.film-poster) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; }
 .intro[data-cover] .film-toggle { align-items: end; padding-bottom: clamp(.85rem,3vh,2.2rem); }
-.intro[data-cover] .film-toggle span { width: clamp(3.5rem,7vh,4.75rem); height: auto; aspect-ratio: 1; }
+
 .intro-screen, .chapter-frame { min-height: 0; display: grid; place-items: center; container-type: size; }
 .film-player {
   --ratio: .5625; --rail: 0px; position: relative;
@@ -172,10 +199,21 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
 @media (min-width: 48rem) and (min-aspect-ratio: 5/4) {
   .intro { grid-template: "brand" auto "film" minmax(0,1fr) "story" auto "availability" auto / minmax(0,1fr);
     padding: clamp(.65rem,2.2vh,1.6rem) clamp(1.3rem,4vw,4rem) max(.45rem,1.3vh); }
-  .intro[data-cover]::before { background-image:
-    linear-gradient(180deg,rgba(25,20,40,.38),transparent 25%,transparent 43%,rgba(25,20,40,.78) 80%,var(--night)),
-    linear-gradient(100deg,rgba(25,20,40,.36),transparent 45%),
-    url("media/playroom-cover.webp"); background-size: cover; background-position: center 43%; }
+  .intro[data-cover] .portal-art {
+    background-size: max(41%,56.25dvh) auto; background-color: var(--night);
+  }
+  .intro[data-cover] .portal-art::before,.intro[data-cover] .portal-art::after {
+    content: ""; position: absolute; inset-block: 0; width: 36%;
+    background: center / cover no-repeat; filter: brightness(.82);
+  }
+  .intro[data-cover] .portal-art::before {
+    left: 0; background-image: url("media/cover-kid.jpg");
+    clip-path: polygon(0 0,100% 0,83% 100%,0 100%);
+  }
+  .intro[data-cover] .portal-art::after {
+    right: 0; background-image: url("media/cover-witch.jpg");
+    clip-path: polygon(17% 0,100% 0,100% 100%,0 100%);
+  }
   .brand-name { justify-self: center; padding: 0; gap: .65rem; }
   .brand-name img { width: clamp(2.25rem,4vw,3.75rem); }
   .brand-name h1 { font-size: clamp(1.45rem,2.25vw,2.15rem); line-height: .91; }
@@ -192,7 +230,7 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
     color: var(--stage-soft); font-size: .875rem; font-weight: 600;
   }
   .opening-download .store-pending svg { display: none; }
-  .intro[data-cover] .brand-name h1 { text-shadow: 0 1px 5px var(--night); }
+
 }
 @media (pointer:coarse) and (orientation:landscape) and (max-width:60rem) and (max-height:32rem) {
   .intro { grid-template: "brand" auto "film" minmax(0,1fr) "story" auto / 1fr; padding: .2rem 1rem; }
@@ -333,3 +371,13 @@ html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; background: v
 .cut-label { font: 600 .78rem Nunito,sans-serif; color: var(--stage-soft); margin-right: 1rem; }
 @media (max-width: 22rem) { .cut-label { font-size: .7rem; margin-right: .4rem; } }
 @media (max-height: 25rem) and (min-aspect-ratio: 5/4) { .worlds-title { display: none; } }
+
+@media (max-height: 32rem) and (orientation: landscape) {
+  .intro[data-cover] .brand-name h1 { font-size: 2rem; }
+  .intro[data-cover] .brand-name { padding-top: .35rem; }
+  .intro[data-cover] .intro-story { font-size: 1rem; max-width: none; }
+  .intro[data-cover] .film-toggle { padding-bottom: 0; }
+  .intro[data-cover] .film-toggle span { padding: .6rem 1rem; }
+  .intro[data-cover] .opening-download { grid-area: availability; justify-self: center; padding: 0; }
+  .intro[data-cover] { grid-template-rows: auto minmax(0,1fr) auto auto; grid-template-areas: "brand" "film" "story" "availability"; }
+}
