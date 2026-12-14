@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+ <defs><path id="glint" d="M0-10 Q1-1 8 0 Q1 1 0 10 Q-1 1-8 0 Q-1-1 0-10"/></defs>
+ <use href="#glint" fill="#ffe3a2" x="58" y="67"/>
+ <use href="#glint" fill="#bce5f7" transform="translate(327 146) scale(.7)"/>
+ <use href="#glint" fill="#e2d0ff" x="178" y="382"/>
+ <use href="#glint" fill="#ffe3a2" transform="translate(432 298) scale(.55)"/>
+ <path stroke="#fff" opacity=".65" stroke-linecap="round" stroke-width="3" d="M125 142h0M58 310h0M279 44h0M384 94h0M346 414h0M240 255h0M451 217h0M147 299h0M219 88h0M75 426h0"/>
+</svg>

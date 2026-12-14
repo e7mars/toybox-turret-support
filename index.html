@@ -16,15 +16,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://e7mars.github.io/toybox-turret-support/">
   <link rel="icon" href="media/mochi.webp" type="image/webp">
-  <link rel="stylesheet" href="landing.css?v=portal548">
-  <script defer src="opening.js?v=portal548"></script>
-  <script defer src="landing.js?v=socials1"></script>
+  <link rel="stylesheet" href="landing.css?v=worlds2">
+  <script defer src="opening.js?v=worlds2"></script>
+  <script defer src="landing.js?v=worlds2"></script>
   <title>Toybox Survival</title>
 </head>
 <body>
   <a class="skip-link" href="#rescue">Skip the opening</a>
   <main id="main">
-    <section class="intro chapter" aria-labelledby="intro-title">
+    <section id="home" class="intro chapter" aria-labelledby="intro-title">
       <div class="portal-art" aria-hidden="true"></div>
       <header class="opening-brand">
         <div class="brand-name">
@@ -58,9 +58,12 @@
       </div>
     </section>
 
-    <section id="rescue" class="chapter gameplay-carousel" data-scene="combat" aria-label="Story films and gameplay previews">
-      <div class="chapter-inner wrap">
+    <section id="rescue" class="chapter gameplay-carousel" data-scene="combat" aria-label="Gameplay across four worlds">
+      <div class="landscape" aria-hidden="true"></div>
+      <div class="chapter-inner">
+        <a class="back-link" href="#home"><span aria-hidden="true">↑</span> Opening</a>
         <figure class="chapter-media">
+          <button hidden class="step" data-direction="-1" type="button" aria-label="Previous world"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
           <div class="chapter-frame">
             <div class="film-player" data-player data-duration="9.5">
               <video id="gameplay-film" width="1080" height="2210" poster="media/world-dunes-poster.jpg?v=548a" preload="metadata"
@@ -71,44 +74,40 @@
               </video>
             </div>
           </div>
+          <button hidden class="step" data-direction="1" type="button" aria-label="Next world"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
         </figure>
-        <div class="chapter-copy">
-          <article id="preview-combat" data-preview="combat" data-reel="dunes"
+        <div class="chapter-copy" aria-live="polite">
+          <article id="preview-combat" data-preview="combat" data-reel="dunes" data-seconds="9.5"
             data-description="Mochi activates Rage and fires the Popper through a sandstorm in Sunbeam Dunes.">
             <h2>Sunbeam Dunes</h2>
-            <p>Sand in my eyes. Good thing my Popper aims for me.</p>
+            <p>My Popper fires on its own. I just have to dodge.</p>
           </article>
-          <article id="preview-meadow" data-preview="meadow" data-reel="meadow"
+          <article id="preview-meadow" data-preview="meadow" data-reel="meadow" data-seconds="7.5"
             data-description="Mochi dashes clear of a vine while Spark Link jumps between enemies in Breezy Meadow." hidden>
             <h2>Breezy Meadow</h2>
-            <p>See that warning? Time to Dash past the vines.</p>
+            <p>I Dash past the vines. Spark Link takes care of the crowd.</p>
           </article>
-          <article id="preview-progress" data-preview="progress" data-reel="frost"
+          <article id="preview-progress" data-preview="progress" data-reel="frost" data-seconds="10.5"
             data-description="Mochi fires Ribbon Rail as Glacier Serpent draws attack lines across Frostfall Lake." hidden>
             <h2>Frostfall Lake</h2>
-            <p>The Glacier Serpent just crashed my run.</p>
+            <p>I slip through the gaps in Glacier Serpent’s attack.</p>
           </article>
-          <article id="preview-gear" data-preview="gear" data-reel="ember"
+          <article id="preview-gear" data-preview="gear" data-reel="ember" data-seconds="11.5"
             data-description="Mochi circles Cinder Tortoise and fires Candy Mortar between its sweeping attacks." hidden>
             <h2>Ember Hollow</h2>
             <p>Cinder Tortoise brought a shell. I brought Candy Mortar.</p>
           </article>
         </div>
-      </div>
-      <div class="preview-controls">
-        <p class="worlds-title">The four worlds</p>
-        <div class="film-modes" role="group" aria-label="Preview type" hidden>
-          <button type="button" aria-pressed="true">Gameplay</button>
-          <button type="button" aria-pressed="false">Story films</button>
+        <div class="preview-controls">
+          <p class="worlds-title">Choose a world</p>
+          <nav class="preview-dots" aria-label="Choose a world" hidden>
+            <button type="button" aria-label="Sunbeam Dunes" aria-controls="preview-combat" aria-current="true"><img src="media/map-dunes.svg" alt=""><span class="world-short">Dunes</span></button>
+            <button type="button" aria-label="Breezy Meadow" aria-controls="preview-meadow"><img src="media/map-meadow.svg" alt=""><span class="world-short">Meadow</span></button>
+            <button type="button" aria-label="Frostfall Lake" aria-controls="preview-progress"><img src="media/map-frost.svg" alt=""><span class="world-short">Frost</span></button>
+            <button type="button" aria-label="Ember Hollow" aria-controls="preview-gear"><img src="media/map-ember.svg" alt=""><span class="world-short">Ember</span></button>
+          </nav>
         </div>
-        <nav class="preview-dots" aria-label="Choose a world" hidden>
-          <button type="button" aria-label="Sunbeam Dunes" aria-controls="preview-combat" aria-current="true"><span class="world-short">Dunes</span><span class="world-full">Sunbeam Dunes</span></button>
-          <button type="button" aria-label="Breezy Meadow" aria-controls="preview-meadow"><span class="world-short">Meadow</span><span class="world-full">Breezy Meadow</span></button>
-          <button type="button" aria-label="Frostfall Lake" aria-controls="preview-progress"><span class="world-short">Frost</span><span class="world-full">Frostfall Lake</span></button>
-          <button type="button" aria-label="Ember Hollow" aria-controls="preview-gear"><span class="world-short">Ember</span><span class="world-full">Ember Hollow</span></button>
-        </nav>
-        <span class="cut-label">Gameplay · Build 548</span>
-        <a class="release-jump" href="#download">Release info <span aria-hidden="true">↓</span></a>
+        <a class="release-jump" href="#download">Follow the launch <span aria-hidden="true">↓</span></a>
       </div>
     </section>
   </main>
@@ -125,37 +124,43 @@
 
   <div id="download" class="closing chapter">
     <div class="closing-inner wrap" data-slide-overflow>
+      <a class="back-link" href="#rescue"><span aria-hidden="true">↑</span> Gameplay</a>
       <section class="download" aria-labelledby="download-title">
+        <div class="orbit" aria-hidden="true">
+          <img class="release-mochi" src="media/opening-brand.webp" alt="">
+          <img class="satellite" src="media/gear-001.png" alt="">
+          <img class="satellite" src="media/gear-003.png" alt="">
+          <img class="satellite" src="media/gear-006.png" alt="">
+          <img class="satellite" src="media/gear-024.png" alt="">
+          <img class="satellite" src="media/gear-051.png" alt="">
+          <img class="satellite" src="media/gear-128.png" alt="">
+        </div>
         <div class="release-links">
-          <img class="release-mochi" src="media/mochi.webp" width="88" height="88" loading="lazy" alt="">
+          <p class="wordmark">Toybox <span>Survival</span></p>
           <h2 id="download-title">Coming soon to iPhone and iPad.</h2>
           <div class="stores" aria-label="Store availability" hidden>
             <a class="store-link" data-store-link="ios" hidden>Download on the App Store</a>
             <a class="store-link" data-store-link="android" hidden>Get it on Google Play</a>
           </div>
-        </div>
-        <div class="thanks">
-          <h2>Four bosses stand between you and the next world.</h2>
-          <p>Dodge with one thumb while your turret fires. Pick upgrades as you level up, then beat your first boss to unlock Summon and start collecting gear. Beat four bosses in one run to open the next world, or keep going in Endless for a spot on the weekly rankings.</p>
+          <section class="footer-social" id="socials" aria-label="Social profiles">
+            <p>Follow for new clips and the release date.</p>
+            <ul>
+              <li><a data-social-link="instagram" href="https://www.instagram.com/toyboxsurvival/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.6" r=".6"/></svg>Instagram</a></li>
+              <li><a data-social-link="tiktok" href="https://www.tiktok.com/@toybox.survival"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3q.5 4 5 4.5v3q-3 0-5-1.6V16a6.5 6.5 0 1 1-7-6.5v3.2a3.3 3.3 0 1 0 4 3.3Z" fill="currentColor" stroke="none"/></svg>TikTok</a></li>
+              <li hidden><a data-social-link="facebook">Facebook</a></li>
+              <li hidden><a data-social-link="x">X</a></li>
+              <li><a data-social-link="youtube" href="https://www.youtube.com/@ToyboxSurvival"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg>YouTube</a></li>
+            </ul>
+          </section>
         </div>
       </section>
       <footer class="site-footer" id="support">
-      <section class="footer-social" id="socials" aria-label="Social profiles">
-        <p>Follow Toybox Survival</p>
-        <ul>
-          <li><a data-social-link="instagram" href="https://www.instagram.com/toyboxsurvival/">Instagram</a></li>
-          <li><a data-social-link="tiktok" href="https://www.tiktok.com/@toybox.survival">TikTok</a></li>
-          <li hidden><a data-social-link="facebook">Facebook</a></li>
-          <li hidden><a data-social-link="x">X</a></li>
-          <li><a data-social-link="youtube" href="https://www.youtube.com/@ToyboxSurvival">YouTube</a></li>
-        </ul>
-      </section>
+        <a class="top-link" href="#home">Back to top <span aria-hidden="true">↑</span></a>
       <div class="footer-meta">
-        <p>Toybox Survival Team</p>
         <nav aria-label="Support and privacy">
           <a class="installed" data-explicit-launch href="toybox-turret://">Open installed game</a>
-          <a href="contact.html">Private support</a>
-          <a href="privacy.html">Privacy policy</a>
+          <a href="contact.html">Support</a>
+          <a href="privacy.html">Privacy</a>
         </nav>
       </div>
       </footer>
