@@ -126,7 +126,14 @@
             conversation and the publisher's support operator.
             We use reports to investigate harmful nicknames. We may remove
             offending entries and restrict further submissions from the
-            installation involved. Older builds may lack these controls.
+            installation involved. A server restriction lasts up to 90 days.
+            Its record contains only the installation's ranking identifier,
+            a reason category and the start and expiry times. Expired
+            restrictions stop applying immediately. The service removes
+            expired records at startup and checks hourly while running.
+            Protected backups rotate separately. To ask us to review a
+            restriction, use private support. Older builds may lack the
+            reporting and blocking controls.
           </p>
           <p>
             All-star placement compares base Combat score before the 1×/2×/3×
@@ -179,9 +186,10 @@
             advertising identifier (IDFA). Declining tracking does not by
             itself earn a reward. If the game cannot check the setting,
             the ad may be unavailable. Choosing to prepare a video or to
-            manage ad privacy can contact Google. After a tracking decision,
-            earlier versions may also check Google's privacy options when
-            the game or Settings opens.
+            manage ad privacy can contact Google. For returning adults who
+            already have a tracking decision, the game may also check
+            Google's privacy options when the game or Settings opens.
+            This check does not start a video or request tracking permission.
           </p>
           <p>
             Some earlier iOS builds gave adults a local reward when tracking
@@ -437,9 +445,12 @@
             you are under 13, ask a parent or guardian to help contact us.
           </p>
           <p>
-            Only the topic and message you write are sent as message content.
-            A Report nickname action is a narrow exception: only after its
-            explicit tap, it creates a private Help message with the public
+            Ordinary requests send the topic and your message. When you
+            send an ad report in the game, the game adds an “Ad report”
+            heading to your text and sends it privately under Game help.
+            No ad image, advertising identifier or diagnostic report is
+            attached. Tapping Report nickname creates a private Help
+            message with the public
             nickname, world, rank, and available public player/run references
             listed above. Scores, other names, age ranges and local diagnostic
             reports are not attached automatically. A separate random conversation key
