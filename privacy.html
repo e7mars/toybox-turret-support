@@ -29,15 +29,18 @@
           <h2 id="overview-title">Overview</h2>
           <p>
             Toybox Survival is a single-player mobile game. This policy explains
-            the information used by the game, its optional public rankings, and
-            its optional rewarded ads. The game does not offer a game account,
+            the information used by the game, its optional rankings and analytics,
+            and earlier releases that supported ads. The game does not offer a game account,
             subscription, paid Star Token pack, checkout, or cloud-save service.
           </p>
           <p>
-            This policy describes the current earned-only game and its launch
-            configuration. TestFlight builds can use Google demo ads instead
-            of revenue-earning ads. Advertising may also be unavailable while
-            provider verification is pending. Earlier private builds with only
+            <strong>Toybox Survival for iOS is ad-free in App Store build 556
+            and TestFlight build 555.</strong> Neither build includes the
+            Google Mobile Ads SDK, an ad consent form or cross-app tracking.
+            These builds do not request tracking permission. Star Tokens are
+            earned through gameplay. The advertising section below applies
+            only to earlier ad-enabled builds, including 553 and 554.
+            Earlier private builds with only
             local scores are described in the
             <a href="privacy-legacy-testflight.html">archived beta policy</a>.
           </p>
@@ -64,14 +67,14 @@
             Settings to disable these reactions. You can still tap Mochi.
           </p>
           <p>
-            The game opens directly. When you choose a rewarded ad or public
-            rankings, you can skip the age choice or pick
+            The game opens directly. When you choose public rankings or,
+            in an earlier ad-enabled build, an optional video, you can skip the age choice or pick
             Under 13, 13–15, 16–17, or 18 or older. The game reuses your first
             saved choice.
           </p>
           <p>
             A selected range stays on your device, including a range selected in
-            an earlier version of the game. For eligible ad requests, the app
+            an earlier version of the game. For eligible ad requests in older builds, the app
             sends age-treatment and under-age-of-consent settings to Google
             rather than a birthday. Public rankings and sharing are available
             only to profiles set to 16–17 or 18 or older.
@@ -167,7 +170,9 @@
         </section>
 
         <section aria-labelledby="ads-title">
-          <h2 id="ads-title">Optional rewarded ads and privacy choices</h2>
+          <h2 id="ads-title">Earlier builds with optional ads</h2>
+          <details>
+          <summary>Show advertising and privacy information for older builds only</summary>
           <p>
             Players under 13 are not offered ads or public rankings. If you
             have not saved an age range, the game asks you to choose one
@@ -175,7 +180,7 @@
             choice and keep playing.
           </p>
           <p>
-            In the current iOS game, players aged 13–17 receive eligible
+            In earlier ad-enabled iOS builds, players aged 13–17 receive eligible
             rewards on their device without a Google ad or consent request.
             For adults, the game checks Apple’s tracking setting. If you have
             not made a choice, the game can ask for permission when you
@@ -236,6 +241,7 @@
             handling in its <a href="https://policies.google.com/privacy">Privacy Policy</a>
             and its <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">iOS SDK data disclosure</a>.
           </p>
+          </details>
         </section>
 
         <section aria-labelledby="sharing-title">
@@ -263,7 +269,7 @@
           <p>
             The game keeps limited game-quality counts and event labels on
             your device, including general error categories. Daily counts and
-            video-reward failure categories are limited to 31 UTC days; recent
+            legacy video-reward failure categories are limited to 31 UTC days; recent
             event labels are limited to 200 entries. Video-reward failures
             contain a day and a general reason, not the raw Google response,
             ad-unit identifier, or request identifier.
@@ -276,7 +282,7 @@
             recipient you choose. The export excludes the installation
             identifier and upload endpoint; it does not contain your buddy
             name, scores, precise location, advertising identifiers, or raw
-            crash details. Google's separate SDK diagnostics are described
+            crash details. Older builds' Google SDK diagnostics are described
             in the advertising section above.
           </p>
         </section>
@@ -292,7 +298,7 @@
             and gear choices. To withdraw permission, turn off Gameplay
             analytics under Settings → Game → About &amp; privacy → Privacy → Data sharing.
             The game keeps analytics separate from rankings, support reports,
-            Google ad privacy choices, and shared run cards. Profiles below 16
+            shared run cards and any earlier Google ad privacy choices. Profiles below 16
             and profiles without a saved age range are ineligible.
           </p>
           <p>
@@ -322,7 +328,7 @@
             snapshots; final weapons, ranks, augments and combat
             counters; and whether run assistance was used. It also records the
             draft choices offered, selected or rerolled, and discrete replay,
-            share-sheet and rewarded-ad actions. A player may optionally rate a
+            share-sheet and, in earlier builds, rewarded-ad actions. A player may optionally rate a
             finished run as Rough, Okay or Fun. This is fixed-choice feedback,
             not a free-text survey.
           </p>
@@ -376,8 +382,8 @@
           <h2 id="choices-title">Your choices and stored records</h2>
           <p>
             You can play without selecting an age range, choosing a public
-            nickname, sharing a card, or watching an ad. Where required, use Ad privacy choices in Settings to
-            revisit Google's privacy form. Sound, music, vibration and reduced
+            nickname or sharing a card. Only earlier ad-enabled builds may
+            have Ad privacy choices in Settings to revisit Google's privacy form. Sound, music, vibration and reduced
             motion can also be changed in Settings.
           </p>
           <p>
@@ -405,9 +411,17 @@
         <section aria-labelledby="website-title">
           <h2 id="website-title">Website, support and service providers</h2>
           <p>
+            Our rankings, private support and analytics service uses your IP
+            address to limit repeated requests and prevent abuse. The server
+            keeps the address and request count in memory. Counts reset after
+            a minute of activity. Entries can remain in memory until the
+            server clears older entries or restarts. We do not use the
+            address to infer your location, target ads or track you across apps.
+          </p>
+          <p>
             We require every third party that receives user data from the
-            game, including our advertising, hosting and network providers
-            and their service providers, to protect that data to at least
+            game, including our hosting and network providers, advertising providers
+            for earlier builds and their service providers, to protect that data to at least
             the same standard as this policy and Apple's App Store Review
             Guidelines require. This applies to how they use, secure,
             share and retain the data.
@@ -428,7 +442,7 @@
           <p>
             Private support, public ranking and run analytics requests pass through
             Cloudflare to the publisher's service. Cloudflare, GitHub, Google
-            and their service providers may process information in countries
+            (in earlier ad-enabled builds) and their service providers may process information in countries
             other than yours. Their handling is described in their privacy information,
             including <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>
             and the Google and GitHub links above.
@@ -441,14 +455,13 @@
             You can send a private message through this website's
             <a href="contact.html">private support form</a>. In the game,
             go to Settings → Game → About &amp; privacy → Help →
-            Contact support. On smaller screens the buttons may say Contact
-            and Report ad. The website and game have separate
+            Contact support. On smaller screens this may say Contact. The website and game have separate
             conversations. No email address or game account is required. If
             you are under 13, ask a parent or guardian to help contact us.
           </p>
           <p>
             Ordinary requests send the topic and your message. When you
-            send an ad report in the game, the game adds an “Ad report”
+            send an ad report in an earlier ad-enabled build, the game adds an “Ad report”
             heading to your text and sends it privately under Game help.
             No ad image, advertising identifier or diagnostic report is
             attached. Tapping Report nickname creates a private Help
